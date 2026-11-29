@@ -53,8 +53,23 @@ for (const r of rows) {
   if (!CRUISE.test(r)) assert(!(c[0] && !c[1]) && !(c[1] && !c[2]), 'higher tier lost a benefit: ' + text(r));
 }
 
+// --- #questions (2026-11-28): numbers re-derived from wynn() and the constants, source facts pinned
+const q = text(sec('questions'));
+const red10 = wynn(10000, 'slots', 'Red', 0), blk10 = wynn(10000, 'slots', 'Black', 0), n = x => x.toLocaleString('en-US');
+assert(q.includes(`${n(red10.pts)} points and $${red10.fc} of FREE CREDIT at Red, ${n(blk10.pts)} points and $${blk10.fc} at Black`), 'questions: $10,000 coin-in example drifted from wynn()');
+assert(q.includes(`${n(WYNN_TIERS[1][1])} Tier Credits in one calendar year`), 'questions: Platinum threshold');
+assert(q.includes(`${Math.round(BONUS.Platinum * 100 - 100)}% at Platinum and ${Math.round(BONUS.Black * 100 - 100)}% at Black`), 'questions: tier bonus');
+const chart = text(sec('wtab')), plat = k => +chart.match(new RegExp(k + ' - \\$(\\d+) \\$(\\d+)'))[1];  // Platinum column of the chart
+assert(q.includes(`add up to $${plat('spa or salon credit') + plat('birthday dinner credit')} a year`), 'questions: Platinum annual dollars drifted from the chart');
+for (const s of ['Priority seating at The Buffet (max 4 people)', 'you still pay for the meal', 'must be redeemed before the last day of that month',
+  'Delilah, Cipriani, Urth Caff', 'before check-out if you are', 'February 1 through January 31', 'reset to zero on January 1',
+  'average bet, type of game played, and length of play', 'hold up to $10,000 and spend up to $20,000 in a day', 'no cash value', 'contain no $100 rule and no point multiplier'])
+  assert(q.includes(s), 'questions copy missing: ' + s);
+// the buffet answer is "No": the only "free/complimentary buffet" wording allowed is the question and the denial
+assert.equal((text(html).match(/free buffet|complimentary buffet/gi) || []).length, 2, 'the page must not promise a free buffet');
+
 // --- the static default answer matches the calculator's default inputs --------------------------
 const d = wynn(2500, 'slots', 'Red', 0);
 assert(html.includes('<div class="big" id="w-fc">' + whole(d.fc) + '</div>'), 'static w-fc');
 assert(html.includes('id="w-loss">' + money(d.loss) + ' at 7.74%'), 'static w-loss');
-console.log('ok: wynn page — #fc ×3 tiers, lede, ratio ' + ratio + '×, 3 bands + Chairman, 29 benefit rows, static default');
+console.log('ok: wynn page — #fc ×3 tiers, lede, ratio ' + ratio + '×, 3 bands + Chairman, 29 benefit rows, 7 questions, static default');

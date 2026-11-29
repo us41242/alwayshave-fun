@@ -84,7 +84,7 @@ PROGRAMS = [
          "$4.99 of virtual coin purchases earns 1 Tier Credit</b> and <b>$0.99 earns 150 Boyd Points"),
         ("llms.txt", "1 per $1 reel/keno coin-in, 1 per $2 video poker, 1,000 = $1"),
      ]),
-    ("Wynn Rewards", "2026-11-19",
+    ("Wynn Rewards", "2026-11-28",
      "wynnlasvegas.com/wynn-rewards + wynnlasvegas.com/terms/wynn-rewards", [
         (PC, "1 point per $5 on slots; video poker is 1 per $10 or 1 per $20"),
         ("guides/wynn-rewards-tiers/index.html",

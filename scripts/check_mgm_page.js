@@ -18,6 +18,10 @@ assert.equal(2 * (20000 + 20000), 80000); assert(80000 >= 75000); // two 20,000 
 assert.equal((40000 + 60000) / 10000, 10); assert.equal(10 / 4, 2.5);
 // Gold then a second $10,000 day = Platinum
 assert.equal(r(200000, true, 100000).spend, 10000);
+// #questions Platinum answer: $50,000/yr = ~$4,167/mo; Gold (75,000) -> Platinum = $31,250 spread, ~$14,700 on three Accelerator days
+assert.equal(Math.round(50000 / 12), 4167); assert.equal(r(200000, false, 75000).spend, 31250);
+{ const p = r(200000, true, 75000); assert.equal(p.days.length, 3); assert.equal(Math.round(p.spend / 100) * 100, 14700); }
+for (const s of ['<b>$50,000 in one calendar year</b>', '<b>$20,000 on two days</b>', 'about $4,167 a month', '$31,250 spread out', 'about $14,700 across three Accelerator days', 'href="#calc"']) assert(html.includes(s), 'copy missing ' + s);
 // returns on the Platinum plan: $200 points + $100 + $200 celebration + $600 air
 assert.equal(20000 * 0.01 + 100 + 200 + 600, 1100);
 // gaming: your rate and edge

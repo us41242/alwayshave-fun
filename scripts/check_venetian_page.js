@@ -37,5 +37,19 @@ assert.equal(q({ spend: 4200 }).need, 0); assert.equal(q({ spend: 4199 }).need >
 assert.equal(q({ game: 'slots', edge: 7.74 }).coin, 33600); assert.equal(Math.round(q({ game: 'slots', edge: 7.74 }).loss), 2601);
 assert.equal(q({ game: 'vp', edge: 0.46 }).coin, 84000); assert.equal(Math.round(q({ game: 'vp', edge: 0.46 }).loss), 386);
 assert.equal(1.5 / 4, 0.375); assert.equal(1 / 4, 0.25);
-for (const t of ['8,400 more Tier Points', '$4,200 of resort spend', '$33,600 of slot coin-in (about $2,601', '$84,000 of video poker coin-in (about $386', 'returns 0.375% of coin-in', 'no point-multiplier day', 'read 2026-11-14', 'id="questions"']) assert(html.includes(t), 'copy missing ' + t);
+for (const t of ['8,400 more Tier Points', '$4,200 of resort spend', '$33,600 of slot coin-in (about $2,601', '$84,000 of video poker coin-in (about $386', 'returns 0.375% of coin-in', 'no point-multiplier day', 'read 2026-11-30', 'id="questions"']) assert(html.includes(t), 'copy missing ' + t);
+// questions round 2 (2026-11-30): Sapphire and Ruby answers repeat the table, so re-derive them; the video poker
+// theo answer prices 1,000 Tier Points on two pay tables; Grazie Gifts and the benefit terms are pinned as read.
+const sap = k => vnx(Object.assign({ goal: 3000 }, k));
+assert(html.includes(`${$(1500)} of direct-booked resort spend, ${$(sap({ game: 'table' }).coin)} of table theo, ${$(sap({ game: 'slots' }).coin)} of slot coin-in (about ${$(sap({ game: 'slots', edge: 7.74 }).loss)} expected loss at 7.74%) or ${$(sap({ game: 'vp' }).coin)} of video poker coin-in (about ${$(sap({ game: 'vp', edge: 0.46 }).loss)} at 0.46%)`), 'Sapphire answer != calculator');
+assert.equal(sap({ spend: 1500 }).need, 0);
+const rub = k => vnx(Object.assign({ goal: 20000 }, k));
+assert(html.includes(`${$(10000)} of direct-booked resort spend, ${$(rub({ game: 'slots' }).coin)} of slot coin-in or ${$(rub({ game: 'vp' }).coin)} of video poker`), 'Ruby answer != calculator');
+const k10 = vnx({ goal: 1000, game: 'vp', edge: 0.46 }); assert.equal(k10.coin, 10000);   // $10,000 of video poker = 1,000 Tier Points
+assert(html.includes(`about <b>${$(k10.loss)}</b> on 9/6 (0.46%)`) && html.includes(`about <b>${$(10000 * (100 - 97.30) / 100)}</b> on 8/5 (2.70%)`), 'video poker theo example');
+for (const t of ['<b>3,000 Tier Points</b>', '<b>20,000 Tier Points</b>', 'checked for every tier from Jade up', '<b>one suite per stay</b>', 'at least 14 days ahead', 'used in a single transaction',
+  '"Rewards multipliers do not apply to tier progression."', '<b>December 14 to 20, 2026</b>', '1 Grazie Gifts Point for every Tier Point', '15% at Sapphire, 30% at Ruby, 50% at Diamond and Chairman',
+  '"which may be subject to error"', 'only for table games', 'same revision']) assert(html.includes(t), 'copy missing ' + t);
+assert.equal((html.match(/<h3>/g) || []).length, 8, 'questions count');
+assert(html.includes("The room rate itself doesn't change with tier."), 'Ruby has no better rate: the member-rate row is the same at every tier');
 console.log('ok');

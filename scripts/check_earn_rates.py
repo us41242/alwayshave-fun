@@ -61,8 +61,8 @@ PROGRAMS = [
         (PC, "Same 1-per-$1 slots, 1-per-$2 video poker, 1,000-to-the-dollar structure"),
         ("index.html", "it pays 50 status credits per hotel dollar"),
      ]),
-    ("Venetian Rewards", "2026-10-13",
-     "venetianlasvegas.com/venetian-rewards (terms-and-conditions, FAQ, benefits PDF)", [
+    ("Venetian Rewards", "2026-11-30",
+     "venetianlasvegas.com/venetian-rewards (terms-and-conditions, benefits PDF, brochure PDF, promotions, gifts)", [
         ("guides/venetian-rewards-tiers/index.html",
          "Slots earn 1 Tier Point per $4 of coin-in and video poker 1 per $10"),
         (PC, "1 Tier Point per $4 of slot coin-in, 1 per $10 on video poker, 2 per $1 of table theo"),

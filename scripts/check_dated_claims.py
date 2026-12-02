@@ -43,6 +43,10 @@ CLAIMS = [
      "Olympus #questions events answer + 'hasn't said' 2027 threshold: re-read caesars.com/myrewards/olympus"),
     ("guides/venetian-rewards-tiers/index.html", "2026-12-20", "<b>December 14 to 20, 2026</b>",
      "Grazie Gifts 2026 event (venetianlasvegas.com/venetian-rewards/gifts.html): rewrite as past, give the next date if published"),
+    ("guides/players-cards-compared/index.html", "2026-12-31", "stop counting on <b>December 31</b>",
+     "#deadlines is written for the 2026 close: re-read all seven programs, roll every row and the prose a year forward (Y in check_deadlines.js), keep the Resorts World (Jan 4) and Venetian (end of Feb) rows live until they close"),
+    ("index.html", "2026-12-31", "Five of these programs stop counting on December 31",
+     "homepage pointer to /players-cards-compared/#deadlines; rewrite with the same roll-forward"),
     ("guides/caesars-olympus/index.html", "2027-01-31", "redeemed by January 31, 2027",
      "Seven Stars 2026 Signature Experiences redemption deadline; then re-read for the 2027 program"),
 ]

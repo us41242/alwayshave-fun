@@ -32,6 +32,7 @@ run boyd_tiers       node scripts/check_boyd_tiers.js $BOYD
 run wynn             node scripts/check_wynn_page.js $WYNN
 run tier_calc        node scripts/check_tier_calc.js $PC
 run no_gambling      node scripts/check_no_gambling_table.js $PC
+run deadlines        node scripts/check_deadlines.js $PC $DIA $MGM $WYNN $BOYD $STN $RW $VEN
 run diamond          node scripts/check_diamond_page.js $DIA
 run olympus          node scripts/check_olympus_page.js $OLY
 run mgm              node scripts/check_mgm_page.js $MGM

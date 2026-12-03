@@ -143,9 +143,10 @@
    turns on it. https only, which keeps local file:// checks out of the data, and skips automation
    UAs (our own headless checks, naive scrapers). Back/forward and reload re-run this with the
    ORIGINAL referrer (11-13: one Bing reader counted twice), so only a fresh navigation counts.
+   No referrer but a ?utm_source= (ChatGPT and other AI apps add one) reports 'utm-<source>' (12-02).
    Identical on every page;
    scripts/check_arrival_beacon.js asserts that. */
-if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|reload/.test(((window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type) && !navigator.webdriver && !/Headless|bot|crawl|spider/i.test(navigator.userAgent)) { var r = (document.referrer || '').split('/')[2] || '', s = r === location.host ? 'internal' : r.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9.-]/g, ''); navigator.sendBeacon('/e/v-' + (location.pathname.replace(/\//g, '') || 'home') + '~' + (!r ? 'direct' : /[a-z0-9]/.test(s) ? s : 'other')); }</script>
+if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|reload/.test(((window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type) && !navigator.webdriver && !/Headless|bot|crawl|spider/i.test(navigator.userAgent)) { var u = !document.referrer && /[?&]utm_source=([^&#]*)/.exec(location.search || ''), r = (document.referrer || '').split('/')[2] || (u ? u[1].split(/[\/%]/)[0] : ''), s = r === location.host ? 'internal' : r.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9.-]/g, ''); navigator.sendBeacon('/e/v-' + (location.pathname.replace(/\//g, '') || 'home') + '~' + (!r ? 'direct' : /[a-z0-9]/.test(s) ? (u ? 'utm-' : '') + s : 'other')); }</script>
 <div class="wrap">
 <header>
   <h1><a href="/" style="color:inherit;text-decoration:none" title="alwayshave.fun">FINAL <span>HAND</span></a></h1>

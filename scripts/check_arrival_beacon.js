@@ -80,5 +80,12 @@ assert.equal(run(https, human, bing, 'back_forward'), undefined, 'back/forward i
 assert.equal(run(https, human, bing, 'reload'), undefined, 'a reload is not a new arrival');
 assert.equal(run(https, human, bing, 'navigate'), '/e/v-casino-comps~bing.com', 'a fresh navigation counts');
 assert.equal(run(https, human, bing, null), '/e/v-casino-comps~bing.com', 'no Navigation Timing entry still counts');
+// 12-02: AI apps open links with no referrer but ?utm_source=chatgpt.com; keep it distinguishable from typed-in.
+const q = s => run({ ...https, search: s }, human);
+assert.equal(q('?utm_source=chatgpt.com'), '/e/v-casino-comps~utm-chatgpt.com', 'utm_source used when no referrer');
+assert.equal(q('?a=1&utm_source=Perplexity%2Fx'), '/e/v-casino-comps~utm-perplexity', 'utm host-only, lowercased');
+assert.equal(q('?utm_source=__'), '/e/v-casino-comps~other', 'junk utm is other');
+assert.equal(q(''), '/e/v-casino-comps~direct', 'no utm stays direct');
+assert.equal(run({ ...https, search: '?utm_source=chatgpt.com' }, human, bing), '/e/v-casino-comps~bing.com', 'a referrer wins over utm');
 console.log('ok: arrival beacon identical on all ' + urls.length
   + ' pages, slugs match their URLs, source buckets host-only, filters hold');

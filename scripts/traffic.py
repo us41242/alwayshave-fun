@@ -59,6 +59,18 @@ if arrivals:
     print("  funnel: %d arrivals -> %d interactions (%.0f%%)" % (
         sum(arrivals.values()), sum(plays.values()), 100 * sum(plays.values()) / sum(arrivals.values())))
 
+# 12-01: half the arrivals were JS-running bots with phone UAs. Count addresses, not beacons, and
+# show each one so datacentre /24s and same-second bursts are visible before quoting "readers".
+# ponytail: eyeball filter, not a classifier; add ASN when the free plan allows it.
+ips = {}
+for r in q(span + ',clientRequestPath_like:"/e/v-%",edgeResponseStatus:204', "clientIP clientCountryName"):
+    d = r["dimensions"]
+    ips.setdefault((d["clientIP"], d["clientCountryName"]), 0)
+    ips[(d["clientIP"], d["clientCountryName"])] += r["count"]
+print(f"Arrival addresses: {len(ips)} (people <= this; check the list for bots)")
+for (ip, cc), n in sorted(ips.items(), key=lambda x: (x[0][1], x[0][0])):
+    print(f"  {n:3}  {cc:3} {ip}")
+
 views = Counter()
 for r in q(span + ',edgeResponseStatus:200,clientRequestHTTPMethodName:"GET",clientRequestPath_like:"%/"',
            "clientRequestPath userAgentBrowser"):

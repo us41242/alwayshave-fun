@@ -23,4 +23,16 @@ for (const s of ['$1,500,000', '$120,000', '$500,000', '$40,000', '$3,000,000', 
 // #questions (2026-11-22): $450 free slot play is "about a tenth" of the cheapest route's loss; dates and credit levels as read
 assert.equal(Math.round(450 / r('vp', true).loss * 10), 1, '$450 vs cheapest loss is no longer about a tenth');
 for (const s of ['id="questions"', 'Founder\'s Party at Caesars Palace Las Vegas in March 2027', 'Experience Credit for every 250,000 Tier Credits', '$450 of free slot play', '$800 Forum Shops gift card', 'redeemed by January 31, 2027', 'finished by June 30, 2027', 'WSOP Online', 'don\'t trigger the daily bonus', 'gives back about a tenth']) assert(html.includes(s), 'questions copy missing ' + s);
+// 2026-12-06: #what-is, #vs-seven-stars (Seven Stars column from Caesars' grid + Seven Stars rules), #time-left table.
+// Each time-left row is re-derived: first day = 32 - days, credits to hold = 300,000 - 15,000 x days (5,000 earned + 10,000 bonus per day).
+const dayWorth = 5000 + 10000; assert.equal(r('vp', true).days.length, 20); assert.equal(20 * dayWorth, 300000);
+const rows = [...html.split('id="time-left"')[1].split('</table>')[0].matchAll(/<tr><td>December (\d+)<\/td><td>(\d+)<\/td><td>([\d,]+)<\/td><\/tr>/g)];
+assert.equal(rows.length, 5, 'time-left table should have 5 rows');
+for (const [, day, days, hold] of rows) {
+  assert.equal(+day, 32 - +days, `December ${day} does not leave ${days} days`);
+  assert.equal(+hold.replace(/,/g, ''), 300000 - dayWorth * +days, `row December ${day}: wrong credits to hold`);
+  const k2 = r('vp', true, +hold.replace(/,/g, '')); assert.equal(k2.days.length, +days); assert(k2.days.every(d => d === 5000));
+}
+assert(html.includes('only if you start by <b>December 12</b>'), 'time-left lede missing');
+for (const s of ['id="what-is"', 'id="vs-seven-stars"', 'id="benefits"', 'twice the 150,000 that Seven Stars takes', '<td>Earned 40% faster</td>', 'Two to four nights, airfare up to $1,200, a $500 folio. Or 50,000 Reward Credits instead.', 'Seven nights at any Caesars Rewards destination. Airfare and folio not stated.', 'Complimentary suite upgrades, subject to availability', '"does not guarantee membership"', '<title>Caesars Olympus Tier:']) assert(html.includes(s), 'copy missing ' + s);
 console.log('ok');

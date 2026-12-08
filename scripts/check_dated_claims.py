@@ -47,6 +47,8 @@ CLAIMS = [
      "#deadlines is written for the 2026 close: re-read all seven programs, roll every row and the prose a year forward (Y in check_deadlines.js), keep the Resorts World (Jan 4) and Venetian (end of Feb) rows live until they close"),
     ("guides/players-cards-compared/index.html", "2026-12-31", "Tier Match Offer running June 1 to <b>December 31, 2026</b>",
      "Rio Tier Match Offer period (riolasvegas.com/rio-rewards/tier-match-* 'Official Rules' PDF): re-read for a 2027 version; rewrite the status-match bullet, the #deadlines bullet and #rio"),
+    ("guides/resorts-world-genting-rewards-tiers/index.html", "2026-12-28", "<b>December 14 to 28, 2026:</b>",
+     "RW December Tier Booster is over: rewrite #tier-booster and the lede pointer as past tense (keep the 2X price table as what a multiplier does), check rwlasvegas.com/gaming/casino-promotions for the next one"),
     ("index.html", "2026-12-31", "Five of these programs stop counting on December 31",
      "homepage pointer to /players-cards-compared/#deadlines; rewrite with the same roll-forward"),
     ("guides/caesars-olympus/index.html", "2027-01-31", "redeemed by January 31, 2027",

@@ -47,4 +47,23 @@ for (const t of ['holds through January 4, 2028', 'holds through January 4, 2029
   'receive their Tier Level through a tier match program or have been gifted their Tier Level', 'your average bet and how long you play', '20,000,000 Genting Points per calendar year'])
   assert(q.includes(t), 'questions copy missing: ' + t);
 for (const t of ['LuckLock for up to 20 minutes twice a day', 'LuckLock for up to 30 minutes twice a day', 're-read 2026-11-26']) assert(html.includes(t), 'copy missing ' + t);
+// #tier-booster (2026-12-07): December Tier Booster. Every price re-derived from rwx() at the multiplier; dates and cap pinned from RW's rules PDF.
+assert(html.includes('id="tier-booster"'), 'tier-booster section missing');
+const tb = html.split('id="tier-booster"')[1].split('<h2>Spend buys something')[0], n = x => Math.round(x).toLocaleString('en-US');
+const at = (g, m, game) => rwx({ goal: Math.ceil(g / m), game, edge: game === 'vp' ? 0.46 : 7.74 });
+for (const [g, name] of [[3000, 'Elite'], [75000, 'Prime'], [250000, 'Monarch'], [1000000, 'Imperial']]) {
+  const s = at(g, 2, 'slots'), v = at(g, 2, 'vp');
+  assert(tb.includes(`<tr><td>${name} (${n(g)})</td><td>${n(g / 2)}</td><td>$${n(s.coin)}</td><td>$${n(s.loss)}</td><td>$${n(v.coin)}</td><td><b>$${n(v.loss)}</b></td></tr>`), 'tier-booster 2X row drifted: ' + name);
+}
+const capBase = Math.ceil(100000 / 9), P = k => [at(75000, 10, k), at(250000, 10, k)];
+assert(tb.includes(`after ${n(capBase)} Tier Points of your own play in a day, about $${n(rwx({ goal: capBase, game: 'slots' }).coin)} of slot coin-in or $${n(rwx({ goal: capBase, game: 'vp' }).coin)} of video poker`), 'tier-booster cap sentence drifted');
+assert(tb.includes(`Prime from zero is ${n(7500)} Tier Points of play: $${n(P('slots')[0].coin)} of slot coin-in (about $${n(P('slots')[0].loss)} of expected loss) or $${n(P('vp')[0].coin)} of video poker (about $${n(P('vp')[0].loss)})`), 'tier-booster 10X Prime drifted');
+assert(tb.includes(`Monarch is ${n(25000)} Tier Points of play, $${n(P('slots')[1].coin)} on slots (about $${n(P('slots')[1].loss)}) or $${n(P('vp')[1].coin)} on video poker (about $${n(P('vp')[1].loss)})`), 'tier-booster 10X Monarch drifted');
+assert(225000 > 2 * 100000 && 225000 <= 3 * 100000, 'Monarch bonus needs exactly three capped days');
+assert(tb.includes('needs 12,500 more at 2X to reach Prime, not 25,000'));
+for (const t of ['December 14 to December 28, 2026', '<td>December 14 to 22</td><td><b>2X</b></td>', '<td>December 23 to 25</td><td><b>2X to 10X</b>, assigned at random</td>', '<td>December 26 to 28</td><td><b>2X</b></td>',
+  '<td>December 24</td>', '<td>December 28</td>', '<td>December 29</td>', 'December 2X Tier Accelerator', 'Fireplace Fortune Wheel', '100,000 bonus Tier Points per day', "doesn't publish the odds", 'once in each period', 'three days of bonus top out at 300,000'])
+  assert(tb.includes(t), 'tier-booster copy missing: ' + t);
+assert(!/guarantee[ds]? (a|the|you)|sure thing/i.test(tb), 'no guaranteed-result wording');
+assert(html.includes('href="#tier-booster">How the December Tier Booster works') && html.includes('pays its bonus in Tier Points') && html.includes('both read 2026-12-07'), 'tier-booster pointers/sources missing');
 console.log('ok');

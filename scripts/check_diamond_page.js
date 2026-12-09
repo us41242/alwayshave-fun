@@ -42,4 +42,23 @@ t = tcx({ spend: 15000, oneDay: false }); assert.equal(t.tier, 'Diamond');      
 t = tcx({ have: 149999, slots: 5 }); assert.equal(t.tier, 'Seven Stars (invitation only)'); assert.equal(t.next, null);
 t = tcx({ have: 24999 }); assert.equal(t.tier, 'Diamond'); assert.equal(t.next.need, 1);
 for (const s of ['0&ndash;4,999', '5,000&ndash;14,999', '15,000&ndash;24,999', '25,000&ndash;74,999', '75,000&ndash;149,999', '150,000+', '$1 per 200 Reward Credits', '0.1%']) assert(html.includes(s), 'tier table missing ' + s);
+// #earn-for-next-year: 100 per 500 earned Nov 1 - Dec 31, cap 20,000; every row re-derived (bonus, 2027 tier, cost of the bonus credits spread)
+const efny = e => Math.min(20000, Math.floor(e / 500) * 100), fmt = n => '$' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US'));
+const sec = html.split('id="earn-for-next-year"')[1].split('<h2 id="tiers"')[0];
+const rows = [...sec.matchAll(/<tr><td>([\d,]+)<\/td><td>([\d,]+)[^<]*<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)];
+assert.equal(rows.length, 6, 'earn-for-next-year table rows');
+for (const [, e, b, where, cost] of rows) {
+  const E = +e.replace(/,/g, ''), B = +b.replace(/,/g, '');
+  assert.equal(B, efny(E), 'bonus for ' + e);
+  const t2 = tcx({ have: B });
+  assert(where.replace(/<\/?b>/g, '').startsWith(t2.tier), 'tier for ' + e + ': ' + where);
+  if (/short of/.test(where)) assert(where.includes(t2.next.need.toLocaleString('en-US') + ' short of'), 'gap for ' + e);
+  assert.equal(cost, fmt(+r(B, 'slots', false).loss.toFixed(2)) + ' / ' + fmt(+r(B, 'vp', false).loss.toFixed(2)), 'cost for ' + e);
+}
+assert.equal(efny(100000), 20000); assert.equal(efny(250000), 20000); assert.equal(efny(499), 0);
+k = r(15000, 'vp', true, 1000); assert.deepEqual([k.earn, L(k)], [5000, 230]);
+k = r(15000, 'vp', true, 3000); assert.deepEqual([k.earn, L(k)], [5000, 230]);
+k = r(15000, 'vp', true, 5000); assert.deepEqual([k.earn, L(k)], [4000, 184]); assert.deepEqual(k.days.slice().sort((a, b) => a - b), [1000, 2500]);
+assert.equal(31 + 27, 58);
+for (const s of ['Through December 31, 2026', 'every 500 Tier Credits', 'Daily Tier Credit Bonuses don\'t count', '1,000 for 2027, not 3,000', 'eight: Caesars Palace, Flamingo, Harrah\'s, Horseshoe, Paris, Planet Hollywood, The LINQ and The Vanderpump Hotel', 'posts by January 31, 2027', '4,000 earned in all', '$184', '58 at most', '27 winners of 2,027 Tier Credits', 'counts one fifth', 'href="#earn-for-next-year"', 'read 2026-12-08']) assert(html.includes(s), 'copy missing ' + s);
 console.log('ok');

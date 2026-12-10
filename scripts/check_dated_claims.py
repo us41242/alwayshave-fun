@@ -51,6 +51,8 @@ CLAIMS = [
      "RW December Tier Booster is over: rewrite #tier-booster and the lede pointer as past tense (keep the 2X price table as what a multiplier does), check rwlasvegas.com/gaming/casino-promotions for the next one"),
     ("guides/caesars-diamond/index.html", "2026-12-31", "<b>Until December 31, 2026:</b> Caesars adds 100 Tier Credits",
      "Caesars Earn for Next Year + Goodbye 2026 sweepstakes are over: rewrite #earn-for-next-year and the lede pointer as past tense (bonus posts by 2027-01-31), check caesars.com/myrewards/promotions for a successor; also the pointer in caesars-olympus #time-left"),
+    ("guides/station-boarding-pass-tiers/index.html", "2026-12-18", "<b>December 12 and 18, 2026</b>",
+     "Station December Gift Days are over: rewrite that h3 as past tense (keep the 300-base-point price and the 9 am Chairman/President pickup as the pattern), read stationcasinos.com/play/gaming-promotions/ for January's gift days and whether Bonus Multiplier Days still says Thursday and Sunday"),
     ("index.html", "2026-12-31", "Five of these programs stop counting on December 31",
      "homepage pointer to /players-cards-compared/#deadlines; rewrite with the same roll-forward"),
     ("guides/caesars-olympus/index.html", "2027-01-31", "redeemed by January 31, 2027",

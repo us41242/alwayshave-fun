@@ -36,4 +36,12 @@ for (const s of ['$18,750', '$10,000', '$50,000', '$20,000', '$5,000', '$3,750',
   assert.equal(75000 / 3, 25000); assert.equal(75000 / 6, 12500); assert.equal(75000 / (4 + 6), 7500); assert.equal(249 - 200, 49);
   for (const x of ['<b>$25,000</b> of MGM charges on the no-fee card or <b>$12,500</b> on the Iconic', 'a net <b>$49</b> a year', 'is 10 Tier Credits and Gold is $7,500', 'both set your tier to Pearl automatically', 'Neither page says one replaces the other', 'We earn nothing from either card', '<td>Annual fee</td><td>none</td><td>$249</td>', 'Gold is the one that changes what a trip costs']) assert(html.includes(x), 'copy missing ' + x);
   assert(!/firstbankcard|fnbo\.com|Apply now/i.test(html), 'no card application links (charter rule 6)'); }
+// #time-left (12-10): every cell re-derived from mgmx; the New Year's Eve posting rule and the two "MGM doesn't say" caveats pinned
+{ const t = html.split('id="mgm-left"')[1].split('</table>')[0], rows = t.split('<tr><td>').slice(1).map(x => x.split('</tr>')[0].replace(/<\/td>/g, '|').replace(/<[^>]+>/g, '').split('|').slice(0, 4));
+  const $ = n => '$' + n.toLocaleString('en-US'), cell = (goal, have) => { const k = r(goal, true, have); assert(k.days.length <= 3, 'plan over three days');
+    return !k.need ? 'already Gold' : (k.spend % 1 ? 'about ' + $(Math.round(k.spend / 100) * 100) : $(k.spend)) + ' on ' + k.days.length + ' day' + (k.days.length > 1 ? 's' : ''); };
+  assert.deepEqual(rows.map(x => x[0]), ['0', '20,000', '40,000', '60,000', '75,000', '100,000', '160,000']);
+  for (const [h, g, p, sp] of rows) { const have = +h.replace(/,/g, ''); assert.equal(g, cell(75000, have), 'gold from ' + h); assert.equal(p, cell(200000, have), 'platinum from ' + h); assert.equal(sp, $(r(200000, false, have).spend), 'spread from ' + h); }
+  assert.equal(r(75000, true, 60000).spend, 2500); assert.equal(r(75000, false, 60000).spend, 3750); assert.equal(r(200000, true, 100000).spend, 10000);
+  for (const x of ['one <b>$2,500</b> day', 'costs $3,750.', 'one $10,000 day from Platinum', 'posts at about 2:00 am on <b>January 1</b>', 'are posted nightly at or about 2:00 am PT and are deemed to be earned on the promotional day that they are posted', 'but the rules never address that night', 'but no page states it', 'ask at an MGM Rewards desk before you spend', 'href="#time-left"']) assert(html.includes(x), 'copy missing ' + x); }
 console.log('ok');

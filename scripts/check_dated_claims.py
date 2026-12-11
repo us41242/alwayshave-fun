@@ -23,6 +23,8 @@ CLAIMS = [
      "MGM Daily Tier Status Accelerator window (mgmresorts.com/en/mgm-rewards)"),
     ("guides/mgm-gold-platinum/index.html", "2026-12-31", "through December 31, 2026",
      "MGM Daily Tier Status Accelerator window; page calculator already degrades, prose does not"),
+    ("guides/mgm-gold-platinum/index.html", "2026-12-31", "What you can still reach before December 31",
+     "MGM #time-left is over: delete the table or rewrite as past tense; keep the 2:00 am posting rule only if a 2027 Accelerator exists"),
     ("guides/caesars-olympus/index.html", "2026-12-31", "300,000 Tier Credits earned by December 31, 2026",
      "Caesars Olympus qualification window and the 2027 threshold"),
     ("index.html", "2026-12-31", "300,000 Tier Credits by December 31, 2026",

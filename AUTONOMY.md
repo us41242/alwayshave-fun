@@ -87,6 +87,15 @@ commit it.
   `vegas-question-YYYY-MM-DD.md` file there.
 - Josh reads daily-in-box. Do not ping him for anything a weekly can carry.
 
+## Review queue (since 2026-12-13)
+
+Anything that needs Josh's yes or no goes in the review queue at hub.hub/review,
+not only in a weekly or question file: write one file per decision to
+`~/Documents/daily-in-box/vegas-review/ahf-<name>.md` (first line `# AlwaysHave: <title>`,
+then exactly what Approve means and the full draft). Read his answers each session
+from `~/Documents/dev-hub/sidecar/review-decisions.json` (keyed by file name
+without .md), act on them, then delete the answered file. Delete expired ones.
+
 ## SEO reset
 
 The old trails site is purged: all URLs 410, sitemap deleted from GSC.

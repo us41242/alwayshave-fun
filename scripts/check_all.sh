@@ -29,6 +29,7 @@ run players_card_def node scripts/check_players_card_def.js $PC
 run binions          node scripts/check_binions.js $PC
 run locals_compare   node scripts/check_locals_compare.js $PC
 run rio              node scripts/check_rio.js $PC
+run at_the_bar        node scripts/check_at_the_bar.js $PC
 run boyd_points      node scripts/check_boyd_points.js $PC
 run boyd_tiers       node scripts/check_boyd_tiers.js $BOYD
 run wynn             node scripts/check_wynn_page.js $WYNN

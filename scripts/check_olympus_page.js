@@ -33,6 +33,6 @@ for (const [, day, days, hold] of rows) {
   assert.equal(+hold.replace(/,/g, ''), 300000 - dayWorth * +days, `row December ${day}: wrong credits to hold`);
   const k2 = r('vp', true, +hold.replace(/,/g, '')); assert.equal(k2.days.length, +days); assert(k2.days.every(d => d === 5000));
 }
-assert(html.includes('only if you start by <b>December 12</b>'), 'time-left lede missing');
+assert(html.includes('that needed a first bonus day of <b>December 12</b>'), 'time-left lede missing');
 for (const s of ['id="what-is"', 'id="vs-seven-stars"', 'id="benefits"', 'twice the 150,000 that Seven Stars takes', '<td>Earned 40% faster</td>', 'Two to four nights, airfare up to $1,200, a $500 folio. Or 50,000 Reward Credits instead.', 'Seven nights at any Caesars Rewards destination. Airfare and folio not stated.', 'Complimentary suite upgrades, subject to availability', '"does not guarantee membership"', '<title>Caesars Olympus Tier:']) assert(html.includes(s), 'copy missing ' + s);
 console.log('ok');

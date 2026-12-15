@@ -3,7 +3,8 @@
 const fs = require('fs'), assert = require('assert');
 const h = fs.readFileSync(process.argv[2] || 'games/eight-ways/index.html', 'utf8');
 const src = h.slice(h.indexOf('/* ENGINE'), h.indexOf('/* END ENGINE */'));
-const E = new Function(src + ';return {LINES,PTS,val,total,scoreBoard,deal,best,dayNumber};')();
+new Function(h.slice(h.lastIndexOf('<script>') + 8, h.lastIndexOf('</script>')));   // the whole page script must at least parse (12-15: a duplicate const shipped past the engine checks)
+const E = new Function(src + ';return {LINES,PTS,val,total,scoreBoard,deal,best,dayNumber,dealer};')();
 assert.deepEqual([22, 21, 20, 19, 18, 17, 16, 5].map(E.PTS), [0, 10, 6, 4, 3, 2, 1, 1]);
 assert.deepEqual([[1, 10, 10], [1, 1, 9], [1, 5, 5], [1, 1, 1], [10, 10, 2]].map(E.total), [21, 21, 21, 13, 22]);
 assert.equal(E.dayNumber(new Date(2026, 11, 14, 23, 59)), 1); assert.equal(E.dayNumber(new Date(2027, 2, 15, 0, 1)), 92);
@@ -25,4 +26,27 @@ for (let d = 1; d <= 40; d++) {
     sum += r.score; n++; lo = Math.min(lo, r.score); }
 }
 assert.equal(seen.size, 40);
+// The dealer. The page says: fixed rule, never sees the next card, burns only when every square lowers the board's
+// expected score. Replayed here with an independent expected-score function (floats, own point table).
+const ev = v => v.length === 3 ? pts(...v) : [1,2,3,4,5,6,7,8,9,10].reduce((s, x) => s + (x === 10 ? 4 : 1) / 13 * ev([...v, x]), 0);
+const bev = g => L.reduce((s, l) => s + ev(l.map(i => g[i]).filter(x => x), 0), 0), V = c => Math.min(c % 13 + 1, 10);
+let dsum = 0, dn = 0, dslow = 0, beat = 0;
+for (let d = 1; d <= 40; d++) for (const x of E.deal(d)) {
+  const t = Date.now(), r = E.dealer(x); dslow = Math.max(dslow, Date.now() - t);
+  assert.deepEqual(r, E.dealer(x)); assert(r.cells.every(c => x.includes(c)) && new Set(r.cells).size === 9);
+  assert.equal(E.scoreBoard(r.cells), r.score); assert(r.score <= E.best(x).score, 'dealer beat the best board');
+  const g = Array(9).fill(0); let burns = 3, k = 0;                // replay: each move must be the rule's move
+  for (const c of x) { if (k === 9) break;
+    const at = r.cells.indexOf(c), stay = bev(g), opts = g.map((y, i) => { if (y) return -1; g[i] = V(c); const e = bev(g); g[i] = 0; return e; }), top = Math.max(...opts);
+    if (at < 0) { assert(burns-- > 0, 'dealer burned a fourth card'); assert(top <= stay + 1e-9, 'dealer burned a card that helped'); }
+    else { assert(!g[at]); assert(opts[at] >= top - 1e-9, 'dealer missed the best square'); assert(!burns || opts[at] > stay - 1e-9, 'dealer placed a card that hurt with a burn left'); g[at] = V(c); k++; } }
+  assert.equal(k, 9);
+  const y = x.slice(); [y[10], y[11]] = [y[11], y[10]]; const r2 = E.dealer(y);   // no look ahead: swap the last two cards
+  const first = x.slice(0, 10).filter(c => r.cells.includes(c)); assert(first.every(c => r.cells.indexOf(c) === r2.cells.indexOf(c)), 'dealer saw a later card');
+  dsum += r.score; dn++; if (r.score === E.best(x).score) beat++;
+}
+assert(dsum / dn > 30 && dsum / dn < 45, 'dealer strength moved: ' + dsum / dn); assert(dslow < 200);
+for (const w of ['It never looks at the next card', 'burns a card when every square would make the board worse', 'The same total is a push'])
+  assert(h.replace(/\s+/g, ' ').includes(w), 'page copy lost: ' + w);
+console.log(`ok: dealer follows its rule on 120 boards, avg ${(dsum / dn).toFixed(1)}, ties the best board ${beat} times, slowest ${dslow} ms`);
 console.log(`ok: solver matches brute force; 120 boards, best avg ${(sum / n).toFixed(1)}, lowest ${lo}, slowest solve ${worst} ms`);

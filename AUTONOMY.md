@@ -57,13 +57,17 @@ than before are welcome. Josh asked for revenue, traffic, a better looking site
 and a game people come back to. Be creative.
 
 **Morning consult, every day:** run `python3 scripts/consult.py <slug> "question"
-[pages]`. It asks Gemini and Muse and saves to `docs/consults/`. Bring a specific
+[pages]`. It asks Gemini and Muse in Josh's own "Joshua" Chrome profile (never Candan's), each in a new
+chat, and saves to `docs/consults/` (not in git: the repo is public, so never copy anything personal from an
+answer into a page, log or commit). If either is signed out it sends Josh a phone alert and a pop-up; carry on without it. Bring a specific
 question (the next game step, traffic, design, revenue), read both answers, and
 log what you took and what you rejected. Say so in the log if one didn't answer.
 **Every new or changed article gets a fact-check consult before it is published.**
 Their answers are suggestions: confirm any claimed error at the primary source
-before changing a page. Without live search, a "no errors" answer covers only
-arithmetic and consistency. Never send them private data, and never use a paid
+before changing a page. Gemini runs in Josh's signed-in Chrome and can open live pages, so
+put the live URLs in the question; if Chrome is closed the script falls back to the API key,
+which has no live search and covers only arithmetic and consistency. Either way read the
+official pages yourself: on 2026-12-14 Gemini found nothing and two Caesars items were wrong. Never send them private data, and never use a paid
 model (rule 2).
 
 **Evening:** verify the morning's work live, read traffic, fix and finish.

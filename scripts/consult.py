@@ -2,18 +2,17 @@
 """Ask Gemini and Muse the same question; print and save both answers.
 
 usage: consult.py <slug> "question" [page.html ...]     (pages are stripped to text and appended)
-Saves docs/consults/YYYY-MM-DD-<slug>.md. Exit 0 = both answered, 3 = only one did, 1 = neither.
+Uses the signed-in sites in Josh's own Chrome profile; Gemini falls back to the free API key.
+Saves docs/consults/YYYY-MM-DD-<slug>.md, which git ignores because this repo is public. Exit 0 = both answered, 3 = only one did, 1 = neither.
 Answers are suggestions, not sources: check every claimed error against the program's own page.
 Never send private data: the free tiers may train on what they receive.
 """
-import datetime, html, json, pathlib, re, sys, time, urllib.error, urllib.request
+import datetime, html, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KEYS = pathlib.Path.home() / "Documents/Environmental Variables/GLOBAL.txt"
 # Pro and Gemini 4 have no free quota on this key (checked 2026-12-14). First one that answers wins.
 GEMINI = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]
-# Listed at $0 in and out. Not switched to a paid Muse model without Josh's OK (AUTONOMY rule 2).
-MUSE = "meta/muse-ember-1.1"
 
 
 def key(name):
@@ -51,17 +50,129 @@ def gemini(prompt):
     raise RuntimeError("; ".join(errs))
 
 
+def hub(browser, cmd, **args):
+    """One command to one Chrome profile through ghosthand (~/ghosthand-mcp)."""
+    r = subprocess.run(["node", str(pathlib.Path.home() / "ghosthand-mcp/gh.js"), str(browser), cmd, json.dumps(args)],
+                       capture_output=True, text=True, timeout=90)
+    i = r.stdout.find("{")
+    d = json.JSONDecoder().raw_decode(r.stdout[i:])[0] if i >= 0 else {}
+    if not d.get("ok"):
+        raise RuntimeError(f"bridge {cmd}: {d.get('error') or r.stderr[:200]}")
+    return d["result"]
+
+
+def profiles():
+    """Indexes of the Chrome profiles the bridge can reach now, with their tabs."""
+    out = {}
+    for i in range(6):
+        try:
+            out[i] = hub(i, "list_tabs")
+        except RuntimeError:
+            break
+    return out
+
+
+def josh_tab():
+    """Open a tab in the "Joshua" profile (Default) and return (browser, tab). Josh, 2026-12-14: use that
+    profile, never Candan's. The bridge can't name profiles, so Chrome itself opens a marked page there and
+    we look for which connected browser has it."""
+    before, mark = len(profiles()), f"https://alwayshave.fun/robots.txt?consult={time.time_ns()}"
+    subprocess.Popen(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--profile-directory=Default", mark],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    for _ in range(20):
+        time.sleep(2)
+        now = profiles()
+        for i, tabs in now.items():
+            for t in tabs:
+                if t["url"] == mark:
+                    if len(now) > before and before:   # a newly connected profile becomes everyone's default: put it back
+                        subprocess.run(["node", str(pathlib.Path.home() / "ghosthand-mcp/gh.js"), "switch"], capture_output=True)
+                    return i, t["id"]
+    raise RuntimeError("the Joshua Chrome profile did not connect to the bridge")
+
+
+def alert(site):
+    """Josh asked for both: a phone push and a pop-up on this screen."""
+    msg = f"Please sign in to {site} in your Joshua Chrome profile. The Vegas site's daily consult needs it."
+    try:
+        topic = (pathlib.Path.home() / ".config/ahf/ntfy_topic").read_text().strip()
+        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{topic}", msg.encode(),
+                               {"Title": f"Sign in needed: {site}", "Priority": "high"}), timeout=20).read()
+    except Exception as e:
+        print(f"ntfy failed: {e}", file=sys.stderr)
+    subprocess.Popen(["osascript", "-e", f'display alert "Sign in needed: {site}" message "{msg}"'],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+# site: (address, message box, signed-in test, newest answer)
+WEB = {
+    "Gemini": ("https://gemini.google.com/app", "div.ql-editor[contenteditable=\"true\"]",
+               "!!document.querySelector('[aria-label*=\"joshuaedrake@gmail.com\"]')",
+               "(()=>{const r=[...document.querySelectorAll('model-response')].pop();return r?r.innerText:''})()"),
+    # Muse is also Josh's personal assistant: always a fresh side chat, never his main chat.
+    "Muse": ("https://muse.ai/thread/new", "textarea[aria-label=\"Message\"]",
+             "!/Log in or create an account/.test(document.body.innerText)",
+             "document.body.innerText.split('Assistant message:').slice(1).join('\\n').split('\\nClose panel')[0]"),
+}
+
+
+def ask_web(site, prompt):
+    url, box, signed_in, answer = WEB[site]
+    browser, tab = josh_tab()
+    def ev(js):
+        v = hub(browser, "eval", tabId=tab, expression=js)
+        if not v.get("ok", True):
+            raise RuntimeError(f"page script: {v}")
+        return v.get("value")
+    try:
+        hub(browser, "navigate", tabId=tab, url=url)
+        el = f"document.querySelector({json.dumps(box)})"
+        for _ in range(20):
+            time.sleep(2)
+            if ev(f"!!{el}&&document.body.innerText.length>50"):
+                break
+        time.sleep(5)
+        if not ev(f"!!{el}&&{signed_in}"):
+            alert(site)
+            raise RuntimeError("signed out; Josh was alerted")
+        got = ev(f"(()=>{{const e={el};e.focus();document.execCommand('selectAll');"
+                 f"document.execCommand('insertText',false,{json.dumps(prompt)});return (e.value||e.innerText).length}})()")
+        if not got or got < len(prompt) * 0.8:
+            raise RuntimeError(f"message box took {got} of {len(prompt)} characters")
+        time.sleep(1)
+        hub(browser, "press_key", tabId=tab, key="Enter", selector=box)
+        last, same = "", 0
+        for _ in range(72):                      # up to 6 minutes; done = unchanged for 40 s
+            time.sleep(5)
+            t = ev(answer) or ""
+            same = same + 1 if t == last and len(t) > 40 else 0
+            last = t
+            if same >= 8:
+                return f"{url.split('/')[2]}, signed in, live web", re.sub(r"^\s*Gemini said", "", t).strip()
+        raise RuntimeError(f"no finished answer in 6 minutes; got {len(last)} characters")
+    finally:
+        hub(browser, "close_tab", tabId=tab)
+
+
+NO_PRIVATE = ("Use public web pages only. Do not open or mention my email, calendar, files, memory, "
+              "health or anything else personal, and do not take any action. Answer in this chat only.\n\n")
+
+
+def gemini_any(prompt):
+    try:
+        return ask_web("Gemini", NO_PRIVATE + prompt)
+    except Exception as e:
+        print(f"Gemini web failed ({e}); using the API key", file=sys.stderr)
+        return gemini(prompt)
+
+
 def muse(prompt):
-    k = key("AI_GATEWAY_API_KEY")
-    if not k:
-        raise RuntimeError("no AI_GATEWAY_API_KEY in GLOBAL.txt (Josh creates it in Vercel)")
-    d = post("https://ai-gateway.vercel.sh/v1/chat/completions", {"authorization": f"Bearer {k}"},
-             {"model": MUSE, "messages": [{"role": "user", "content": prompt}]})
-    return MUSE, d["choices"][0]["message"]["content"]
+    return ask_web("Muse", NO_PRIVATE + prompt)
 
 
 def page_text(path):
     t = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", pathlib.Path(path).read_text())
+    t = re.sub(r"<sup\b[^>]*>(.*?)</sup>", r" [note \1]", t)  # "$1<sup>3</sup>" used to read as "$13"
     t = re.sub(r"</(td|th)>", " | ", re.sub(r"</(p|tr|h\d|li|div)>", "\n", t))
     return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", "", t))))
 
@@ -71,7 +182,7 @@ def main():
     today = datetime.date.today().isoformat()
     prompt = f"Today is {today}.\n\n{q}" + "".join(f"\n\n===== PAGE {p} =====\n{page_text(p)}" for p in pages)
     out, ok = [f"# Consult {today}: {slug}\n\n## Asked\n\n{q}\n\nPages: {', '.join(pages) or 'none'}"], 0
-    for name, ask in (("Gemini", gemini), ("Muse", muse)):
+    for name, ask in (("Gemini", gemini_any), ("Muse", muse)):
         try:
             model, text = ask(prompt)
             out.append(f"## {name} ({model})\n\n{text}")

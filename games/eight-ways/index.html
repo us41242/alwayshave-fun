@@ -229,7 +229,7 @@ function draw() {
     const show = btn(label, () => {
       show.remove(); const m = document.createElement('div'); m.className = 'mini'; m.setAttribute('aria-label', label.slice(5));
       r.cells.forEach(c => { const k = document.createElement('div'); face(k, c); m.append(k); });
-      const cap = document.createElement('div'); cap.className = 'slot'; cap.textContent = label.slice(9) + ', ' + r.score + ' points'; $('msg').append(cap, m);
+      const cap = document.createElement('div'); cap.className = 'slot'; cap.textContent = label[9].toUpperCase() + label.slice(10) + ', ' + r.score + ' points'; $('msg').append(cap, m);
     });
   });
   if (!last) btn('Next board', () => { g.b++; fresh = -1; if (g.day) save('ew-daily', g); draw(); }, 1);

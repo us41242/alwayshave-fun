@@ -104,20 +104,24 @@ def alert(site):
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 
-# site: (address, message box, signed-in test, newest answer)
+# site: (address, message box, signed-in test)
 WEB = {
     "Gemini": ("https://gemini.google.com/app", "div.ql-editor[contenteditable=\"true\"]",
-               "!!document.querySelector('[aria-label*=\"joshuaedrake@gmail.com\"]')",
-               "(()=>{const r=[...document.querySelectorAll('model-response')].pop();return r?r.innerText:''})()"),
+               "!!document.querySelector('[aria-label^=\"Google Account:\"]')"),
     # Muse is also Josh's personal assistant: always a fresh side chat, never his main chat.
     "Muse": ("https://muse.ai/thread/new", "textarea[aria-label=\"Message\"]",
-             "!/Log in or create an account/.test(document.body.innerText)",
-             "document.body.innerText.split('Assistant message:').slice(1).join('\\n').split('\\nClose panel')[0]"),
+             "!/Log in or create an account/.test(document.body.innerText)"),
 }
 
 
 def ask_web(site, prompt):
-    url, box, signed_in, answer = WEB[site]
+    url, box, signed_in = WEB[site]
+    # The answer comes back between markers, so a short answer counts, we know when it is finished, and nothing
+    # else on the page is read (Muse lists Josh's private activity beside the chat). The whole marker is never
+    # written in the prompt, or the prompt itself would match.
+    code = str(time.time_ns())[-7:]
+    prompt = (f'Format: put a first line made of the word BEGIN, a hyphen and the number {code}, and a last line made '
+              f'of the word END, a hyphen and the same number.\n\n{prompt}')
     browser, tab = josh_tab()
     def ev(js):
         v = hub(browser, "eval", tabId=tab, expression=js)
@@ -141,15 +145,12 @@ def ask_web(site, prompt):
             raise RuntimeError(f"message box took {got} of {len(prompt)} characters")
         time.sleep(1)
         hub(browser, "press_key", tabId=tab, key="Enter", selector=box)
-        last, same = "", 0
-        for _ in range(72):                      # up to 6 minutes; done = unchanged for 40 s
+        for _ in range(96):                      # up to 8 minutes
             time.sleep(5)
-            t = ev(answer) or ""
-            same = same + 1 if t == last and len(t) > 40 else 0
-            last = t
-            if same >= 8:
-                return f"{url.split('/')[2]}, signed in, live web", re.sub(r"^\s*Gemini said", "", t).strip()
-        raise RuntimeError(f"no finished answer in 6 minutes; got {len(last)} characters")
+            m = re.findall(rf"BEGIN-{code}(.*?)END-{code}", ev("document.body.innerText") or "", re.S)
+            if m and m[-1].strip():
+                return f"{url.split('/')[2]}, signed in, live web", m[-1].strip()
+        raise RuntimeError("no finished answer in 8 minutes")
     finally:
         hub(browser, "close_tab", tabId=tab)
 

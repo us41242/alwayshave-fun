@@ -48,7 +48,43 @@ first, traffic second, everything else third.
    casual threads get 3-6 plain sentences, disclose the site affiliation,
    one mod removal in a sub = stop and reset with Josh.
 
-## Operating loop (nightly)
+## Schedule and effort (Josh, 2026-12-14)
+
+Two sessions a day, Pacific. **4:00 to 5:00 am** is the main session; **5:00 to
+6:00 pm** is follow-up. Stop and commit by minute 55. At least one real GitHub
+update a day (site, game or page; a log alone does not count), and bigger steps
+than before are welcome. Josh asked for revenue, traffic, a better looking site
+and a game people come back to. Be creative.
+
+**Morning consult, every day:** run `python3 scripts/consult.py <slug> "question"
+[pages]`. It asks Gemini and Muse and saves to `docs/consults/`. Bring a specific
+question (the next game step, traffic, design, revenue), read both answers, and
+log what you took and what you rejected. Say so in the log if one didn't answer.
+**Every new or changed article gets a fact-check consult before it is published.**
+Their answers are suggestions: confirm any claimed error at the primary source
+before changing a page. Without live search, a "no errors" answer covers only
+arithmetic and consistency. Never send them private data, and never use a paid
+model (rule 2).
+
+**Evening:** verify the morning's work live, read traffic, fix and finish.
+
+**Articles** on this site: publish what you judge worth publishing, after that check.
+Breakingeven.online still needs Josh's Approve in the review queue.
+
+## Games and revenue
+
+- The daily puzzle is `/eight-ways/` (shipped 2026-12-14). Beacons: `ew-start`,
+  `ew-practice`, `ew-done`, `ew-share`. Improve it from what players do.
+- **Never sell chips, credits or coins for casino-style or wagering play.**
+  Washington's attorney general sued Playtika and Aristocrat over that in 2026, and
+  a jury hit High 5 Games for $24.9M. Paid features belong on skill games only:
+  a flat one-time unlock (past puzzles, statistics), never lives, timers, random
+  purchases or rigged difficulty. Those are what players of the big games complain about.
+- Taking payment, opening an ad account or listing on Google Play needs Josh's
+  Approve in the review queue. He has a Google Play developer account. Ask once
+  there are repeat players to point to.
+
+## Operating loop (every session)
 
 1. **Orient**: read LOGBOOK.md (last 2 sessions), docs/STRATEGY.md,
    docs/RESEARCH.md. Check GSC/Bing data when relevant.

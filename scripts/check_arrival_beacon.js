@@ -17,6 +17,7 @@ const block = html => {
 // sitemap URL -> the file that serves it (worker maps /final-hand/ and /video-poker-trainer/ to games/)
 const FILE = {
   '/': 'index.html',
+  '/eight-ways/': 'games/eight-ways/index.html',
   '/final-hand/': 'games/final-hand/index.html',
   '/video-poker-trainer/': 'games/video-poker/index.html',
   '/tournament-bet-sizer/': 'tools/tournament-bet-sizer/index.html',
@@ -26,7 +27,7 @@ const FILE = {
 const root = path.join(__dirname, '..');
 const urls = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8')
   .match(/<loc>([^<]*)<\/loc>/g).map(m => new URL(m.slice(5, -6)).pathname);
-assert.equal(urls.length, 17, 'sitemap page count changed: ' + urls.length);
+assert.equal(urls.length, 18, 'sitemap page count changed: ' + urls.length);
 
 // the beacon derives its slug the same way the page does, so run the page's own expression
 const slug = p => '/e/v-' + (p.replace(/\//g, '') || 'home');

@@ -8,6 +8,7 @@
 // ponytail: allowlist map instead of a router; grow it as pages ship.
 const ROUTES = {
   '/': '/index.html',
+  '/eight-ways/': '/games/eight-ways/index.html',
   '/final-hand/': '/games/final-hand/index.html',
   '/blackjack-tournament-strategy/': '/guides/blackjack-tournament-strategy/index.html',
   '/casino-comps/': '/guides/casino-comps/index.html',

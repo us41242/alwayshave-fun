@@ -54,7 +54,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p class="lede">MGM Rewards Gold takes 75,000 Tier Credits in a calendar year and Platinum takes 200,000. MGM publishes exactly one earn rate: 4 Tier Credits per $1 on hotel stays, dining, shows and spa. At that rate Gold is $18,750 of spend and Platinum is $50,000. Until December 31, 2026, MGM's Daily Tier Status Accelerator cuts that to <b>$10,000</b> for Gold in one day and <b>$20,000</b> for Platinum in two. <a href="#time-left">What you can still reach before December 31</a>, from the Tier Credits you already have, is below.</p>
 
 <h2>Every MGM tier, priced</h2>
-<table>
+<table class="cards">
 <tr><th>Tier (Tier Credits)</th><th>Spend, spread out</th><th>Spend, Accelerator days</th><th>The plan</th></tr>
 <tr><td>Pearl (20,000)</td><td>$5,000</td><td><b>$3,750</b></td><td>one day of 10,000 (+5,000), then 5,000 more</td></tr>
 <tr><td>Gold (75,000)</td><td>$18,750</td><td><b>$10,000</b></td><td>one day of 40,000 (+60,000), or two of 20,000 (+20,000 each)</td></tr>
@@ -65,8 +65,8 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <div class="ex">Gold in one day: $10,000 of eligible spend at an MGM Las Vegas property, all of it posting the same promotional day. That's 40,000 Tier Credits earned plus the 60,000 bonus, 100,000 in all, which clears Gold with 25,000 to spare. A second $10,000 day later in the year makes it 200,000: Platinum.</div>
 
 <h2 id="time-left">What you can still reach before December 31</h2>
-<p>The 2026 count closes at the end of December 31, and so does the Accelerator. Every plan below fits in three days or fewer, and December 31 is itself a promotional day. Each cell is the cheapest route from where you stand: eligible spend at 4 Tier Credits per $1, and how many Accelerator days it has to land on. Without the Accelerator the same gap costs the amount in the last column.</p>
-<div class="scroll"><table id="mgm-left">
+<p>The 2026 count closes at the end of December 31, and so does the Accelerator. Every plan below fits in three days or fewer, and December 31 is itself a promotional day. Each cell is the cheapest route from where you stand: eligible spend at 4 Tier Credits per $1, and how many Accelerator days it has to land on. Without the Accelerator the same gap costs the last amount listed.</p>
+<div class="scroll"><table class="cards lab" id="mgm-left">
 <tr><th>Tier Credits you have now</th><th>To Gold (75,000)</th><th>To Platinum (200,000)</th><th>To Platinum, spread out</th></tr>
 <tr><td>0</td><td><b>$10,000</b> on 1 day</td><td><b>$20,000</b> on 2 days</td><td>$50,000</td></tr>
 <tr><td>20,000</td><td><b>$7,500</b> on 2 days</td><td><b>$20,000</b> on 2 days</td><td>$45,000</td></tr>
@@ -231,5 +231,7 @@ if (typeof document !== 'undefined') {
   calc();
 }
 </script>
+<script>/* Phones: label each cell with its column heading; site.css turns the rows into cards under 600px. */
+document.querySelectorAll('table.cards').forEach(t => { [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = t.rows[0].cells[i].textContent; })); t.classList.add('on'); });</script>
 </body>
 </html>

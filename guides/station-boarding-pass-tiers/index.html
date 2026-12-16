@@ -53,7 +53,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p class="lede">Station Casinos sets Boarding Pass status by status credits earned in a six-month period: Gold at 1,000, Platinum at 40,000, President at 100,000 and Chairman at 300,000. Station publishes the rate for every kind of spend, and the rates are far apart. Slots earn 3 credits per $1 and video poker earns 1. Hotel stays earn <b>50</b>. So Platinum is $13,334 of slot coin-in, $40,000 of video poker, or <b>$800 of hotel stays</b>. What none of it buys is <a href="#food-comps">a food comp</a>. Comps come from points, and Station's <a href="#multiplier-days">10x point days on Thursdays and Sundays</a> move those more than any tier does.</p>
 
 <h2>Every Boarding Pass tier, priced</h2>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards">
 <tr><th>Tier (credits)</th><th>Hotel (50/$1)</th><th>Bars (30/$1)</th><th>Steakhouse (20/$1)</th><th>Restaurants (10/$1)</th><th>Slots (3/$1)</th><th>Video poker (1/$1)</th></tr>
 <tr><td>Gold (1,000)</td><td><b>$20</b></td><td>$34</td><td>$50</td><td>$100</td><td>$334</td><td>$1,000</td></tr>
 <tr><td>Platinum (40,000)</td><td><b>$800</b></td><td>$1,334</td><td>$2,000</td><td>$4,000</td><td>$13,334</td><td>$40,000</td></tr>
@@ -142,7 +142,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <h2 id="multiplier-days">10x point days: what Thursday and Sunday are worth</h2>
 <p>Station's gaming promotions page lists <b>Bonus Multiplier Days: 10x points on slots and video poker, every Thursday and Sunday</b>, at Red Rock, Durango, Green Valley Ranch, Palace, Boulder, Sunset and Santa Fe. It is for invited Boarding Pass members with a Nevada ID. You activate it by swiping at a kiosk or redeeming it in the STN Mobile app, and it applies to that day and that casino only. One multiplier per day, and it can't be combined with another multiplier offer.</p>
 <p>Ten times the points is ten times the comp rate, since 1,000 points is still $1. Slots go from 0.10% back to <b>1.00%</b>. Video poker goes from 0.05% to <b>0.50%</b>. Per $1,000 of coin-in:</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards">
 <tr><th>Game (house edge)</th><th>Points back, normal day</th><th>Points back, 10x day</th><th>Expected loss</th><th>10x day, net</th></tr>
 <tr><td>Slots (6.50%)</td><td>$1.00</td><td>$10.00</td><td>$65.00</td><td>&minus;$55.00</td></tr>
 <tr><td>8/5 Jacks or Better (2.70%)</td><td>$0.50</td><td>$5.00</td><td>$27.00</td><td>&minus;$22.00</td></tr>
@@ -211,5 +211,7 @@ if (typeof document !== 'undefined') {
   calc();
 }
 </script>
+<script>/* Phones: label each cell with its column heading; site.css turns the rows into cards under 600px. */
+document.querySelectorAll('table.cards').forEach(t => { [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = t.rows[0].cells[i].textContent; })); t.classList.add('on'); });</script>
 </body>
 </html>

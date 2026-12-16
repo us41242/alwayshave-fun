@@ -55,7 +55,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p class="toc">On this page: <a href="#tiers">the four tiers</a> &middot; <a href="#year">the tier year</a> &middot; <a href="#free-credit">what FREE CREDIT costs</a> &middot; <a href="#benefits">every published benefit</a> &middot; <a href="#comp-dollars">COMP DOLLARS</a> &middot; <a href="#ways-in">ways in without play</a> &middot; <a href="#calc">calculator</a> &middot; <a href="#questions">questions</a> &middot; <a href="#sources">sources</a></p>
 
 <h2 id="tiers">The four tiers</h2>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards one">
 <tr><th>Tier</th><th>Tier Credits in a calendar year</th><th>What arriving here changes</th></tr>
 <tr><td>Red</td><td>0 &ndash; 6,999</td><td>Slot points for FREE CREDIT, COMP DOLLARS, hotel discounts up to 30%, 30% off an MSC cruise fare.</td></tr>
 <tr><td>Platinum</td><td>7,000 &ndash; 69,999</td><td><b>+20% on slot points</b>, free self-parking, Buffet priority, birthday FREE CREDIT, $100 spa and $150 birthday dinner credit, a complimentary MSC cruise.</td></tr>
@@ -69,7 +69,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2 id="free-credit">What FREE CREDIT really costs</h2>
 <p>This is the one Wynn number you can multiply. Slots earn <b>1 slot point per $5</b> of coin-in, video poker <b>1 per $10 or 1 per $20</b> depending on the game, and every <b>500 points is $5 of FREE CREDIT</b> at Wynn and Encore Las Vegas. That is a <b>0.20%</b> rebate on reels, the same as Caesars, and 0.10% or 0.05% on video poker. Wynn&rsquo;s tier chart adds a bonus on slot points of <b>20% at Platinum</b> and <b>30% at Black</b>; read as 20% and 30% more points, the reel rebate becomes 0.24% and 0.26%.</p>
-<div class="scroll"><table id="fc">
+<div class="scroll"><table class="cards" id="fc">
 <tr><th>Tier</th><th>Coin-in for $5 FREE CREDIT, slots</th><th>Expected loss at 7.74%</th><th>Video poker, 1 per $10</th><th>Expected loss at 0.46%</th></tr>
 <tr><td>Red</td><td>$2,500</td><td><b>$193.50</b></td><td>$5,000</td><td><b>$23.00</b></td></tr>
 <tr><td>Platinum (+20%)</td><td>$2,083.33</td><td>$161.25</td><td>$4,166.67</td><td>$19.17</td></tr>
@@ -223,5 +223,7 @@ if (typeof document !== 'undefined') {
   calc();
 }
 </script>
+<script>/* Phones: label each cell with its column heading; site.css turns the rows into cards under 600px. */
+document.querySelectorAll('table.cards').forEach(t => { [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = t.rows[0].cells[i].textContent; })); t.classList.add('on'); });</script>
 </body>
 </html>

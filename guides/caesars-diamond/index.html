@@ -69,7 +69,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2>Every Caesars tier, priced</h2>
 <p>The bonus pays one level per promotional day, every day, so the higher tiers stack several bonus days.</p>
-<table>
+<table class="cards">
 <tr><th>Tier (Tier Credits)</th><th>Slots spread</th><th>Slots, bonus days</th><th>Video poker spread</th><th>Video poker, bonus days</th></tr>
 <tr><td>Platinum (5,000)</td><td>$2,000</td><td>$1,000</td><td>$230</td><td><b>$115</b></td></tr>
 <tr><td>Diamond (15,000)</td><td>$6,000</td><td>$2,000</td><td>$690</td><td><b>$230</b></td></tr>
@@ -80,7 +80,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2 id="earn-for-next-year">Earn for Next Year: December play that counts toward 2027</h2>
 <p>Tier Credits reset to 0 on January 1, so a credit earned in December normally does nothing for next year. <b>Through December 31, 2026</b> Caesars has an offer that changes that. For every 500 Tier Credits you earn between November 1 and December 31, 2026, Caesars adds 100 Tier Credits to your 2027 Tier Score. You have to register first, in the Caesars Rewards app. The same credits still count in full toward your 2026 tier.</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards lab">
 <tr><th>Earned Nov 1 to Dec 31</th><th>Added to 2027</th><th>Where 2027 starts</th><th>What those credits cost to earn (slots / video poker)</th></tr>
 <tr><td>500</td><td>100</td><td>Gold</td><td>$40 / $4.60</td></tr>
 <tr><td>5,000</td><td>1,000</td><td>Gold, 4,000 short of Platinum</td><td>$400 / $46</td></tr>
@@ -89,7 +89,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <tr><td>75,000</td><td>15,000</td><td><b>Diamond</b></td><td>$6,000 / $690</td></tr>
 <tr><td>100,000</td><td>20,000, the maximum</td><td>Diamond, 5,000 short of Diamond Plus</td><td>$8,000 / $920</td></tr>
 </table></div>
-<p>The last column is the expected loss of earning the bonus credits the ordinary way in 2027, on reel slots at 8% and on 9/6 video poker at 0.46%, without bonus days. The bonus is a 20% rebate, paid in next year's Tier Credits.</p>
+<p>The last amount in each row is the expected loss of earning the bonus credits the ordinary way in 2027, on reel slots at 8% and on 9/6 video poker at 0.46%, without bonus days. The bonus is a 20% rebate, paid in next year's Tier Credits.</p>
 <p>From Caesars' official rules for the offer:</p>
 <ul>
   <li><b>Register once, in the app.</b> Log in to the Caesars Rewards app and accept the Earn for Next Year offer. The rules say you earn toward it "after registering". They don't say credits earned before you registered are counted, so register before you play.</li>
@@ -105,7 +105,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2 id="tiers">Every Caesars Rewards tier, and what it gets you</h2>
 <p>Six tiers, set by the Tier Credits you earn from January 1 to December 31. The status you earn is for the following year. From Caesars' own benefits grid, the main things each tier adds; each tier keeps what the tiers below it get, except the Celebration Dinner.</p>
-<table>
+<table class="cards one">
 <tr><th>Tier</th><th>Tier Credits</th><th>What it adds</th></tr>
 <tr><td>Gold</td><td>0&ndash;4,999</td><td>Reward Credits on play and spend, free play at $1 per 200 Reward Credits, 10% off best available room rates.</td></tr>
 <tr><td>Platinum</td><td>5,000&ndash;14,999</td><td>Free valet and self-parking at many properties, 15% off in casino gift shops, tier matches with Wyndham Rewards and National Emerald Club, a complimentary Atlantis stay (restrictions apply).</td></tr>
@@ -265,5 +265,7 @@ if (typeof document !== 'undefined') {
   calc();
 }
 </script>
+<script>/* Phones: label each cell with its column heading; site.css turns the rows into cards under 600px. */
+document.querySelectorAll('table.cards').forEach(t => { [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = t.rows[0].cells[i].textContent; })); t.classList.add('on'); });</script>
 </body>
 </html>

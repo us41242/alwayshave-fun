@@ -17,7 +17,7 @@ assert.equal(10000 * VAL, 100); assert.equal(10000 * SLOT * 0.08, 1000); assert.
 // Rio's published match table, row by row
 const M = { 'Caesars Rewards': ['Gold', 'Platinum', 'Diamond Plus, Diamond Elite, Seven Stars'], 'MGM Rewards': ['Pearl', 'Gold', 'Platinum, NOIR'],
   'Station Boarding Pass': ['Gold', 'Platinum', 'President, Chairman'], 'Boyd Rewards': ['Sapphire', 'Emerald', 'Onyx, Titanium'] };
-const tbl = sec.split('<table id="riomatch">')[1].split('</table>')[0];
+const tbl = sec.split('id="riomatch">')[1].split('</table>')[0];
 for (const k in M) assert(tbl.includes(`<tr><td><b>${k}</b></td>` + M[k].map(c => `<td>${c}</td>`).join('') + '</tr>'), 'match row ' + k);
 assert(tbl.includes('<td class="na">No match</td><td>Emerald, Amber</td><td>Diamond, Turquoise</td>'), 'Palms row');
 for (const t of ['$40 of free play', '$15 cash at South Point, $10 at Club One and $5 at Boyd', 'trails South Point&rsquo;s $7.50', 'None of it is cash',

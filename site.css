@@ -12,6 +12,7 @@ body{
   color:var(--cream);
   font-family:"Libre Franklin", system-ui, sans-serif;
   font-size:16px; line-height:1.55; min-height:100vh; padding:1rem;
+  overflow-wrap:break-word; /* long source URLs made two pages scroll sideways on a phone */
 }
 .wrap{max-width:720px;margin:0 auto}
 nav{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1.4rem;font-size:.9rem}
@@ -48,3 +49,16 @@ li{margin:.3rem 0}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:.8rem;font-size:.85rem;color:var(--dim)}
 footer a{color:var(--dim)}
 @media(max-width:600px){body{padding:.7rem;font-size:15px}h1{font-size:2.1rem}}
+/* Phones: a wide table marked class="cards" shows one card per row. The page's last script copies each
+   column heading into data-l and adds .on, so without JS it stays a plain table. "one" = one column;
+   "lab" = label the card's heading too (for headings that are bare numbers). */
+@media(max-width:600px){
+  table.cards.on,table.cards.on tbody{display:block;min-width:0;font-size:.95rem}
+  table.cards.on tr{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;margin:.6rem 0}
+  table.cards.one.on tr{grid-template-columns:1fr}
+  table.cards.on tr:first-child{display:none}
+  table.cards.on td{border:0;padding:0;min-width:0}
+  table.cards.on td:first-child{grid-column:1/-1;font-weight:700;font-size:1.05rem;position:static;background:none;white-space:normal}
+  table.cards.on td:last-child:nth-child(even){grid-column:1/-1}
+  table.cards.on td:not(:first-child)::before,table.cards.lab td::before{content:attr(data-l);display:block;color:var(--dim);font-size:.78rem;font-weight:400;line-height:1.35}
+}

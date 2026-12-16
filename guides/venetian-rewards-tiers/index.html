@@ -53,7 +53,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p class="lede">Venetian Rewards sets status by Tier Points earned in a tier year that runs March 1 to the end of February: Sapphire at 3,000, Ruby at 20,000 and Diamond at 50,000. The Venetian publishes every earn rate. Slots earn 1 Tier Point per $4 of coin-in and video poker 1 per $10, but money spent at the resort on rooms, dining, shows, retail and spa earns <b>2 per $1</b>. So Ruby is $80,000 of slot coin-in, $200,000 of video poker, or <b>$10,000 of resort spend</b>.</p>
 
 <h2>Every Venetian Rewards tier, priced</h2>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards">
 <tr><th>Tier (Tier Points)</th><th>Resort spend (2/$1)</th><th>Table theo (2/$1)</th><th>Slots (1/$4)</th><th>Video poker (1/$10)</th></tr>
 <tr><td>Sapphire (3,000)</td><td><b>$1,500</b></td><td>$1,500</td><td>$12,000</td><td>$30,000</td></tr>
 <tr><td>Ruby (20,000)</td><td><b>$10,000</b></td><td>$10,000</td><td>$80,000</td><td>$200,000</td></tr>
@@ -63,7 +63,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2>Spend buys something. Play costs something.</h2>
 <p>The slot and video poker columns are coin-in, not cost. Most of what goes through a machine comes back, and what you lose on average is coin-in times the house edge.</p>
-<table>
+<table class="cards">
 <tr><th>Tier</th><th>Slots: expected loss at 7.74%</th><th>9/6 Jacks or Better: expected loss at 0.46%</th><th>Tables: theo</th></tr>
 <tr><td>Sapphire</td><td>$929</td><td><b>$138</b></td><td>$1,500</td></tr>
 <tr><td>Ruby</td><td>$6,192</td><td><b>$920</b></td><td>$10,000</td></tr>
@@ -167,5 +167,7 @@ if (typeof document !== 'undefined') {
   calc();
 }
 </script>
+<script>/* Phones: label each cell with its column heading; site.css turns the rows into cards under 600px. */
+document.querySelectorAll('table.cards').forEach(t => { [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = t.rows[0].cells[i].textContent; })); t.classList.add('on'); });</script>
 </body>
 </html>

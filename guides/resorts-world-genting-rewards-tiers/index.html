@@ -54,7 +54,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p><b>December 14 to 28, 2026:</b> Resorts World is paying 2X Tier Points on casino play, and up to 10X on December 23 to 25. That halves the play needed for any tier before the January 4 close. <a href="#tier-booster">How the December Tier Booster works</a>.</p>
 
 <h2>Every Genting Rewards tier, priced</h2>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards">
 <tr><th>Tier (Tier Points)</th><th>Dining, retail, spa (5/$1)</th><th>Day &amp; nightlife (1/$1)</th><th>Slots (3/$1)</th><th>Video poker (3/$3.50)</th></tr>
 <tr><td>Elite (3,000)</td><td><b>$600</b></td><td>$3,000</td><td>$1,000</td><td>$3,500</td></tr>
 <tr><td>Prime (75,000)</td><td><b>$15,000</b></td><td>$75,000</td><td>$25,000</td><td>$87,500</td></tr>
@@ -65,7 +65,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2 id="tier-booster">2X and up to 10X Tier Points: the December 2026 Tier Booster</h2>
 <p>Resorts World Las Vegas is multiplying Genting Tier Points on casino play from <b>December 14 to December 28, 2026</b>, the last two weeks before the tier year closes on January 4, 2027. Its official rules set three periods:</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards">
 <tr><th>Dates</th><th>Multiplier</th><th>Activate at a kiosk</th><th>Bonus points post</th></tr>
 <tr><td>December 14 to 22</td><td><b>2X</b></td><td>"December 2X Tier Accelerator" tile</td><td>December 24</td></tr>
 <tr><td>December 23 to 25</td><td><b>2X to 10X</b>, assigned at random</td><td>"Fireplace Fortune Wheel" game</td><td>December 28</td></tr>
@@ -74,7 +74,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p><b>You have to activate it, once in each period.</b> Swipe your card at a Genting Rewards promotional kiosk and pick the tile or the wheel during that period. The rules say a member who doesn't activate gets no bonus points for that period, so swipe before you play. Only Tier Points from casino play are multiplied. Dining, retail and spa spend still earns its ordinary 5 per $1, and Genting Points, the ones you redeem, are not multiplied at all.</p>
 <h3>What 2X does to the price of a tier</h3>
 <p>At 2X every Tier Point from play counts twice, so play alone needs half the coin-in and half the expected loss of the <a href="#calc">ordinary price</a>. From zero, on play during the 2X days only:</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="cards">
 <tr><th>Tier</th><th>Tier Points to earn at 2X</th><th>Slots: coin-in</th><th>Slots: expected loss</th><th>Video poker: coin-in</th><th>Video poker: expected loss</th></tr>
 <tr><td>Elite (3,000)</td><td>1,500</td><td>$500</td><td>$39</td><td>$1,750</td><td><b>$8</b></td></tr>
 <tr><td>Prime (75,000)</td><td>37,500</td><td>$12,500</td><td>$968</td><td>$43,750</td><td><b>$201</b></td></tr>
@@ -202,5 +202,7 @@ if (typeof document !== 'undefined') {
   calc();
 }
 </script>
+<script>/* Phones: label each cell with its column heading; site.css turns the rows into cards under 600px. */
+document.querySelectorAll('table.cards').forEach(t => { [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = t.rows[0].cells[i].textContent; })); t.classList.add('on'); });</script>
 </body>
 </html>

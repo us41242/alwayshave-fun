@@ -58,6 +58,7 @@ run manifest         python3 scripts/check_manifest.py
 run llms_txt         python3 scripts/check_llms_txt.py
 run tier_links       python3 scripts/check_tier_links.py
 run arrival_beacon   node scripts/check_arrival_beacon.js
+run phone_width      node scripts/check_phone_width.js $B
 run static_defaults  python3 scripts/check_static_defaults.py $BS $TEV $BOYD $DIA $OLY $MGM $PC $RW $STN $VEN $WYNN
 run sitemap_lastmod  python3 scripts/sitemap_lastmod.py --check
 echo "=== exit $r"

@@ -61,4 +61,15 @@ k = r(15000, 'vp', true, 3000); assert.deepEqual([k.earn, L(k)], [5000, 230]);
 k = r(15000, 'vp', true, 5000); assert.deepEqual([k.earn, L(k)], [4000, 184]); assert.deepEqual(k.days.slice().sort((a, b) => a - b), [1000, 2500]);
 assert.equal(31 + 27, 58);
 for (const s of ['Through December 31, 2026', 'every 500 Tier Credits', 'Daily Tier Credit Bonuses don\'t count', '1,000 for 2027, not 3,000', 'eight: Caesars Palace, Flamingo, Harrah\'s, Horseshoe, Paris, Planet Hollywood, The LINQ and The Vanderpump Hotel', 'posts by January 31, 2027', '4,000 earned in all', '$184', '58 at most', '27 winners of 2,027 Tier Credits', 'counts one fifth', 'href="#earn-for-next-year"', 'read 2026-12-08']) assert(html.includes(s), 'copy missing ' + s);
+// #credit-cards (12-16): Caesars Visa page. Lumps per calendar year; every cell and the prose comparison re-derived.
+{ const lumps = (marks, s) => marks.reduce((t, [m, c]) => t + (s >= m ? c : 0), 0), num = x => +x.replace(/[^\d]/g, '');
+  const SIG = [[5000, 2500]], PRE = [[5000, 2500], [10000, 2500], [50000, 15000]], NEW = [[0.01, 2500], [1000, 2500]];
+  const rows2 = html.split('id="czr-cards"')[1].split('</table>')[0].split('<tr><td>').slice(1).map(x => x.split('</tr>')[0].split('</td>').slice(0, 4).map(num));
+  assert.deepEqual(rows2.map(x => x[0]), [1000, 5000, 10000, 50000]);
+  for (const [s, a, b, c] of rows2) assert.deepEqual([a, b, c], [lumps(SIG, s), lumps(PRE, s), lumps(PRE, s) + lumps(NEW, s)], 'card row ' + s);
+  assert.equal(tcx({ have: lumps(PRE, 10000), spend: 10000, oneDay: false }).tier, 'Diamond'); assert.equal(10000 + lumps(PRE, 10000), 15000); assert.equal(5000 + lumps(PRE, 10000) + lumps(NEW, 5000), 15000);
+  assert.equal(50000 / 200, 250); assert.equal(50000 * 0.02 - 250, 750);
+  k = r(15000, 'vp', true, 10000); assert.deepEqual([k.days, L(k)], [[2500], 115]);
+  for (const s of ['clears it with 5,000 to spare', 'about $115 of expected loss', 'costs about $750 in cash back', 'It takes $10,000 in a calendar year if you spend it on rooms and meals at Caesars', 'for the remainder of that calendar year', 'We earn nothing from either card', 'href="#credit-cards"']) assert(html.includes(s), 'copy missing ' + s);
+  assert(!/comenity|Apply now/i.test(html), 'no card application links (charter rule 6)'); }
 console.log('ok');

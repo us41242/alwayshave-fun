@@ -7,7 +7,7 @@
 <meta name="description" content="Blackjack tournament strategy you can play: the last-hand bet math, an entry-fee EV calculator and Final Hand, a coached tournament trainer. Plus a video poker trainer that scores every hold by exact EV, and every priceable Vegas players-club tier ranked by what it really costs — Station Gold $5, Caesars Diamond $230.">
 <link rel="canonical" href="https://alwayshave.fun/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"alwayshave.fun","url":"https://alwayshave.fun/","description":"Free Las Vegas strategy trainers and casino tier-cost math: a blackjack tournament trainer, a video poker trainer that scores every hold by exact expected value, and every priceable Vegas players-club tier costed in coin-in and expected loss.","inLanguage":"en","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"alwayshave.fun","url":"https://alwayshave.fun/"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"alwayshave.fun","url":"https://alwayshave.fun/","description":"Free Las Vegas strategy trainers and casino tier-cost math: a blackjack tournament trainer, a video poker trainer that scores every hold by exact expected value, and every priceable Vegas players-club tier costed in coin-in and expected loss.","inLanguage":"en","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"alwayshave.fun","url":"https://alwayshave.fun/"}}
 </script>
 <meta property="og:title" content="Blackjack Tournament Strategy &amp; Free Vegas Trainers">
 <meta property="og:description" content="Coached trainers for blackjack tournaments and video poker, with exact math on every decision. Free, no account.">
@@ -24,7 +24,53 @@
 .out .big{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:2.2rem;font-weight:900;color:var(--brass);line-height:1}
 .out small{color:var(--dim)}
 .out table{margin:.6rem 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btns .cta{font-family:inherit;cursor:pointer}
+.btns .cta:not(.ghost){border:1px solid var(--brass)}
+#lh-quiz{border-color:var(--brass)}
+.lh-tag{float:right;color:var(--dim);font-size:.85rem}
+.puz{display:flex;gap:1.2rem;align-items:center}
+.puz>div{flex:1}
+.puz figure{margin:0;flex:0 0 138px}
+.puz figcaption{color:var(--dim);font-size:.78rem;line-height:1.35;margin-top:.5rem;text-align:center}
+.b9{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.b9 span{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;background:var(--cream);color:#1c1c1c;border-radius:6px;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:1.7rem;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.b9 .r{color:#b3261e}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.tiles .card{margin:0;position:relative}
+.tiles .card:hover{border-color:var(--brass)}
+.tiles .card p{margin:.3rem 0 0;color:var(--dim);font-size:.95rem}
+.tiles a.t::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tiles a.t:focus-visible{outline:0}
+.tiles a.t:focus-visible::after{outline:3px solid var(--brass)}
+/* Phones: each row of a wide table becomes a card. Labels repeat the hidden header row. */
+@media(max-width:600px){
+  .tiles{grid-template-columns:1fr;gap:.6rem}
+  .tiles .card{padding:.75rem .9rem}
+  #lh-opts .cta{flex:1 1 100%}
+  p.btns .cta{flex:1 1 auto;text-align:center;padding:.75rem .8rem;font-size:1rem}
+  .puz{gap:.9rem}
+  .puz figure{flex-basis:112px}
+  .stack,.stack tbody{display:block}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;margin:.6rem 0}
+  .stack tr:first-child{display:none}
+  .stack td{border:0;padding:0}
+  .stack td:first-child{grid-column:1/-1;font-weight:700;font-size:1.05rem}
+  .stack td::before{display:block;color:var(--dim);font-size:.78rem}
+  .ranked td:nth-child(2){grid-column:1/-1}
+  .ranked td:nth-child(2)::before{content:"Asks for"}
+  .ranked td:nth-child(3)::before{content:"Video poker play \2192  loss"}
+  .ranked td:nth-child(4)::before{content:"Or with no gambling"}
+  .ranked td[colspan]{grid-column:1/-1}
+  .ranked td[colspan]::before{content:"Price"}
+  .routes tr{grid-template-columns:1.3fr .8fr 1fr}
+  .routes td:nth-child(2)::before{content:"Coin-in"}
+  .routes td:nth-child(3)::before{content:"Edge"}
+  .routes td:nth-child(4)::before{content:"Expected loss"}
+  .routes td:nth-child(4){font-weight:700}
+}
 </style>
+<noscript><style>#lh-quiz{display:none}</style></noscript>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -49,48 +95,57 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <nav><a class="brand" href="/">ALWAYS<span>HAVE</span>.FUN</a><a href="/final-hand/">Play Final Hand</a></nav>
 
 <h1>Blackjack tournament strategy you <span>play</span>.</h1>
-<p class="lede">Play it before you bet it. Free coached trainers for blackjack tournaments and video poker, plus the comp and players-card math, built for a phone at the table.</p>
-<p><a class="cta" href="/final-hand/">Play Final Hand</a> &nbsp; <a class="cta ghost" href="/blackjack-tournament-strategy/">Read the strategy</a></p>
+<p class="lede">Play it before you bet it. Free trainers for blackjack tournaments and video poker, plus the real price of a players-card tier.</p>
+
+<div class="card" id="lh-quiz">
+  <h3><span class="lh-tag" id="lh-score"></span>Try it: last hand of the tournament</h3>
+  <p id="lh-q">Leader has <b>$2,600</b> and bets <b>$500</b>. You have <b>$1,800</b> and bet last. Minimum bet $25. Your bet?</p>
+  <div class="btns" id="lh-opts"><button class="cta ghost" data-i="0">Chase: $1,325</button><button class="cta ghost" data-i="1">Copy the leader: $500</button><button class="cta ghost" data-i="2">Minimum: $25</button></div>
+  <div id="lh-a" aria-live="polite"></div>
+</div>
+<p class="btns"><a class="cta" href="/final-hand/">Play Final Hand</a><a class="cta ghost" href="/blackjack-tournament-strategy/">Read the strategy</a></p>
 
 <h2 id="trainers">Today's puzzle</h2>
-<div class="card">
-  <h3><a class="t" href="/eight-ways/">Eight Ways to 21</a></h3>
-  <p>Nine cards, eight lines, as many 21s as you can make. Everyone gets the same cards each day, and the dealer has already played them. Beat its score. No ads, no lives, no account.</p>
-  <p><a class="cta" href="/eight-ways/">Play today's cards</a></p>
+<div class="card puz">
+  <div>
+    <h3><a class="t" href="/eight-ways/">Eight Ways to 21</a></h3>
+    <p>Nine cards, eight lines. Everyone gets the same cards each day, and the dealer has already played them. Beat its score.</p>
+    <p><a class="cta" href="/eight-ways/">Play today's cards</a></p>
+  </div>
+  <figure>
+    <div class="b9" role="img" aria-label="Example board. Top row 10, 3, 8. Middle row 5, 7, 9. Bottom row 6, ace, 4."><span>10</span><span class="r">3</span><span>8</span><span class="r">5</span><span>7</span><span class="r">9</span><span>6</span><span class="r">A</span><span>4</span></div>
+    <figcaption>A perfect board: all eight lines make 21</figcaption>
+  </figure>
 </div>
 
-<h2>Trainers</h2>
+<h2>Trainers and calculators</h2>
+<div class="tiles">
 <div class="card">
-  <h3><a class="t" href="/final-hand/">Final Hand — blackjack tournament trainer</a></h3>
-  <p>Six seats, 15 hands, most chips wins. The coach shows you the bet that covers the leader, when to bet to lose, and how to defend a lead. The only playable tournament trainer we know of.</p>
-  <p><a href="/final-hand/">Play now →</a></p>
+  <h3><a class="t" href="/final-hand/">Final Hand: blackjack tournament trainer</a></h3>
+  <p>Six seats, 15 hands, most chips wins. A coach shows you the bet that covers the leader.</p>
 </div>
 <div class="card">
-  <h3><a class="t" href="/video-poker-trainer/">Video poker trainer — Jacks or Better, Bonus, Double Double, Deuces Wild</a></h3>
-  <p>Pick a pay table, hold, draw, get coached. Every one of the 32 holds scored by exact expected value for the table you chose, so you see the best hold and what your mistake cost, on every hand. Play-money credits that carry over; no ads, no account.</p>
-  <p><a href="/video-poker-trainer/">Play now →</a></p>
+  <h3><a class="t" href="/video-poker-trainer/">Video poker trainer</a></h3>
+  <p>Jacks or Better, Bonus, Double Double, Deuces Wild. See the best hold and what your mistake cost, on every hand.</p>
 </div>
 <div class="card">
   <h3><a class="t" href="/tournament-bet-sizer/">Tournament bet sizer</a></h3>
-  <p>Last hand. Your stack, their stack, their bet. Get the bet that covers them, the double-cover number, or the call to bet the minimum and lose with the dealer.</p>
-  <p><a href="/tournament-bet-sizer/">Size the bet →</a></p>
+  <p>Your stack, their stack, their bet. Get the bet to make on the last hand.</p>
 </div>
 <div class="card">
   <h3><a class="t" href="/tournament-ev-calculator/">Tournament EV calculator</a></h3>
-  <p>Is the entry fee worth it? Pool, field size, rebuys and places paid in; expected value, overlay, break-even field and the edge you need out.</p>
-  <p><a href="/tournament-ev-calculator/">Check a tournament →</a></p>
+  <p>Is the entry fee worth it? Handles rebuys and places paid.</p>
 </div>
 <div class="card">
   <h3><a class="t" href="/tournament-card/">Printable tournament card</a></h3>
-  <p>The final-hand math on one sheet you can print or save as PDF &mdash; chase bet, double cover, bet-to-lose threshold, the leader&rsquo;s match, the held-back chip. Free, no email.</p>
-  <p><a href="/tournament-card/">Print the card &rarr;</a></p>
+  <p>The final-hand math on one sheet for your pocket. Free, no email.</p>
 </div>
 <div class="card">
   <h3><a class="t" href="/casino-comps/#calculator">Comp calculator</a></h3>
-  <p>What your play is really worth to the casino, and what it should get you back. Theo, reinvestment rate, cost per comp dollar.</p>
-  <p><a href="/casino-comps/#calculator">Run the numbers →</a></p>
+  <p>What your play is worth to the casino, and what it should get you back.</p>
 </div>
-<p class="why">There is also a tier-price calculator for every Vegas program that publishes an earn rate — <a href="/caesars-diamond/">Caesars Diamond</a>, <a href="/caesars-olympus/">Caesars Olympus</a>, <a href="/mgm-gold-platinum/">MGM Gold and Platinum</a>, <a href="/station-boarding-pass-tiers/">Station Boarding Pass</a>, <a href="/venetian-rewards-tiers/">Venetian Rewards</a> and <a href="/resorts-world-genting-rewards-tiers/">Genting Rewards at Resorts World</a>. Ranked by what they actually cost: <a href="#cheapest-status">the cheapest status in Vegas</a>.</p>
+</div>
+<p class="why">Chasing a tier? There is a price calculator for <a href="/caesars-diamond/">Caesars Diamond</a>, <a href="/caesars-olympus/">Caesars Olympus</a>, <a href="/mgm-gold-platinum/">MGM Gold and Platinum</a>, <a href="/station-boarding-pass-tiers/">Station Boarding Pass</a>, <a href="/venetian-rewards-tiers/">Venetian Rewards</a> and <a href="/resorts-world-genting-rewards-tiers/">Genting Rewards at Resorts World</a>, and a ranking of <a href="#cheapest-status">the cheapest status in Vegas</a>.</p>
 
 <h2 id="last-hand">The last hand of a blackjack tournament is arithmetic</h2>
 <p>In a tournament you are not playing the house, you are playing the other stacks, and the table is decided by arithmetic on the last hand or two. The usual mistake is to copy the leader. Say the leader has $2,600 and bets $500, you have $1,800, and you bet after them. Here is what two bets do across the four ways the hand can land (even-money results, no doubles):</p>
@@ -103,13 +158,6 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 </table>
 <p>The chase bet is <b>gap + leader&rsquo;s bet + one chip</b>: $800 + $500 + $25 = $1,325. It wins both results where you win the hand; the copy wins only one. The both-lose row is the one you give up, and the dealer decides the rest. Flip it around and the math flips: if the leader bets big and you cannot reach them, bet the minimum and let the dealer beat you both. A player loses about 49% of blackjack hands (wizardofodds.com), so &ldquo;lose with the leader&rdquo; is often your best line. And if you are the leader, match the biggest threat&rsquo;s bet, so only the split result can beat you.</p>
 <p>Knowing this at a desk is easy. Doing it with a dealer waiting and five stacks you had to count yourself is the whole tournament. <a href="/final-hand/">Final Hand</a> drills it with a coach; the <a href="/tournament-bet-sizer/">bet sizer</a> does the sum for any three numbers; the <a href="/blackjack-tournament-strategy/">strategy guide</a> covers doubles, betting to lose and the held-back chip, from Stanford Wong and Kenneth Smith; the <a href="/tournament-card/">printable card</a> is all of it on one sheet for your pocket.</p>
-<div class="card" id="lh-quiz" hidden>
-  <h3>Your turn: three seconds, last hand</h3>
-  <p id="lh-q"></p>
-  <p id="lh-opts"></p>
-  <div id="lh-a"></div>
-  <p class="soon" id="lh-score"></p>
-</div>
 
 <h2 id="tournament-ev">Is a tournament worth the entry fee?</h2>
 <p>Before the last hand comes a simpler question: is the tournament worth entering at all? If the entrants play about equally well, each seat&rsquo;s expected share of the prize pool is the pool divided by the number of entrants, however the prizes are split. So the math is one division. A <b>$10,000 guaranteed pool with 40 entrants is worth $250 a seat</b>. At a $200 entry, an average player is $50 ahead before the first hand. At 60 entrants the seat is worth $167, and the same player is $33 behind. The break-even field is <b>pool &divide; entry fee</b>, which is 50 entrants here.</p>
@@ -150,7 +198,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 
 <h2 id="tier-price">What a casino tier really costs you</h2>
 <p>A players-club tier has two prices, and the programs publish only one. The published price is <b>coin-in</b> &mdash; how much money has to pass through the machine. The price you actually pay is <b>expected loss</b>, and that depends entirely on which game you run the coin-in through. Only four Vegas programs publish a per-dollar Tier Credit rate for machine play &mdash; Caesars, Station, Venetian and Resorts World &mdash; so only those four can be priced from outside, and the <a href="/players-cards-compared/#tier-calc">tier price calculator</a> prices every tier they publish. Here is <a href="/caesars-diamond/">Caesars Diamond</a>, the tier most people chase, priced four ways.</p>
-<table>
+<table class="stack routes">
 <tr><th>Route to Caesars Diamond (15,000 Tier Credits)</th><th>Coin-in</th><th>Edge</th><th>Expected loss</th></tr>
 <tr><td>Reel slots, spread across the year</td><td>$75,000</td><td>8%</td><td>$6,000</td></tr>
 <tr><td>Reel slots, 5,000 credits inside one promotional day</td><td>$25,000</td><td>8%</td><td>$2,000</td></tr>
@@ -159,12 +207,12 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 </table>
 <p>Caesars pays 1 Tier Credit per $5 on reel slots and 1 per $10 on video poker, so video poker needs <i>twice</i> the coin-in for the same status &mdash; and still costs about a ninth as much, because the edge it charges you is seventeen times smaller. The one-day rows use Caesars' own daily Tier Credit bonus: earn 5,000 credits inside one promotional day and it adds 10,000, which is Diamond that day. Nothing changes but the scheduling.</p>
 <p>And the bonus is not a one-time trick. Caesars pays it &ldquo;every day&rdquo;, one level per promotional day, so it repeats across days, and that matters most at the top. <b>Diamond Elite</b> is 75,000 Tier Credits: spread across the year on reel slots that is $375,000 of coin-in and about <b>$30,000</b> of expected loss. Five separate promotional days of 5,000 earned credits each is 25,000 earned plus 50,000 in bonuses, exactly 75,000, for $125,000 of coin-in and about <b>$10,000</b>. Run those same five days through 9/6 video poker played correctly and it is $250,000 of coin-in and about <b>$1,150</b>. Same card at one twenty-sixth of the price, and it is five trips&rsquo; worth of the time catch below, not one.</p>
-<p>Two catches the table cannot show. <b>Time:</b> $50,000 through a machine in one day is about 67 hours at $1.25 a hand and a bit over three hours at $25 a hand, so the cheap one-day route is a high-denomination play, not a quarter one. <b>Skill:</b> the 0.46% only exists if you play the hand right, and that is what the <a href="/video-poker-trainer/">video poker trainer</a> drills. Play video poker like a slot machine and you are back in the $6,000 column.</p>
-<p class="why">Even at $230 this is money spent on status, not a way to come out ahead: Diamond waives resort fees and feeds you once a year, so price that against whichever column applies to you before you chase it. Earn rates, tier bands and the daily bonus chart read at caesars.com/myrewards/earn-and-redeem on 2026-09-23; Caesars notes some machines earn at lower rates and are marked as such. 8% is the reel-slot hold the <a href="/casino-comps/#rated">comps guide</a> uses; 0.46% is the house edge of 9/6 Jacks or Better with optimal play (Shackleford, wizardofodds.com). The 600-hands-an-hour pace behind the time figures is a common estimate, not a published number &mdash; time your own. Every tier at Caesars, Station, Venetian and Resorts World, priced for your game and bet, plus the programs that cannot be priced at all: <a href="/players-cards-compared/#tier-calc">the tier price calculator</a>. Or skip the machines: <a href="/players-cards-compared/#no-gambling">every tier priced in hotel and dining spend</a>, from Resorts World Elite for $600 of meals to Station Platinum for one $800 hotel bill.</p>
+<p>Two catches the table cannot show. <b>Time:</b> $50,000 through a machine in one day is about 67 hours at $1.25 a hand and a bit over three hours at $25 a hand, so the cheap one-day route is a high-denomination play, not a quarter one. <b>Skill:</b> the 0.46% only exists if you play the hand right, and that is what the <a href="/video-poker-trainer/">video poker trainer</a> drills. Play video poker like a slot machine and you are back at the $6,000 price.</p>
+<p class="why">Even at $230 this is money spent on status, not a way to come out ahead: Diamond waives resort fees and feeds you once a year, so price that against whichever route applies to you before you chase it. Earn rates, tier bands and the daily bonus chart read at caesars.com/myrewards/earn-and-redeem on 2026-09-23; Caesars notes some machines earn at lower rates and are marked as such. 8% is the reel-slot hold the <a href="/casino-comps/#rated">comps guide</a> uses; 0.46% is the house edge of 9/6 Jacks or Better with optimal play (Shackleford, wizardofodds.com). The 600-hands-an-hour pace behind the time figures is a common estimate, not a published number &mdash; time your own. Every tier at Caesars, Station, Venetian and Resorts World, priced for your game and bet, plus the programs that cannot be priced at all: <a href="/players-cards-compared/#tier-calc">the tier price calculator</a>. Or skip the machines: <a href="/players-cards-compared/#no-gambling">every tier priced in hotel and dining spend</a>, from Resorts World Elite for $600 of meals to Station Platinum for one $800 hotel bill.</p>
 
 <h2 id="cheapest-status">The cheapest status in Vegas, ranked</h2>
 <p>Four Vegas programs publish a per-dollar earn rate for machine play, which is what makes them priceable from outside; MGM makes five in the table because its published non-gaming rate prices its tiers in spend instead. Price every tier at each program in its cheapest route and the ladder is not what the marketing suggests: a card that looks expensive is cheap if you earn it on the one game that barely charges you, and a tier three programs call entry-level costs single-digit dollars. Ranked from cheapest, by expected loss on 9/6 Jacks or Better played correctly:</p>
-<table>
+<table class="stack ranked">
 <tr><th>Tier</th><th>What the program asks for</th><th>9/6 video poker: coin-in &rarr; expected loss</th><th>Or, with no gambling at all</th></tr>
 <tr><td><a href="/station-boarding-pass-tiers/">Station Gold</a></td><td>1,000 status credits in a six-month period</td><td>$1,000 &rarr; <b>$5</b></td><td>$20 of hotel (50 credits per $1)</td></tr>
 <tr><td><a href="/resorts-world-genting-rewards-tiers/">Resorts World Elite</a></td><td>3,000 Tier Credits in a Jan-5 tier year</td><td>$3,500 &rarr; <b>$16</b></td><td>$600 of dining, retail or spa (5 per $1)</td></tr>
@@ -177,7 +225,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <tr><td><a href="/mgm-gold-platinum/">MGM Gold</a></td><td>75,000 Tier Credits in a calendar year</td><td>MGM publishes no machine earn rate, so it cannot be priced in play</td><td>$18,750 of spend at 4 per $1 &mdash; or <b>$10,000</b> in one Daily Tier Status Accelerator day, through December 31, 2026</td></tr>
 <tr><td>Boyd Rewards, Wynn Rewards</td><td>Tiers published; earn rate is not</td><td colspan="2">Not derivable from anything either program publishes</td></tr>
 </table>
-<p>Read the two right-hand columns as different kinds of money. The video poker column is money you expect to <i>lose</i>, and it is the real price of the card. The no-gambling column is money you <i>spend</i> on rooms and meals, much of which you were going to spend on the trip anyway, so for a traveller those figures are usually the better deal even though the numbers look bigger. Station is the outlier twice over: it pays 50 status credits per hotel dollar, the highest published non-gaming rate in the city, so a single $800 room bill buys the same Platinum card that takes $40,000 through a machine.</p>
+<p>The last two figures for each tier are different kinds of money. The video poker figure is money you expect to <i>lose</i>, and it is the real price of the card. The no-gambling figure is money you <i>spend</i> on rooms and meals, much of which you were going to spend on the trip anyway, so for a traveller those figures are usually the better deal even though the numbers look bigger. Station is the outlier twice over: it pays 50 status credits per hotel dollar, the highest published non-gaming rate in the city, so a single $800 room bill buys the same Platinum card that takes $40,000 through a machine.</p>
 <p><b>Year-end deadlines.</b> Five of these programs stop counting on December 31: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4 and the Venetian until the end of February. <a href="/players-cards-compared/#deadlines">When each count resets, and how long the tier it sets lasts</a>.</p>
 <p class="why">Every figure is a program&rsquo;s own published rate divided into its own published tier threshold, then multiplied by a house edge where play is involved; <code>scripts/check_tier_routes.py</code> re-derives all of them from the rates on each program&rsquo;s page. Rates re-read from each operator&rsquo;s own site between 2026-09-23 and 2026-10-24; the dates and source URLs are on each program&rsquo;s page. Two things the table cannot show. <b>Time:</b> coin-in is hours. $200,000 through a machine is about 267 hours at $1.25 a hand and about 13 at $25 a hand, at 600 hands an hour, so the cheap routes to the big tiers are high-denomination plays. <b>Skill:</b> the 0.46% edge of 9/6 Jacks or Better only exists if you play every hand correctly, which is what the <a href="/video-poker-trainer/">video poker trainer</a> drills; play it like a slot machine and the real cost is several times these numbers. And a cheap tier is often a cheap tier because it is worth little &mdash; price the benefits, not the badge.</p>
 
@@ -216,10 +264,13 @@ function rows(Y, L, B, b) {
   return [[1, -1], [1, 1], [-1, -1], [-1, 1]].map(([y, l]) => [Y + y * b, L + l * B]);
 }
 const wins = (Y, L, B, b) => rows(Y, L, B, b).filter(([y, l]) => y > l).length;
-function deal() {
+const FIRST = [2600, 1800, 500];   // the hand already in the HTML (and in the worked table), so nothing shifts on load
+function deal(first) {
   for (;;) {
-    const L = 1500 + 100 * Math.floor(Math.random() * 26), Y = 100 * Math.floor(L * (0.45 + 0.5 * Math.random()) / 100);
-    const B = 25 * (1 + Math.floor(Math.random() * L / 40)), chase = Math.min(L - Y + B + 25, Y);
+    let L = 1500 + 100 * Math.floor(Math.random() * 26), Y = 100 * Math.floor(L * (0.45 + 0.5 * Math.random()) / 100);
+    let B = 25 * (1 + Math.floor(Math.random() * L / 40));
+    if (first) [L, Y, B] = first;
+    const chase = Math.min(L - Y + B + 25, Y);
     const opts = [[chase === Y ? 'All in' : 'Chase', chase], ['Copy the leader', B], ['Minimum', 25]];
     if (Y >= L || B > Y || new Set(opts.map(o => o[1])).size < 3) continue;
     const w = opts.map(o => wins(Y, L, B, o[1])), best = Math.max(...w);
@@ -229,11 +280,11 @@ function deal() {
 if (typeof document !== 'undefined') {
   const el = id => document.getElementById(id), sc = [0, 0];
   let pinged = 0;
-  const show = () => {
-    const h = deal();
+  const show = first => {
+    const h = deal(first);
     el('lh-q').innerHTML = `Leader has <b>${$(h.L)}</b> and bets <b>${$(h.B)}</b>. You have <b>${$(h.Y)}</b> and bet last. Minimum bet $25. Your bet?`;
     el('lh-a').innerHTML = '';
-    el('lh-opts').innerHTML = h.opts.map((o, i) => `<button class="cta ghost" data-i="${i}">${o[0]}: ${$(o[1])}</button> `).join('');
+    el('lh-opts').innerHTML = h.opts.map((o, i) => `<button class="cta ghost" data-i="${i}">${o[0]}: ${$(o[1])}</button>`).join('');
     el('lh-opts').querySelectorAll('button').forEach(btn => btn.onclick = () => {
       if (!pinged++ && navigator.sendBeacon) navigator.sendBeacon('/e/home-lh');
       const i = +btn.dataset.i, ok = h.w[i] === h.best, k = h.w.indexOf(h.best), pick = h.opts[i], top = h.opts[k];
@@ -244,13 +295,12 @@ if (typeof document !== 'undefined') {
       el('lh-a').innerHTML = `<p><b style="color:var(--${ok ? 'good' : 'bad'})">${ok ? 'Right.' : 'Not this one.'}</b> ${pick[0]} ${$(pick[1])} wins ${h.w[i]} of the 4 results${ok ? '.' : `; ${top[0].toLowerCase()} ${$(top[1])} wins ${h.best}.`}</p>
 <table><tr><th>Hand result</th><th>${pick[0]}: ${$(pick[1])}</th>${ok ? '' : `<th>${top[0]}: ${$(top[1])}</th>`}</tr>
 ${OUT.map((r, j) => `<tr><td>${r}</td><td>${a[j]}</td>${ok ? '' : `<td>${c[j]}</td>`}</tr>`).join('')}</table>
-<p><button class="cta" id="lh-next">Next hand</button> &nbsp; <a href="/final-hand/">Play a full tournament &rarr;</a></p>`;
-      el('lh-score').textContent = `${sc[0]} of ${sc[1]} right this visit.`;
-      el('lh-next').onclick = show;
+<p class="btns"><button class="cta" id="lh-next">Next hand</button><a class="cta ghost" href="/final-hand/">Play a full tournament</a></p>`;
+      el('lh-score').textContent = `${sc[0]} of ${sc[1]} right`;
+      el('lh-next').onclick = () => show();
     });
   };
-  el('lh-quiz').hidden = false;
-  show();
+  show(FIRST);
 }
 // Tournament EV: equal players -> each seat expects pool / entrants, whatever the payout split.
 function tev(E, P, N, X) {

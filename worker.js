@@ -37,6 +37,9 @@ const ROUTES = {
   '/llms.txt': '/llms.txt',
   // Installable web app: a site whose premise is a phone on a casino floor.
   '/manifest.webmanifest': '/manifest.webmanifest',
+  // Pictures for shared links (og:image): the daily puzzle has its own, every other page uses og-home.
+  '/og-home.png': '/og-home.png',
+  '/og-eight-ways.png': '/og-eight-ways.png',
   '/icon-512.png': '/icon-512.png',
   '/icon-maskable-512.png': '/icon-maskable-512.png',
   '/3d00877f1b744d7898b2862b4c5e94fd.txt': '/3d00877f1b744d7898b2862b4c5e94fd.txt', // IndexNow key

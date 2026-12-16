@@ -69,12 +69,22 @@ if "maskable" not in purposes:
     fails.append("no maskable icon: Android will crop the brand chip")
 
 theme = m["theme_color"]
+seen = {}
 for url, target in routed_pages():
     head = fetch(url if LIVE else "/" + target)[0].decode("utf-8", "replace").split("</head>")[0]
     if 'rel="manifest" href="/manifest.webmanifest"' not in head:
         fails.append("%s does not link the manifest" % url)
     if 'name="theme-color" content="%s"' % theme not in head:
         fails.append("%s theme-color does not match the manifest (%s)" % (url, theme))
+    # shared links: one og:image per page, routed by the Worker, a real 1200x630 PNG
+    og = re.findall(r'property="og:image" content="https://alwayshave\.fun(/[^"]+)"', head)
+    try:
+        assert len(og) == 1 and "'%s': '%s'" % (og[0], og[0]) in (ROOT / "worker.js").read_text(), "not routed"
+        if og[0] not in seen:
+            seen[og[0]] = png_size(fetch(og[0])[0])
+        assert seen[og[0]] == (1200, 630), seen[og[0]]
+    except Exception as e:
+        fails.append("%s og:image %s: %s" % (url, og, e))
 
 print("check_manifest: %s, %d icons, %d pages%s" % (
     m["short_name"], len(m["icons"]), len(routed_pages()), " (live)" if LIVE else ""))

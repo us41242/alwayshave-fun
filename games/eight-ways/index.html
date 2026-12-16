@@ -7,7 +7,7 @@
 <meta name="description" content="A free daily card puzzle. Place nine cards on a 3x3 board so the rows, columns and diagonals land on 21. Everyone gets the same cards, and the dealer has already played them: beat its score. No ads, no lives, no account.">
 <link rel="canonical" href="https://alwayshave.fun/eight-ways/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Eight Ways to 21","url":"https://alwayshave.fun/eight-ways/","description":"Daily card placement puzzle: nine cards, eight lines, as many 21s as you can make.","genre":"Puzzle","gamePlatform":"Web browser","playMode":"SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"datePublished":"2026-12-14","dateModified":"2026-12-15"}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Eight Ways to 21","url":"https://alwayshave.fun/eight-ways/","description":"Daily card placement puzzle: nine cards, eight lines, as many 21s as you can make.","genre":"Puzzle","gamePlatform":"Web browser","playMode":"SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"datePublished":"2026-12-14","dateModified":"2026-12-16"}
 </script>
 <meta property="og:title" content="Eight Ways to 21: the daily blackjack puzzle">
 <meta property="og:description" content="Nine cards, eight lines, as many 21s as you can make. Beat the dealer's score on today's cards.">
@@ -23,6 +23,7 @@
 <style>
 .game{max-width:430px;margin:0 auto}
 .game h1{font-size:2.1rem;margin-bottom:.2rem}
+.sub{font-size:.9rem;line-height:1.35;color:var(--dim);margin:0 0 .6rem}
 .bar{display:flex;justify-content:space-between;gap:.6rem;font-size:.9rem;color:var(--dim);font-variant-numeric:tabular-nums}
 .bar b{color:var(--cream)} .bar span{white-space:nowrap}
 .hand{display:flex;align-items:flex-end;justify-content:center;gap:1rem;margin:.8rem 0}
@@ -79,6 +80,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <nav><a class="brand" href="/">ALWAYS<span>HAVE</span>.FUN</a><a href="/#trainers">More games</a></nav>
 <div class="game">
 <h1>Eight Ways to <span>21</span></h1>
+<p class="sub"><span id="date">Today</span>'s card puzzle. Three boards, the same cards for everyone. No betting, no account, no ads.</p>
 <div class="bar"><span id="mode"></span><span>You <b id="score">0</b> &middot; Dealer <b id="par"></b></span><span id="streak"></span></div>
 <div class="hand">
   <div class="slot">Place this<div id="now" class="card21"></div></div>
@@ -251,6 +253,7 @@ async function share(e) {
   try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } }
   catch (x) { if (x.name !== 'AbortError') prompt('Copy your result:', text); }
 }
+$('date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 $('burn').onclick = () => act(-1);
 open(true);
 </script>

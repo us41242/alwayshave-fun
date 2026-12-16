@@ -133,3 +133,10 @@ Play Store link, 2 replies) and "What if blackjack players competed against
 each other instead of the house?" (08-09, 10 replies, Dog Hand answered
 seriously). No tournament trainer in the subforum's recent threads. Rank 1
 holds; the post is drafted in `daily-in-box/vegas-question-2026-10-16.md`.
+
+## 2026-12-16 — Which Vegas programs carry Tier Credits into the next year
+Read from each program's own pages this morning.
+- **MGM: yes, a fixed amount.** Milestones page (mgmresorts.com/en/mgm-rewards/milestones.html, firecrawl works; the FAQ answers are only in `--format rawHtml`): 50,000 earned in 2026 = 7,500 at the start of 2027; 125,000 = 25,000. Linked accounts use the combined December 31 balance, paid to the primary holder; allow until January 31, 2027. First ran for 2025, "back by popular demand" for 2026. Banner: milestones are "getting more rewarding in 2027", details to come; Tier Celebration Credits earned from January 1, 2027 issue in March 2027.
+- Boyd: yes, the part above the tier floor, capped (read 2026-10-17).
+- Caesars ("always reset to 0 on January 1"), Wynn terms, Venetian terms, Station official rules, Resorts World tier page: no carryover described. Caesars' December Earn for Next Year promotion is separate.
+- People ask this on r/Mlife and TripAdvisor; a TripAdvisor answer that still ranks says MGM credits do not roll over.

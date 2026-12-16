@@ -19,7 +19,7 @@ const benefitYear = `February 1, ${Y + 1} to January 31, ${Y + 2}`;
 // program -> [close date, close suffix, "the tier it sets runs", tier page, sentence that page must still carry]
 const ROWS = {
   'Caesars Rewards': [D(Y, 12, 31), '', benefitYear, dia, 'Tier Credits reset to 0 on January 1'],
-  'MGM Rewards': [D(Y, 12, 31), '', benefitYear, mgm, `benefit year ${benefitYear}`],
+  'MGM Rewards': [D(Y, 12, 31), '', `From the day you reach it to January 31, ${Y + 2}`, mgm, `benefit year ${benefitYear}`],
   'Wynn Rewards': [D(Y, 12, 31), '', `From the day you reach it to January 31, ${Y + 2}`, wynn, `runs through the end of January ${Y + 2}`],
   'Boyd Rewards': [D(Y, 12, 31), '', `From the day you reach it to the end of ${Y + 1}`, boyd, 'kept for the rest of that year and all of the next'],
   'Station Boarding Pass': [D(Y, 12, 31), ' (July to December period)', `The next six months, to ${fmt(D(Y + 1, 6, 30))}`, stn, 'status earned in a period is kept for the next six months'],
@@ -44,7 +44,10 @@ assert.equal(Object.keys(ROWS).length, 0, 'row missing');
 const t = text(sec);
 assert.deepEqual([restarts['January 1'].length, restarts['January 5'], restarts['March 1']], [5, ['Resorts World'], ['Venetian Rewards']]);
 assert(t.includes('restarts at zero the day after it closes: January 1 at five programs, January 5 at Resorts World, March 1 at the Venetian'));
-assert(t.includes('Only Boyd carries any of the old balance over') && text(boyd).includes('with a capped carryover from Sapphire up'));
+assert(t.includes('Two programs give some of the old balance back. Boyd carries over a capped slice from Sapphire up') && text(boyd).includes('with a capped carryover from Sapphire up'));
+// 12-16: MGM's rollover was missing here for two weeks (nobody had read its Milestones page). Three pages must agree.
+assert(t.includes('MGM adds 7,500 Tier Credits to your 2027 count if you earned 50,000 in 2026, or 25,000 if you earned 125,000') && text(boyd).includes('7,500 at 50,000 earned, 25,000 at 125,000'));
+assert(text(mgm).includes('Earn 125,000 and you start with 25,000') && text(mgm).includes('yours from that day') && !/nothing carries over:|Only Boyd carries/.test(text(mgm) + t));
 const dec31 = rows.filter(r => r[1].startsWith(`December 31, ${Y}`)).length;
 assert.equal(dec31, 5); assert(t.includes('Five of the seven programs on this page stop counting on December 31'));
 const months = (a, b) => (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + (b.getUTCDate() - a.getUTCDate()) / 31;

@@ -44,4 +44,13 @@ for (const s of ['$18,750', '$10,000', '$50,000', '$20,000', '$5,000', '$3,750',
   for (const [h, g, p, sp] of rows) { const have = +h.replace(/,/g, ''); assert.equal(g, cell(75000, have), 'gold from ' + h); assert.equal(p, cell(200000, have), 'platinum from ' + h); assert.equal(sp, $(r(200000, false, have).spend), 'spread from ' + h); }
   assert.equal(r(75000, true, 60000).spend, 2500); assert.equal(r(75000, false, 60000).spend, 3750); assert.equal(r(200000, true, 100000).spend, 10000);
   for (const x of ['one <b>$2,500</b> day', 'costs $3,750.', 'one $10,000 day from Platinum', 'posts at about 2:00 am on <b>January 1</b>', 'are posted nightly at or about 2:00 am PT and are deemed to be earned on the promotional day that they are posted', 'but the rules never address that night', 'but no page states it', 'ask at an MGM Rewards desk before you spend', 'href="#time-left"']) assert(html.includes(x), 'copy missing ' + x); }
+// #rollover (12-16): MGM Milestones page. Table, the two break-even figures and the calculator row re-derived.
+{ const roll = n => n >= 125000 ? 25000 : n >= 50000 ? 7500 : 0, $ = n => '$' + n.toLocaleString('en-US');
+  const t = html.split('id="mgm-roll"')[1].split('</table>')[0], rows = t.split('<tr><td>').slice(1).map(x => x.split('</tr>')[0].replace(/<\/td>/g, '|').replace(/<[^>]+>/g, '').split('|').slice(0, 4));
+  [49999, 124999, 200000].forEach((n, i) => { const k = roll(n); assert.deepEqual(rows[i].slice(1), [k.toLocaleString('en-US'), $((75000 - k) / 4) + ' of spend', $((200000 - k) / 4) + ' of spend'], 'rollover row ' + i); });
+  for (const [have, goal, spend, saves] of [[45000, 50000, 1250, 1875], [40000, 50000, 2187.5, 1875], [110000, 125000, 2500, 4375], [100000, 125000, 4687.5, 4375]]) {
+    const k = r(goal, true, have); assert.equal(k.spend, spend); assert.equal((roll(goal) - roll(have)) / 4, saves); }
+  assert.equal(r(125000, false, 110000).spend, 3750); assert.equal(r(50000, false, 40000).spend, 2500);
+  assert.equal(r(75000, true).roll, 7500); assert.equal(r(200000, true).roll, 25000); assert.equal(r(20000, true).roll, 0); assert.equal(r(75000, false, 125000).roll, 25000);
+  for (const x of ['id="rollover"', 'allow until January 31, 2027', 'The combined balance on December 31, 2026 decides', 'earn it by December 30', 'is about $2,190', 'about $4,690 across two days', 'The Milestones page doesn\'t mention the Accelerator either way', 'or $3,750 with no bonus', 'and $2,500 without', 'id="o-roll">7,500 Tier Credits<']) assert(html.includes(x), 'copy missing ' + x); }
 console.log('ok');

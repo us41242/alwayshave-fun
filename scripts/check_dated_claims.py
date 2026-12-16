@@ -19,6 +19,8 @@ import sys, datetime, pathlib
 
 # (file, last day the claim is true, text that must be on the page, what to re-verify)
 CLAIMS = [
+    ("guides/mgm-gold-platinum/index.html", "2026-12-31", "Do MGM Tier Credits roll over to 2027?",
+     "MGM Rollover Tier Credits: the 2026 earning year is closed. Rewrite #rollover, the calculator row and the Boyd comparison row from mgmresorts.com/en/mgm-rewards/milestones.html (MGM says 2027 milestones change); also players-cards #deadlines"),
     ("guides/players-cards-compared/index.html", "2026-12-31", "now through 2026-12-31",
      "MGM Daily Tier Status Accelerator window (mgmresorts.com/en/mgm-rewards)"),
     ("guides/mgm-gold-platinum/index.html", "2026-12-31", "through December 31, 2026",

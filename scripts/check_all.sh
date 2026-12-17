@@ -31,6 +31,7 @@ run binions          node scripts/check_binions.js $PC
 run locals_compare   node scripts/check_locals_compare.js $PC
 run rio              node scripts/check_rio.js $PC
 run at_the_bar        node scripts/check_at_the_bar.js $PC
+run casino_cards     node scripts/check_casino_cards.js $PC $MGM $DIA
 run boyd_points      node scripts/check_boyd_points.js $PC
 run boyd_tiers       node scripts/check_boyd_tiers.js $BOYD
 run wynn             node scripts/check_wynn_page.js $WYNN
@@ -57,6 +58,7 @@ run earn_rates       python3 scripts/check_earn_rates.py
 run manifest         python3 scripts/check_manifest.py
 run llms_txt         python3 scripts/check_llms_txt.py
 run tier_links       python3 scripts/check_tier_links.py
+run internal_links   python3 scripts/check_internal_links.py
 run arrival_beacon   node scripts/check_arrival_beacon.js
 run phone_width      node scripts/check_phone_width.js $B
 run static_defaults  python3 scripts/check_static_defaults.py $BS $TEV $BOYD $DIA $OLY $MGM $PC $RW $STN $VEN $WYNN

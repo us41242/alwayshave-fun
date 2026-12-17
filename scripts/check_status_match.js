@@ -37,6 +37,8 @@ const at = (st, re) => String(states[st].findIndex(r => re.test(r[0])));
 assert.equal(f('Maryland', at('Maryland', /MGM National/), 'Noir'), 'diamond rioPlatinum cortez clubone', 'an MGM card from home is the same card');
 assert.equal(f('California', at('California', /Pechanga/), 'Red Card'), 'diamond clubone');
 assert.equal(f('California', at('California', /Pechanga/), 'Another tier'), 'clubone');
+assert.equal(f('New Jersey', at('New Jersey', /Borgata/), 'Gold'), 'diamond diamondac rioGold cortez clubone');
+assert.equal(f('New Jersey', at('New Jersey', /DraftKings/), 'Gold'), 'diamond clubone', 'online cards are not in the Atlantic City match');
 for (const st in states) states[st].forEach((r, i) => r[2].forEach(t => assert(find(lv, states, st, String(i), t)[0] === 'diamond', `${st} ${r[0]} ${t}`)));
 
 // the Rio columns must agree with the table on players-cards
@@ -44,7 +46,7 @@ const rio = cells(pc.split('id="riomatch">')[1].split('</table>')[0]).slice(1), 
 for (const r of rio) assert.deepEqual(['Rio Azul', 'Rio Gold', 'Rio Platinum'].map(k => lv[name[r[0]] || r[0]][k]), r.slice(1).map(x => x === 'No match' ? [] : list(x)), r[0] + ' differs from #riomatch');
 // quotes and rules
 for (const q of ['will not be eligible for this offer.', 'present your current player&rsquo;s card from any Las Vegas based casino and we&rsquo;ll match your tier status.',
-  'one match for the life of the account', 'up to 30 business days', '100 Tier Credits before certain Diamond benefits', 'Matched December 1 to 30: <b>1,250</b>', 'Match first, then spend.', 'apply in January 2027 and it lasts to January 31, 2028', 'stopped taking new status matches on October 1, 2026'])
+  'one match for the life of the account', 'up to 30 business days', '100 Tier Credits before certain Diamond benefits', 'Matched December 1 to 30: <b>1,250</b>', 'Match first, then spend.', 'apply in January 2027 and it lasts to January 31, 2028', 'open to existing and new Caesars Rewards members', 'stopped taking new status matches on October 1, 2026'])
   assert(h.includes(q), 'missing: ' + q);
 assert.equal(1250 * 5, 6250); assert.equal(Math.round(6250 * 0.08), 500);
 assert(h.includes('$6,250 through reel slots') && h.includes('about $500'), '1,250 credits priced');

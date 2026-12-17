@@ -37,6 +37,7 @@ daily-bonus days). MGM publishes no machine earn rate and cannot be priced in
 play. The same table in non-gaming spend, and the time and skill each route
 costs: https://alwayshave.fun/#cheapest-status
 
+- [Las Vegas status match finder](https://alwayshave.fun/status-match/): pick the casino card you hold and see every published Las Vegas status match it gets you, with end dates and catches. Covers 172 casino listings across 22 states and Ontario.
 - [Las Vegas players cards compared](https://alwayshave.fun/players-cards-compared/): Caesars Rewards, MGM Rewards, Boyd, Station Boarding Pass and Wynn Rewards side by side — earn rates, point values and tier thresholds, including what each tier costs with no gambling at all.
 - [Caesars Diamond](https://alwayshave.fun/caesars-diamond/): 15,000 Tier Credits = $75,000 slot coin-in; expected loss $6,000 on slots down to about $230 on video poker timed to the daily Tier Credit multiplier.
 - [Caesars Olympus](https://alwayshave.fun/caesars-olympus/): 300,000 Tier Credits by 2026-12-31 = $1.5M slot coin-in; expected loss $120,000 down to about $4,600.

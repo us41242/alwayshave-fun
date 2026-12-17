@@ -19,6 +19,8 @@ import sys, datetime, pathlib
 
 # (file, last day the claim is true, text that must be on the page, what to re-verify)
 CLAIMS = [
+    ("guides/status-match/index.html", "2026-12-31", "both end <b>December 31, 2026</b>",
+     "Status match finder: the Caesars and Rio offers are over (the finder itself says so from January 1). Re-read caesars.com/myrewards/promotions/terms-and-conditions (Diamond Tier Match, state lists) and riolasvegas.com/rio-rewards/tier-match-* for 2027; rewrite the title, description, lede, #keep, #questions and END in the script"),
     ("guides/mgm-gold-platinum/index.html", "2026-12-31", "Do MGM Tier Credits roll over to 2027?",
      "MGM Rollover Tier Credits: the 2026 earning year is closed. Rewrite #rollover, the calculator row and the Boyd comparison row from mgmresorts.com/en/mgm-rewards/milestones.html (MGM says 2027 milestones change); also players-cards #deadlines"),
     ("guides/players-cards-compared/index.html", "2026-12-31", "now through 2026-12-31",
@@ -57,6 +59,8 @@ CLAIMS = [
      "Caesars Earn for Next Year + Goodbye 2026 sweepstakes are over: rewrite #earn-for-next-year and the lede pointer as past tense (bonus posts by 2027-01-31), check caesars.com/myrewards/promotions for a successor; also the pointer in caesars-olympus #time-left"),
     ("guides/station-boarding-pass-tiers/index.html", "2026-12-18", "<b>December 12 and 18, 2026</b>",
      "Station December Gift Days are over: rewrite that h3 as past tense (keep the 300-base-point price and the 9 am Chairman/President pickup as the pattern), read stationcasinos.com/play/gaming-promotions/ for January's gift days and whether Bonus Multiplier Days still says Thursday and Sunday"),
+    ("index.html", "2026-12-31", "Two offers end December 31.",
+     "homepage tile for /status-match/: drop the deadline sentence"),
     ("index.html", "2026-12-31", "Five of these programs stop counting on December 31",
      "homepage pointer to /players-cards-compared/#deadlines; rewrite with the same roll-forward"),
     ("guides/caesars-olympus/index.html", "2027-01-31", "redeemed by January 31, 2027",

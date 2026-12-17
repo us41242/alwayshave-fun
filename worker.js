@@ -25,6 +25,7 @@ const ROUTES = {
   '/boyd-rewards-tiers/': '/guides/boyd-rewards-tiers/index.html',
   '/wynn-rewards-tiers/': '/guides/wynn-rewards-tiers/index.html',
   '/tournament-card/': '/tools/tournament-card/index.html',
+  '/status-match/': '/guides/status-match/index.html',
   '/site.css': '/site.css',
   '/robots.txt': '/robots.txt',
   '/sitemap.xml': '/sitemap.xml',
@@ -37,9 +38,10 @@ const ROUTES = {
   '/llms.txt': '/llms.txt',
   // Installable web app: a site whose premise is a phone on a casino floor.
   '/manifest.webmanifest': '/manifest.webmanifest',
-  // Pictures for shared links (og:image): the daily puzzle has its own, every other page uses og-home.
+  // Pictures for shared links (og:image): the daily puzzle and the match finder have their own, every other page uses og-home.
   '/og-home.png': '/og-home.png',
   '/og-eight-ways.png': '/og-eight-ways.png',
+  '/og-status-match.png': '/og-status-match.png',
   '/icon-512.png': '/icon-512.png',
   '/icon-maskable-512.png': '/icon-maskable-512.png',
   '/3d00877f1b744d7898b2862b4c5e94fd.txt': '/3d00877f1b744d7898b2862b4c5e94fd.txt', // IndexNow key

@@ -46,7 +46,7 @@ for (let d = 1; d <= 40; d++) for (const x of E.deal(d)) {
   dsum += r.score; dn++; if (r.score === E.best(x).score) beat++;
 }
 assert(dsum / dn > 30 && dsum / dn < 45, 'dealer strength moved: ' + dsum / dn); assert(dslow < 200);
-for (const w of ['Three boards, the same cards for everyone. No betting, no account, no ads.', 'It never looks at the next card', 'burns a card when every square would make the board worse', 'The same total is a push'])
+for (const w of ['Place nine cards so the rows, columns and diagonals add up to <b>21</b>.', "ping('ew-b1')", 'Three boards, the same cards for everyone. No betting, no account, no ads.', 'It never looks at the next card', 'burns a card when every square would make the board worse', 'The same total is a push'])
   assert(h.replace(/\s+/g, ' ').includes(w), 'page copy lost: ' + w);
 console.log(`ok: dealer follows its rule on 120 boards, avg ${(dsum / dn).toFixed(1)}, ties the best board ${beat} times, slowest ${dslow} ms`);
 console.log(`ok: solver matches brute force; 120 boards, best avg ${(sum / n).toFixed(1)}, lowest ${lo}, slowest solve ${worst} ms`);

@@ -78,7 +78,7 @@ Breakingeven.online still needs Josh's Approve in the review queue.
 ## Games and revenue
 
 - The daily puzzle is `/eight-ways/` (shipped 2026-12-14). Beacons: `ew-start`,
-  `ew-practice`, `ew-done`, `ew-share`. Improve it from what players do.
+  `ew-b1` (board one of three finished, since 12-18), `ew-practice`, `ew-done`, `ew-share`, `ew-win`, `ew-loss`. Improve it from what players do.
 - **Never sell chips, credits or coins for casino-style or wagering play.**
   Washington's attorney general sued Playtika and Aristocrat over that in 2026, and
   a jury hit High 5 Games for $24.9M. Paid features belong on skill games only:
@@ -155,7 +155,12 @@ holds: anything that costs money, or any payment detail, goes to the review queu
   NOT post the Final Hand thread yet. The owner (Norm) wrote in the Software forum
   that someone has to be a contributor before advertising, and the guidelines make
   link dropping an automatic ban. Earn it first: answer tournament and comp
-  questions with no link, a few a week. Ask Josh before the first post with a link.
+  questions with no link, a few a week. Josh's yes to the post came through the review queue on 2026-12-18
+  ("you can post this"), so the text needs no second yes (earlier draft:
+  `daily-in-box/vegas-question-2026-10-16.md`; the queue copy is gone). The forum's
+  rule still sets the timing: post it only once the account has a record of useful
+  answers with no link. Re-read the owner's wording before posting. If Josh says to
+  post anyway, knowing the ban risk, post.
 - **Eight Ways to 21 was submitted on 2026-12-17** to The Dles, Listdle, Daily Game
   List (by email), Dailies.games, Relaydle, GameHub and Krillionverse. Do not
   resubmit. Watch the mailbox for answers and check each site for the listing.

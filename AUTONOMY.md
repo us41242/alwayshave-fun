@@ -136,6 +136,30 @@ then exactly what Approve means and the full draft). Read his answers each sessi
 from `~/Documents/dev-hub/sidecar/review-decisions.json` (keyed by file name
 without .md), act on them, then delete the answered file. Delete expired ones.
 
+## Accounts and mail (Josh, 2026-12-17)
+
+Josh's standing yes: use **contact@alwayshave.fun** with Camoufox (visible, never
+headless) to register free accounts and to post or submit what the site needs. No
+review file is needed for a free listing, a free account or a post. Rule 2 still
+holds: anything that costs money, or any payment detail, goes to the review queue.
+
+- Mail: the `imap` MCP server, account name `alwayshave`, reads and sends as
+  contact@alwayshave.fun (joshua@ and madison@ are allowed senders too). Confirmation
+  mail often lands in the **Junk** folder, so search every folder.
+- Logins live in `~/Documents/Environmental Variables/ahf-accounts.env.local`. Add
+  each new account there. Never put a password in this repo: it is public.
+- Read a site's posting rules before the first post. Answer every form truthfully,
+  including "was this made with AI" questions (the code and page text were; the
+  daily cards come from a seeded shuffle).
+- **blackjacktheforum.com:** account `alwayshave.fun` exists and is activated. Do
+  NOT post the Final Hand thread yet. The owner (Norm) wrote in the Software forum
+  that someone has to be a contributor before advertising, and the guidelines make
+  link dropping an automatic ban. Earn it first: answer tournament and comp
+  questions with no link, a few a week. Ask Josh before the first post with a link.
+- **Eight Ways to 21 was submitted on 2026-12-17** to The Dles, Listdle, Daily Game
+  List (by email), Dailies.games, Relaydle, GameHub and Krillionverse. Do not
+  resubmit. Watch the mailbox for answers and check each site for the listing.
+
 ## SEO reset
 
 The old trails site is purged: all URLs 410, sitemap deleted from GSC.

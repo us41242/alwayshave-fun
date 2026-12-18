@@ -33,6 +33,7 @@ run rio              node scripts/check_rio.js $PC
 run at_the_bar        node scripts/check_at_the_bar.js $PC
 run status_match     node scripts/check_status_match.js $SM $PC
 run casino_cards     node scripts/check_casino_cards.js $PC $MGM $DIA
+run sign_up          node scripts/check_sign_up.js $PC
 run boyd_points      node scripts/check_boyd_points.js $PC
 run boyd_tiers       node scripts/check_boyd_tiers.js $BOYD
 run wynn             node scripts/check_wynn_page.js $WYNN

@@ -237,7 +237,7 @@ function draw() {
   const live = LINES.reduce((s, l) => s + (l.every(i => b.cells[i] != null) ? PTS(total(l.map(i => val(b.cells[i])))) : 0), 0);
   $('score').textContent = live + g.boards.slice(0, g.b).reduce((s, _, i) => s + sc(i), 0);
   $('par').textContent = par();
-  $('acts').innerHTML = ''; $('msg').innerHTML = end ? '' : b.at ? note : 'Tap a square to place the card. Face cards count 10, an ace 11 or 1. The dealer made <b>' + parOf(g.b).score + '</b> with these 12 cards. Beat it.';
+  $('acts').innerHTML = ''; $('msg').innerHTML = end ? '' : b.at ? note : 'Tap a square to place the card. Face cards count 10, an ace 11 or 1. On this board the dealer made <b>' + parOf(g.b).score + '</b> with the same 12 cards. Beat it.';
   if (!end) return;
   const t = bestOf(g.b), p = parOf(g.b), last = g.b === 2, lead = tot() - par();
   $('msg').innerHTML = 'You scored <b>' + sc(g.b) + '</b>. The dealer scored <b>' + p.score + '</b>. Best possible: <b>' + t.score + '</b>.'

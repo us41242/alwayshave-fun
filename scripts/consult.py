@@ -152,7 +152,10 @@ def ask_web(site, prompt):
                 return f"{url.split('/')[2]}, signed in, live web", m[-1].strip()
         raise RuntimeError("no finished answer in 8 minutes")
     finally:
-        hub(browser, "close_tab", tabId=tab)
+        try:
+            hub(browser, "close_tab", tabId=tab)
+        except Exception:
+            pass  # a tab that is already gone used to replace the real error (2026-12-17: Muse "No tab with id")
 
 
 NO_PRIVATE = ("Use public web pages only. Do not open or mention my email, calendar, files, memory, "

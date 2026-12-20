@@ -50,6 +50,8 @@ assert(html.includes(`about <b>${$(k10.loss)}</b> on 9/6 (0.46%)`) && html.inclu
 for (const t of ['<b>3,000 Tier Points</b>', '<b>20,000 Tier Points</b>', 'checked for every tier from Jade up', '<b>one suite per stay</b>', 'at least 14 days ahead', 'used in a single transaction',
   '"Rewards multipliers do not apply to tier progression."', '<b>December 14 to 20, 2026</b>', '1 Grazie Gifts Point for every Tier Point', '15% at Sapphire, 30% at Ruby, 50% at Diamond and Chairman',
   '"which may be subject to error"', 'only for table games', 'same revision']) assert(html.includes(t), 'copy missing ' + t);
-assert.equal((html.match(/<h3>/g) || []).length, 8, 'questions count');
+assert.equal((html.match(/<h3>/g) || []).length, 9, 'questions count');
+// 2026-12-20: Rewards Point expiry, from the terms (Bing query "do venetian rewards points expire").
+for (const t of ['twelve months without earning one', 'entire balance expires and resets to zero', 'expires 72 hours after it is issued']) assert(html.includes(t), 'expiry answer missing ' + t);
 assert(html.includes("The room rate itself doesn't change with tier."), 'Ruby has no better rate: the member-rate row is the same at every tier');
 console.log('ok');

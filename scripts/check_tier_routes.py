@@ -89,3 +89,15 @@ for s in ["about 267 hours", "about 13 at $25 a hand", "600 hands an hour", "0.4
     assert s in plain, f"prose claim missing/changed: {s}"
 print("ok  ranked cheapest-first; prose: 267 h @ $1.25, 13 h @ $25")
 print("ALL CHECKS PASS")
+
+# the homepage tier tiles (id="tiers") repeat the table's figures: pin them to the same derivations
+tiles = html.unescape(re.sub(r"<[^>]+>", " ", src.split('id="tiers"', 1)[1].split("<h2>Trainers", 1)[0]))
+by = {l: (tc / vp * VP_EDGE, tc / sp) for l, tc, vp, sp in PROGRAMS}
+for want in (f"Gold costs about {money(by['Station Gold'][0])}.",
+             f"Platinum costs about {money(by['Station Platinum'][0])}, or one {money(by['Station Platinum'][1])} hotel bill",
+             f"Diamond costs about {money(d_coin * VP_EDGE)} on one daily-bonus day",
+             f"Gold is {money(75_000 / MGM_RATE)} of spend at {MGM_RATE} Tier Credits per $1",
+             f"Sapphire costs about {money(by['Venetian Sapphire'][0])}, or {money(by['Venetian Sapphire'][1])} of resort spend",
+             f"Elite costs about {money(by['Resorts World Elite'][0])}. Prime costs about {money(by['Resorts World Prime'][0])}."):
+    assert want in tiles, f"homepage tier tile drifted from the table: {want!r}"
+print("ok  homepage tier tiles match the table")

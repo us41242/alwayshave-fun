@@ -26,6 +26,7 @@ const ROUTES = {
   '/wynn-rewards-tiers/': '/guides/wynn-rewards-tiers/index.html',
   '/tournament-card/': '/tools/tournament-card/index.html',
   '/status-match/': '/guides/status-match/index.html',
+  '/tier-credits-reset/': '/guides/tier-credits-reset/index.html',
   '/site.css': '/site.css',
   '/robots.txt': '/robots.txt',
   '/sitemap.xml': '/sitemap.xml',

@@ -1,0 +1,73 @@
+// Guard for /tier-credits-reset/: the lookup copies thresholds, rates and date rules from the program pages.
+// Pins the copies to those pages, the worked examples to the lookup's own output, and the date rules to the #deadlines table.
+// usage: node scripts/check_tier_reset.js [tier-credits-reset.html] [players-cards.html]   (program pages are read from the repo)
+const fs = require('fs'), assert = require('assert');
+const h = fs.readFileSync(process.argv[2] || 'guides/tier-credits-reset/index.html', 'utf8');
+const pc = fs.readFileSync(process.argv[3] || 'guides/players-cards-compared/index.html', 'utf8');
+const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&rsquo;/g, "'").replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+const js = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function gap'));
+const { P, gap, lines } = new Function(js + '; return { P, gap, lines };')();
+const page = f => fs.readFileSync('guides/' + f + '/index.html', 'utf8'), T = new Date(2026, 11, 21), c = n => n.toLocaleString('en-US');
+
+// 1. constants equal the program pages' own calculator constants (source text, so a rate change there fails here)
+const has = (f, s) => assert(page(f).includes(s), `${f}: no longer contains ${s}`);
+has('caesars-diamond', 'RATE = { slots: 1 / 5, vp: 1 / 10 }, EDGE = { slots: 0.08, vp: 0.0046 }');
+has('caesars-diamond', "BONUS = [[500, 125], [1000, 1000], [2500, 5000], [5000, 10000]], TIERS = { 5000: 'Platinum', 15000: 'Diamond', 25000: 'Diamond Plus', 75000: 'Diamond Elite' }");
+has('mgm-gold-platinum', "BONUS = [[5000, 1250], [10000, 5000], [20000, 20000], [40000, 60000]], TIERS = { 20000: 'Pearl', 75000: 'Gold', 200000: 'Platinum' }");
+has('mgm-gold-platinum', 'total >= 125000 ? 25000 : total >= 50000 ? 7500 : 0');
+has('wynn-rewards-tiers', "WYNN_TIERS = [['Red', 0], ['Platinum', 7000], ['Black', 70000]]");
+has('boyd-rewards-tiers', "BOYD_TIERS = [['Ruby', 0, 0], ['Sapphire', 750, 500], ['Emerald', 15000, 5000], ['Onyx', 50000, 10000], ['Titanium', 200000, 40000]]");
+has('station-boarding-pass-tiers', "slots: 3, vp: 1 }, TIERS = { 1000: 'Gold', 40000: 'Platinum', 100000: 'President', 300000: 'Chairman' }");
+has('station-boarding-pass-tiers', 'expected loss at 6.50%');
+has('resorts-world-genting-rewards-tiers', "RATE = { slots: [3, 1], vp: [3, 3.5] }, TIERS = { 3000: 'Elite', 75000: 'Prime', 250000: 'Monarch', 1000000: 'Imperial' }");
+has('venetian-rewards-tiers', "RATE = { spend: 2, table: 2, slots: 1 / 4, vp: 1 / 10 }, TIERS = { 3000: 'Sapphire', 20000: 'Ruby', 50000: 'Diamond' }");
+const rio = text(pc.split('id="rio"')[1].split('<h2')[0]);
+for (const s of ['1 point per $1.25', '1 per $10', '2 per $1', 'Azul 10,000', 'Gold 50,000', 'Platinum 250,000', '8% hold', 'lasts the rest of that year and all of the next']) assert(rio.includes(s), 'Rio section: ' + s);
+const eq = (a, b, m) => assert.deepStrictEqual(a, b, m);
+eq(P.caesars.tiers, [['Platinum', 5000], ['Diamond', 15000], ['Diamond Plus', 25000], ['Diamond Elite', 75000]]);
+eq([P.caesars.rate, P.caesars.hold, P.caesars.bonus], [{ slots: 1 / 5, vp: 1 / 10 }, 0.08, [[500, 125], [1000, 1000], [2500, 5000], [5000, 10000]]]);
+eq([P.mgm.tiers, P.mgm.bonus, P.mgm.spend[0], P.mgm.rate], [[['Pearl', 20000], ['Gold', 75000], ['Platinum', 200000]], [[5000, 1250], [10000, 5000], [20000, 20000], [40000, 60000]], 4, undefined]);
+eq([P.wynn.tiers, P.wynn.rate, P.wynn.spend], [[['Platinum', 7000], ['Black', 70000]], undefined, undefined]);
+eq([P.boyd.tiers, P.boyd.cap, P.boyd.rate], [[['Sapphire', 750], ['Emerald', 15000], ['Onyx', 50000], ['Titanium', 200000]], { Sapphire: 500, Emerald: 5000, Onyx: 10000, Titanium: 40000 }, undefined]);
+eq([P.station.tiers, P.station.rate, P.station.hold, P.station.spend[0]], [[['Gold', 1000], ['Platinum', 40000], ['President', 100000], ['Chairman', 300000]], { slots: 3, vp: 1 }, 0.065, 50]);
+eq([P.rw.tiers, P.rw.rate, P.rw.spend[0]], [[['Elite', 3000], ['Prime', 75000], ['Monarch', 250000], ['Imperial', 1000000]], { slots: 3, vp: 3 / 3.5 }, 5]);
+eq([P.venetian.tiers, P.venetian.rate, P.venetian.spend[0]], [[['Sapphire', 3000], ['Ruby', 20000], ['Diamond', 50000]], { slots: 1 / 4, vp: 1 / 10 }, 2]);
+eq([P.rio.tiers, P.rio.rate, P.rio.hold, P.rio.spend[0]], [[['Azul', 10000], ['Gold', 50000], ['Platinum', 250000]], { slots: 1 / 1.25, vp: 1 / 10 }, 0.08, 2]);
+
+// 2. date rules reproduce the #deadlines table on players-cards and this page's own static table
+const fmt = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const dl = text(pc.split('id="deadlines"')[1].split('<h2')[0]), own = text(h.split('id="dl"')[1].split('</table>')[0]);
+const WANT = { caesars: ['December 31, 2026', 'January 31, 2028'], mgm: ['December 31, 2026', 'January 31, 2028'], wynn: ['December 31, 2026', 'January 31, 2028'],
+  boyd: ['December 31, 2026', 'December 31, 2027'], rio: ['December 31, 2026', 'December 31, 2027'], station: ['December 31, 2026', 'June 30, 2027'],
+  rw: ['January 4, 2027', 'January 4, 2028'], venetian: ['February 28, 2027', 'February 29, 2028'] };
+for (const [id, [close, runs]] of Object.entries(WANT)) {
+  const k = gap(id, 0, P[id].tiers[0][1], T);
+  eq([fmt(k.close), fmt(k.runs)], [close, runs], id + ' dates');
+  assert(own.includes(close) && own.includes(runs), id + ': static table lacks ' + close + ' / ' + runs);
+}
+for (const s of ['Caesars Rewards December 31, 2026 February 1, 2027 to January 31, 2028', 'MGM Rewards December 31, 2026 From the day you reach it to January 31, 2028',
+  'Wynn Rewards December 31, 2026 From the day you reach it to January 31, 2028', 'Boyd Rewards December 31, 2026 From the day you reach it to the end of 2027',
+  'to June 30, 2027', 'Resorts World January 4, 2027 From the day you reach it to January 4, 2028', 'Venetian Rewards February 28, 2027 From the day you reach it to the end of February 2028'])
+  assert(dl.includes(s), '#deadlines no longer says: ' + s);
+// rollovers of the calendar: Station's halves, Resorts World's January 4, a leap February, the Accelerator's end
+eq(fmt(gap('station', 0, 1000, new Date(2027, 2, 1)).close), 'June 30, 2027'); eq(fmt(gap('station', 0, 1000, new Date(2027, 2, 1)).runs), 'December 31, 2027');
+eq(fmt(gap('rw', 0, 3000, new Date(2027, 0, 4)).close), 'January 4, 2027'); eq(fmt(gap('rw', 0, 3000, new Date(2027, 0, 5)).close), 'January 4, 2028');
+eq(fmt(gap('venetian', 0, 3000, new Date(2027, 2, 1)).close), 'February 29, 2028'); eq(gap('caesars', 0, 5000, new Date(2026, 11, 31)).left, 1);
+eq(gap('mgm', 0, 75000, new Date(2026, 11, 31)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 0, 1)).spend, 18750);
+assert(!lines('caesars', 0, 15000, new Date(2027, 0, 1)).join(' ').includes('Earn for Next Year'), 'Caesars promotion shown after it ended');
+assert(lines('mgm', 68000, 75000, new Date(2027, 0, 1)).join(' ').includes("Check MGM's Milestones page"), 'MGM rollover claimed for 2027');
+
+// 3. the worked examples are the lookup's own answers for 2026-12-21
+const page_text = text(h.split('id="examples"')[1].split('<h2')[0]);
+const ex = (id, have, goal, wants) => { const out = lines(id, have, goal, T).join(' '); for (const w of wants) { assert(out.includes(w), `${id} ${have}: lookup does not say ${w}\n${out}`); } };
+ex('caesars', 13800, 15000, ['1,200 Tier Credits short of Diamond', 'one bonus day of 1,000', '$10,000 of video poker coin-in, about $46', '$5,000 of slot coin-in at about $400', '$12,000 of video poker']);
+ex('mgm', 68000, 75000, ['7,000 Tier Credits short of Gold', '$1,750 of hotel', 'it is $1,438, using one bonus day of 5,000', '7,500 rollover Tier Credits go to your 2027 count']);
+ex('boyd', 18000, 50000, ['32,000 Tier Credits short of Onyx', 'you hold Emerald, and 3,000 of your Tier Credits carry', 'cannot be priced']);
+for (const s of ['1,200 short', '1,000 Tier Credits from play pays a 1,000 bonus', '$10,000 of video poker coin-in, about $46', '$5,000 of slot coin-in at about $400', '$12,000 of video poker',
+  '7,000 short', '$1,750 of hotel', '5,000 Tier Credits pays 1,250 more', '$1,438 of spend', '7,500 rollover Tier Credits', 'hold Emerald', '3,000 of your credits carry', 'Onyx is 32,000 away'])
+  assert(page_text.includes(s), 'examples section lacks: ' + s);
+assert(text(h).includes('Gold one $10,000 day instead of $18,750 of spend') && gap('mgm', 0, 75000, T).spend === 10000 && gap('mgm', 0, 75000, T).spendPlain === 18750, 'MGM Gold prices');
+// 4. programs with no published rate must get no price
+for (const id of ['wynn', 'boyd']) assert(!/\$\d/.test(lines(id, 0, P[id].tiers[1][1], T).join(' ')), id + ' was given a dollar price');
+assert(!lines('mgm', 0, 75000, T).join(' ').includes('coin-in'), 'MGM was given a coin-in price');
+console.log(`check_tier_reset: 8 programs pinned to their pages, ${Object.keys(WANT).length * 2} dates, 3 worked examples — ok`);

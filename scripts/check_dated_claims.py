@@ -19,6 +19,10 @@ import sys, datetime, pathlib
 
 # (file, last day the claim is true, text that must be on the page, what to re-verify)
 CLAIMS = [
+    ("guides/tier-credits-reset/index.html", "2026-12-31", "stop counting on <b>December 31, 2026</b>",
+     "Tier gap lookup: five counts have closed. The lookup rolls its own dates, the static copy does not: roll the lede, description, the #dl table (check_tier_reset.js WANT), the three worked examples and #rules forward a year; drop the MGM Accelerator and Caesars Earn for Next Year sentences unless 2027 versions are published; re-read MGM Milestones for the 2027 rollover"),
+    ("index.html", "2026-12-31", "Five counts close December 31.",
+     "homepage tile for /tier-credits-reset/ and the 'Short of a tier with the year ending?' sentence under the lede: drop both deadline phrasings"),
     ("guides/status-match/index.html", "2026-12-31", "both end <b>December 31, 2026</b>",
      "Status match finder: the Caesars and Rio offers are over (the finder itself says so from January 1). Re-read caesars.com/myrewards/promotions/terms-and-conditions (Diamond Tier Match, state lists) and riolasvegas.com/rio-rewards/tier-match-* for 2027; rewrite the title, description, lede, #keep, #questions and END in the script"),
     ("guides/mgm-gold-platinum/index.html", "2026-12-31", "Do MGM Tier Credits roll over to 2027?",

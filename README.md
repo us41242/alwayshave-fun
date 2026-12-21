@@ -38,6 +38,7 @@ play. The same table in non-gaming spend, and the time and skill each route
 costs: https://alwayshave.fun/#cheapest-status
 
 - [Las Vegas status match finder](https://alwayshave.fun/status-match/): pick the casino card you hold and see every published Las Vegas status match it gets you, with end dates and catches. Covers 172 casino listings across 22 states and Ontario.
+- [Tier Credits short? Deadline, cost and carryover lookup](https://alwayshave.fun/tier-credits-reset/): pick one of eight Las Vegas players cards (Caesars, MGM, Wynn, Boyd, Rio, Station, Resorts World, Venetian), enter the credits you hold and the tier you want; get the date the count closes, the cost of the gap at published earn rates, what carries over and how long the tier lasts. Five counts close 2026-12-31, Resorts World 2027-01-04, Venetian 2027-02-28.
 - [Las Vegas players cards compared](https://alwayshave.fun/players-cards-compared/): Caesars Rewards, MGM Rewards, Boyd, Station Boarding Pass and Wynn Rewards side by side — earn rates, point values and tier thresholds, including what each tier costs with no gambling at all.
 - [Caesars Diamond](https://alwayshave.fun/caesars-diamond/): 15,000 Tier Credits = $75,000 slot coin-in; expected loss $6,000 on slots down to about $230 on video poker timed to the daily Tier Credit multiplier.
 - [Caesars Olympus](https://alwayshave.fun/caesars-olympus/): 300,000 Tier Credits by 2026-12-31 = $1.5M slot coin-in; expected loss $120,000 down to about $4,600.

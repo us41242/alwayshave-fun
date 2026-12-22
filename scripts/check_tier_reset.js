@@ -53,7 +53,7 @@ for (const s of ['Caesars Rewards December 31, 2026 February 1, 2027 to January 
 eq(fmt(gap('station', 0, 1000, new Date(2027, 2, 1)).close), 'June 30, 2027'); eq(fmt(gap('station', 0, 1000, new Date(2027, 2, 1)).runs), 'December 31, 2027');
 eq(fmt(gap('rw', 0, 3000, new Date(2027, 0, 4)).close), 'January 4, 2027'); eq(fmt(gap('rw', 0, 3000, new Date(2027, 0, 5)).close), 'January 4, 2028');
 eq(fmt(gap('venetian', 0, 3000, new Date(2027, 2, 1)).close), 'February 29, 2028'); eq(gap('caesars', 0, 5000, new Date(2026, 11, 31)).left, 1);
-eq(gap('mgm', 0, 75000, new Date(2026, 11, 31)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 0, 1)).spend, 18750);
+eq(gap('mgm', 0, 75000, new Date(2026, 11, 31)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 0, 1)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 2, 31)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 3, 1)).spend, 18750);
 assert(!lines('caesars', 0, 15000, new Date(2027, 0, 1)).join(' ').includes('Earn for Next Year'), 'Caesars promotion shown after it ended');
 assert(lines('mgm', 68000, 75000, new Date(2027, 0, 1)).join(' ').includes("Check MGM's Milestones page"), 'MGM rollover claimed for 2027');
 

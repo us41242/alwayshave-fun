@@ -43,7 +43,7 @@ for (const s of ['$18,750', '$10,000', '$50,000', '$20,000', '$5,000', '$3,750',
   assert.deepEqual(rows.map(x => x[0]), ['0', '20,000', '40,000', '60,000', '75,000', '100,000', '160,000']);
   for (const [h, g, p, sp] of rows) { const have = +h.replace(/,/g, ''); assert.equal(g, cell(75000, have), 'gold from ' + h); assert.equal(p, cell(200000, have), 'platinum from ' + h); assert.equal(sp, $(r(200000, false, have).spend), 'spread from ' + h); }
   assert.equal(r(75000, true, 60000).spend, 2500); assert.equal(r(75000, false, 60000).spend, 3750); assert.equal(r(200000, true, 100000).spend, 10000);
-  for (const x of ['one <b>$2,500</b> day', 'costs $3,750.', 'one $10,000 day from Platinum', 'posts at about 2:00 am on <b>January 1</b>', 'are posted nightly at or about 2:00 am PT and are deemed to be earned on the promotional day that they are posted', 'but the rules never address that night', 'but no page states it', 'ask at an MGM Rewards desk before you spend', 'href="#time-left"']) assert(html.includes(x), 'copy missing ' + x); }
+  for (const x of ['one <b>$2,500</b> day', 'costs $3,750.', 'one $10,000 day from Platinum', 'posts at about 2:00 am on <b>January 1</b>', 'are posted nightly at or about 2:00 am PT and are deemed to be earned on the promotional day that they are posted', 'but the rules never address that night', 'but no page says which year a bonus issued on January 1 belongs to', 'ask at an MGM Rewards desk before you spend', 'href="#time-left"']) assert(html.includes(x), 'copy missing ' + x); }
 // #rollover (12-16): MGM Milestones page. Table, the two break-even figures and the calculator row re-derived.
 { const roll = n => n >= 125000 ? 25000 : n >= 50000 ? 7500 : 0, $ = n => '$' + n.toLocaleString('en-US');
   const t = html.split('id="mgm-roll"')[1].split('</table>')[0], rows = t.split('<tr><td>').slice(1).map(x => x.split('</tr>')[0].replace(/<\/td>/g, '|').replace(/<[^>]+>/g, '').split('|').slice(0, 4));
@@ -53,4 +53,7 @@ for (const s of ['$18,750', '$10,000', '$50,000', '$20,000', '$5,000', '$3,750',
   assert.equal(r(125000, false, 110000).spend, 3750); assert.equal(r(50000, false, 40000).spend, 2500);
   assert.equal(r(75000, true).roll, 7500); assert.equal(r(200000, true).roll, 25000); assert.equal(r(20000, true).roll, 0); assert.equal(r(75000, false, 125000).roll, 25000);
   for (const x of ['id="rollover"', 'allow until January 31, 2027', 'The combined balance on December 31, 2026 decides', 'earn it by December 30', 'is about $2,190', 'about $4,690 across two days', 'The Milestones page doesn\'t mention the Accelerator either way', 'or $3,750 with no bonus', 'and $2,500 without', 'id="o-roll">7,500 Tier Credits<']) assert(html.includes(x), 'copy missing ' + x); }
+// Accelerator end: MGM's page gave 2026-12-31 until 12-18 and 2027-03-31 on 12-21; prose, calculator and both questions must agree
+for (const x of ['Las Vegas only, through March 31, 2027', 'aEnd = Date.UTC(2027, 2, 31)', '<b>Yes, through March 31, 2027.</b>', 'id="december-bonus"', 'Until March 31, 2027, MGM']) assert(html.includes(x), 'copy missing ' + x);
+for (const x of ['so does the Accelerator', 'after the offer has ended', 'through December 31, 2026)', "MGM hasn't said. Its Accelerator page"]) assert(!html.includes(x), 'stale Accelerator end: ' + x);
 console.log('ok');

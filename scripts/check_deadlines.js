@@ -61,7 +61,7 @@ assert.equal(75000 / 4, 18750);
 assert(t.includes('Gold one $10,000 day instead of $18,750 of spend') && text(mgm).includes('$10,000 for Gold in one day'));
 for (const p of ['Resorts World counts until January 4 and the Venetian until the end of February', 'read on 2026-12-01',
   'earn 1,250 Tier Credits in December, which extends it to January 31, 2028', '300,000 Tier Credits by December 31, 2026',
-  'December 14 to 20, 2026', 'on or before January 4', 'no later than January 30', 'describe no 2027 version',
+  'December 14 to 20, 2026', 'on or before January 4', 'no later than January 30', 'now runs it to March 31, 2027',
   'don’t say how soon a mid-year upgrade shows'])
   assert(t.includes(p), 'copy missing: ' + p);
 assert(pc.includes('<a href="#deadlines">'), 'toc link');

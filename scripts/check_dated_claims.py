@@ -19,6 +19,8 @@ import sys, datetime, pathlib
 
 # (file, last day the claim is true, text that must be on the page, what to re-verify)
 CLAIMS = [
+    ("guides/players-card-changes/index.html", "2027-01-02", "read each program&rsquo;s own rewards pages on <b>December 22, 2026</b>",
+     "2027 changes page: re-read all eight programs' pages fresh (firecrawl --max-age 0; list under #sources) and rewrite: Caesars 2027 benefits list / Olympus founding members / Diamond Tier Match 2027; MGM Milestone Rewards details and 2027 rollover; Resorts World Rewards details (due January); the #before list is written for December and must go; retitle 'published' dates; also llms.txt, README and the homepage sentence 'three of eight have'"),
     ("guides/tier-credits-reset/index.html", "2026-12-31", "close on <b>December 31, 2026</b>",
      "Tier gap lookup: six counts have closed. The lookup rolls its own dates, the static copy does not: roll the lede, description, the #dl table (check_tier_reset.js WANT), the three worked examples and #rules forward a year; keep the MGM Accelerator (runs to 2027-03-31) but reword 'no longer pulls the other way' as plain present; drop the Caesars Earn for Next Year sentences unless a 2027 version is published; re-read MGM Milestones for the 2027 rollover"),
     ("guides/resorts-world-genting-rewards-tiers/index.html", "2027-01-10", "Changing February 1, 2027:",

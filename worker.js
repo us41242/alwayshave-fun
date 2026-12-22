@@ -27,6 +27,7 @@ const ROUTES = {
   '/tournament-card/': '/tools/tournament-card/index.html',
   '/status-match/': '/guides/status-match/index.html',
   '/tier-credits-reset/': '/guides/tier-credits-reset/index.html',
+  '/players-card-changes/': '/guides/players-card-changes/index.html',
   '/site.css': '/site.css',
   '/robots.txt': '/robots.txt',
   '/sitemap.xml': '/sitemap.xml',

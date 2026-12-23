@@ -22,6 +22,18 @@ for (const [g, row] of Object.entries(T)) assert.deepEqual([r(+g, 'slots', false
 assert.deepEqual(r(5000, 'vp', true).days, [2500]);
 k = r(25000, 'vp', true); assert.equal(k.earn, 9000); assert.deepEqual(k.days.slice().sort((a, b) => a - b), [1000, 2500, 5000]);
 k = r(75000, 'vp', true); assert.equal(k.earn, 25000); assert.deepEqual(k.days, Array(5).fill(5000));
+// #bonus-2027 (12-23): Caesars' footnote halves the 2,500 bonus from 2027-01-05. Every cell re-derived with that one level changed.
+{ const t27 = new Function(js.replace('[2500, 5000]', '[2500, 2500]') + '; return tierx;')(), r27 = (goal, game, have = 0) => t27({ goal, have, game, bonus: true, bet: 25 });
+  assert.notEqual(js, js.replace('[2500, 5000]', '[2500, 2500]'), 'ladder already switched: rewrite #bonus-2027 as the current chart');
+  assert.deepEqual(r27(5000, 'vp').days, [2500]); assert.equal(2500 + 2500, 5000);
+  for (const g of [5000, 15000, 75000]) for (const game of ['slots', 'vp']) assert.equal(r27(g, game).loss, r(g, game, true).loss, 'unchanged tier ' + g);
+  assert.deepEqual(r27(15000, 'vp').days, [5000]); assert.deepEqual(r27(75000, 'vp').days, Array(5).fill(5000));
+  k = r27(25000, 'vp'); assert.deepEqual([k.earn, L(k), k.days], [10000, 460, [5000, 5000]]); assert.equal(L(r27(25000, 'slots')), 4000);
+  k = r27(15000, 'vp', 5000); assert.deepEqual([k.earn, L(k)], [5000, 230]);
+  assert.equal(2 * (2500 + 5000), 15000); assert.equal(2 * (2500 + 2500), 10000);
+  const s27 = html.split('id="bonus-2027"')[1].split('<h2 id="earn-for-next-year"')[0];
+  for (const s of ['Effective January 5, 2027, members who earn 2,500 Tier Credits in one day will receive a bonus of 2,500 Tier Credits and earn Platinum status in one day.', 'One 2,500 day, worth 7,500', 'worth 5,000: exactly Platinum', '9,000 earned on three days: $3,600 slots, $414 video poker', '<b>10,000 earned</b> on two 5,000 days: $4,000 slots, $460 video poker', 'worth 15,000 today', 'they are worth 10,000', 'That is our reading of the date', 'varies by location and may be modified or discontinued', 'not on the page when we read it on December 22, 2026']) assert(s27.includes(s), '#bonus-2027 missing ' + s);
+  for (const s of ['drops from +5,000 to +2,500', '+2,500 from January 5, 2027', 'Diamond from 5,000 takes 5,000 earned, about $230']) assert(html.includes(s), 'copy missing ' + s); }
 // edges
 assert.equal(r(15000, 'vp', true, 15000).loss, 0); assert.equal(r(15000, 'vp', true, 20000).need, 0);
 assert.equal(r(15000, 'slots', true).sd, null); assert.equal(r(15000, 'vp', true, 0, 0).hours, 0);

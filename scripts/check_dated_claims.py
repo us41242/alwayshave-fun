@@ -19,6 +19,8 @@ import sys, datetime, pathlib
 
 # (file, last day the claim is true, text that must be on the page, what to re-verify)
 CLAIMS = [
+    ("guides/caesars-diamond/index.html", "2027-01-04", "The calculators on this page use today&rsquo;s chart until January 5.",
+     "Caesars' 2,500-credit daily bonus pays +2,500 from 2027-01-05 (footnote on caesars.com/myrewards/earn-and-redeem, firecrawl, first seen 2026-12-23). Re-read the chart, then switch [2500, 5000] to [2500, 2500] in caesars-diamond (BONUS and TC_BONUS), caesars-olympus (BONUS), tier-credits-reset (P.caesars.bonus), players-cards-compared (bonus:[[500,125],...] in its tier calculator, and footnote 5) and the guards check_diamond_page.js + check_tier_reset.js; rewrite #bonus-2027, the Diamond Plus row ($4,000 / $460, 10,000 earned), the bonus-day plans paragraph, the rules bullets on both pages and the $184 sentence in #earn-for-next-year"),
     ("guides/players-card-changes/index.html", "2027-01-02", "read each program&rsquo;s own rewards pages on <b>December 22, 2026</b>",
      "2027 changes page: re-read all eight programs' pages fresh (firecrawl --max-age 0; list under #sources) and rewrite: Caesars 2027 benefits list / Olympus founding members / Diamond Tier Match 2027; MGM Milestone Rewards details and 2027 rollover; Resorts World Rewards details (due January); the #before list is written for December and must go; retitle 'published' dates; also llms.txt, README and the homepage sentence 'three of eight have'"),
     ("guides/tier-credits-reset/index.html", "2026-12-31", "close on <b>December 31, 2026</b>",

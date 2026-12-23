@@ -1,4 +1,4 @@
-// ponytail: guards /players-cards-compared/#sign-up (new-member bonuses, sources read 2026-12-18; ten more casinos 2026-12-20).
+// ponytail: guards /players-cards-compared/#sign-up (new-member bonuses, sources read 2026-12-18; ten more casinos 2026-12-20, four more 2026-12-22).
 // Re-derives every dollar figure in the prose from the earn rates and thresholds, then pins the rule facts.
 // usage: node scripts/check_sign_up.js <guides/players-cards-compared/index.html>
 const fs = require('fs'), assert = require('assert');
@@ -26,7 +26,7 @@ for (const t of ['$25, $50, $100, $250, $500, $1,000 or $5,000', 'Earn 100 Rewar
   'the day you enroll is day one', 'Experiential Spend', 'casino where you earned the credits', 'each of you gets 500 Tier Credits', 'Genting Base Points', 'Eight programs were checked'])
   assert(sec.includes(t), 'copy missing ' + t);
 // Ten more casinos (read 2026-12-20). Thresholds and rates as published; same SLOT and VP as above.
-assert.equal((sec.split('id="signup2"')[1].split('</table>')[0].match(/<tr><td>/g) || []).length, 10, 'ten casinos in the second table');
+assert.equal((sec.split('id="signup2"')[1].split('</table>')[0].match(/<tr><td>/g) || []).length, 14, 'fourteen casinos in the second table');
 const c2 = n => '$' + (n).toFixed(2);
 assert.equal(15 + 25 + 60 + 150 + 250, 500); assert.equal(5 + 5 + 15 + 50 + 75, 150);
 // Palms: 1 Tier Point per $1 slots, 1 per $4 video poker; steps at 250 / 500 / 1,000 / 5,000 / 10,000.
@@ -41,12 +41,17 @@ assert(sec.includes(`takes ${m(250 * 2.5)} of slot play (about ${m(250 * 2.5 * S
 // Virgin: 250 Base Points at 1 per $1 of slot play; the rules count slot play only, so no video poker figure.
 assert(sec.includes(`the $25 takes ${m(250)} of slot play, about ${m(250 * SLOT)} of expected loss`), 'Virgin 250');
 assert(!/Virgin[^<]*\$750 of video poker/.test(sec), 'Virgin video poker is not priced');
+// Golden Nugget (read 2026-12-22): 50 Slot Points at 1 per $4 slots, 1 per $10 video poker; smallest prize $10.
+assert(sec.includes(`take ${m(50 * 4)} of slot play (about ${m(50 * 4 * SLOT)} of expected loss) or ${m(50 * 10)} of video poker (about ${c2(50 * 10 * VP)})`), 'Golden Nugget 50');
+assert(50 * 4 * SLOT > 10 && 50 * 10 * VP < 10, 'Golden Nugget: $10 minimum is under the slot cost and over the video poker cost');
+for (const t of ['between $10 and $1,000', 'two $25 increments', '48 hours after redemption', 'any other Golden Nugget casino', '$10 to $1,000 in free slot play, a $25 blackjack match play', 'a special offer for our visitors', 'New Sign-Up Bonus', 'Slot Points are earned through slot play only', 'on Slots and Video Poker only', 'can\'t be redeemed for cash', 'DaVinci Rewards', 'Free Play Bonus Credits', 'Five of the fourteen can be priced', 'read 2026-12-22'])
+  assert(sec.includes(t), 'copy missing ' + t);
 // Last steps: Palms 1,000 -> 10,000 adds $150 + $250; Sahara 500 -> 5,000 adds $50 + $75.
 assert(sec.includes(`add ${m(150 + 250)} for about ${m(9000 * SLOT)} more`) && sec.includes(`add ${m(50 + 75)} for about ${m(4500 * SLOT)}`), 'last steps');
 for (const t of ['250, 500, 1,000, 5,000 and 10,000 Tier Points', 'The first five days from sign-up', '250 Play Points for the dining credit', '72 hours from your first rated play', 'ended June 30, 2026', '50, 100, 500, 1,500 and 5,000 slot points', 'first rated day of play', 'December 31, 2027',
   '25 same-day base slot points', '250 Base Points', 'October 1 to December 31, 2026', '200 Base Points', '$5 to $500 in free play', '$10 more for downloading the Silverton app', 'Until midnight on the day you sign up', 'Up to $50 Free Slot Play', 'were not checked',
-  'eligible slot play', 'expires seven days after it is issued', 'Previous Cherry Rewards members', 'any other promotion, including a tier match', '100 slot points for the spin and 2,500 for the coin', '$20 to $100 in free slot play', 'closed Tuesday and Wednesday', 'first three at Palms taken together', 'same gaming date', 'Ten more Las Vegas casinos'])
+  'eligible slot play', 'expires seven days after it is issued', 'Previous Cherry Rewards members', 'any other promotion, including a tier match', '100 slot points for the spin and 2,500 for the coin', '$20 to $100 in free slot play', 'closed Tuesday and Wednesday', 'first three at Palms taken together', 'same gaming date', 'Fourteen more Las Vegas casinos'])
   assert(sec.includes(t), 'copy missing ' + t);
 assert(!/apply now|promo code|href="https?:\/\/(?!alwayshave)/i.test(sec), 'no outbound or affiliate links in this section');
 assert(html.includes('<a href="#sign-up">'), 'toc link');
-console.log('ok; sign-up bonuses: 8 programs + 10 more casinos, 16 + 20 derived figures match');
+console.log('ok; sign-up bonuses: 8 programs + 14 more casinos, 16 + 22 derived figures match');

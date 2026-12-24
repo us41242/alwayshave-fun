@@ -114,7 +114,23 @@ WEB = {
 }
 
 
+class Stalled(RuntimeError):
+    pass
+
+
 def ask_web(site, prompt):
+    """12-23: Muse stalled on 2 of 4 tries (sent, Stop button showing, no answer ever started) and answered the
+    other two inside 75 seconds. A stalled chat does not recover, so close it and ask again in a new one."""
+    for attempt in (1, 2, 3):
+        try:
+            return ask_once(site, prompt)
+        except Stalled as e:
+            print(f"{site} try {attempt}: {e}", file=sys.stderr)
+            last = e
+    raise RuntimeError(f"stalled three times; last: {last}")
+
+
+def ask_once(site, prompt):
     url, box, signed_in = WEB[site]
     # The answer comes back between markers, so a short answer counts, we know when it is finished, and nothing
     # else on the page is read (Muse lists Josh's private activity beside the chat). The whole marker is never
@@ -145,11 +161,14 @@ def ask_web(site, prompt):
             raise RuntimeError(f"message box took {got} of {len(prompt)} characters")
         time.sleep(1)
         hub(browser, "press_key", tabId=tab, key="Enter", selector=box)
-        for _ in range(96):                      # up to 8 minutes
+        for n in range(96):                      # up to 8 minutes
             time.sleep(5)
-            m = re.findall(rf"BEGIN-{code}(.*?)END-{code}", ev("document.body.innerText") or "", re.S)
+            txt = ev("document.body.innerText") or ""
+            m = re.findall(rf"BEGIN-{code}(.*?)END-{code}", txt, re.S)
             if m and m[-1].strip():
                 return f"{url.split('/')[2]}, signed in, live web", m[-1].strip()
+            if n == 35 and f"BEGIN-{code}" not in txt:   # 3 minutes; a working chat starts within about one
+                raise Stalled(f"no answer started in 3 minutes (page {len(txt)} characters, tab {ev('document.visibilityState')})")
         # Say what the tab showed, so a time-out explains itself (12-22/23: four time-outs at 4 am with no
         # clue; the same questions answered in 20 to 70 seconds at 5 pm). Only counts, never page text.
         txt = ev("document.body.innerText") or ""

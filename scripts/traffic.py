@@ -40,7 +40,8 @@ span = 'datetime_geq:"%s",datetime_lt:"%s",clientRequestHTTPHost:"alwayshave.fun
     (end - timedelta(days=days)).isoformat().replace("+00:00", "Z"), end.isoformat().replace("+00:00", "Z"))
 
 plays, arrivals, sources = Counter(), Counter(), Counter()
-for r in q(span + ',clientRequestPath_like:"/e/%",edgeResponseStatus:204', "clientRequestPath date"):
+botlike = Counter()
+for r in q(span + ',clientRequestPath_like:"/e/%",edgeResponseStatus:204', "clientRequestPath date userAgent"):
     e = r["dimensions"]["clientRequestPath"][3:]
     # /e/v-<page>~<source> is the arrival beacon (one per real page load, JS-executing client,
     # non-automation UA): the denominator, plus which channel sent it. Everything else is an
@@ -49,11 +50,19 @@ for r in q(span + ',clientRequestPath_like:"/e/%",edgeResponseStatus:204', "clie
         plays[e] += r["count"]
         continue
     page, _, source = e[2:].partition("~")
+    # 12-07 bot signature: desktop Linux Chrome, one arrival, scattered countries. On 12-23 five of them
+    # carried a google.com referrer and read as Google readers. Keep them out of arrivals and sources.
+    # ponytail: UA match only; a real desktop-Linux reader lands here too, so the count is printed.
+    if "X11; Linux x86_64" in r["dimensions"]["userAgent"]:
+        botlike[source or "direct"] += r["count"]
+        continue
     arrivals[page] += r["count"]
     # pre-11-06 beacons carry no ~source at all; don't let them read as a channel called ''
     sources[source or "(before source tracking)"] += r["count"]
 print(f"Arrivals, last {days} days:", dict(arrivals.most_common()) or "none (no page loaded by a real browser)")
 print("  by source:", dict(sources.most_common()) or "n/a")
+if botlike:
+    print("  left out, desktop-Linux bot signature (referrer they claimed):", dict(botlike.most_common()))
 print(f"Interactions, last {days} days:", dict(plays) or "none")
 if arrivals:
     print("  funnel: %d arrivals -> %d interactions (%.0f%%)" % (

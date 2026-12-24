@@ -150,7 +150,13 @@ def ask_web(site, prompt):
             m = re.findall(rf"BEGIN-{code}(.*?)END-{code}", ev("document.body.innerText") or "", re.S)
             if m and m[-1].strip():
                 return f"{url.split('/')[2]}, signed in, live web", m[-1].strip()
-        raise RuntimeError("no finished answer in 8 minutes")
+        # Say what the tab showed, so a time-out explains itself (12-22/23: four time-outs at 4 am with no
+        # clue; the same questions answered in 20 to 70 seconds at 5 pm). Only counts, never page text.
+        txt = ev("document.body.innerText") or ""
+        k = txt.rfind(f"BEGIN-{code}")
+        raise RuntimeError(f"no finished answer in 8 minutes (answer started: {'yes, %d characters and no END line' % (len(txt) - k) if k >= 0 else 'no'}; "
+                           f"page {len(txt)} characters; tab {ev('document.visibilityState')}, focused {ev('document.hasFocus()')}; "
+                           f"address {(ev('location.href') or '')[:40]})")
     finally:
         try:
             hub(browser, "close_tab", tabId=tab)
@@ -200,4 +206,5 @@ def main():
     sys.exit({2: 0, 1: 3, 0: 1}[ok])
 
 
-main()
+if __name__ == "__main__":
+    main()

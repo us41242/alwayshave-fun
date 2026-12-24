@@ -27,6 +27,8 @@ CLAIMS = [
      "Tier gap lookup: six counts have closed. The lookup rolls its own dates, the static copy does not: roll the lede, description, the #dl table (check_tier_reset.js WANT), the three worked examples and #rules forward a year; keep the MGM Accelerator (runs to 2027-03-31) but reword 'no longer pulls the other way' as plain present; drop the Caesars Earn for Next Year sentences unless a 2027 version is published; re-read MGM Milestones for the 2027 rollover"),
     ("guides/resorts-world-genting-rewards-tiers/index.html", "2027-01-10", "Changing February 1, 2027:",
      "Resorts World Rewards replaces Genting Rewards on February 1, 2027 (rwlasvegas.com/genting-rewards/, curl + browser UA): 'full details coming in January'. Re-read; rewrite this page, /tier-credits-reset/ (table cell, #rules, the lookup's rw note) and players-cards from the new rules"),
+    ("guides/casino-points-expire/index.html", "2027-01-10", "Resorts World Genting Rewards</a></td><td>Genting Points",
+     "Points expiry page: Resorts World Rewards replaces Genting Rewards on February 1, 2027. Re-read the new program terms when they publish (rwlasvegas.com/genting-rewards/disclaimer/ today) and rewrite the Resorts World row, the lookup's rw entry, #earn, #tier and check_points_expire.js; also the homepage 'New today' sentence should go by then"),
     ("index.html", "2026-12-31", "Six counts close December 31.",
      "homepage tile for /tier-credits-reset/ and the 'Short of a tier with the year ending?' sentence under the lede: drop both deadline phrasings"),
     ("guides/status-match/index.html", "2026-12-31", "both end <b>December 31, 2026</b>",

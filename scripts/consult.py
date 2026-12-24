@@ -154,7 +154,9 @@ def ask_web(site, prompt):
         # clue; the same questions answered in 20 to 70 seconds at 5 pm). Only counts, never page text.
         txt = ev("document.body.innerText") or ""
         k = txt.rfind(f"BEGIN-{code}")
+        gen = ev("!!document.querySelector('button[aria-label^=Stop]')")
         raise RuntimeError(f"no finished answer in 8 minutes (answer started: {'yes, %d characters and no END line' % (len(txt) - k) if k >= 0 else 'no'}; "
+                           f"still generating: {gen}; "
                            f"page {len(txt)} characters; tab {ev('document.visibilityState')}, focused {ev('document.hasFocus()')}; "
                            f"address {(ev('location.href') or '')[:40]})")
     finally:

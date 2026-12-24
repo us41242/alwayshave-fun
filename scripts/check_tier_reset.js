@@ -70,4 +70,12 @@ assert(text(h).includes('Gold one $10,000 day instead of $18,750 of spend') && g
 // 4. programs with no published rate must get no price
 for (const id of ['wynn', 'boyd']) assert(!/\$\d/.test(lines(id, 0, P[id].tiers[1][1], T).join(' ')), id + ' was given a dollar price');
 assert(!lines('mgm', 0, 75000, T).join(' ').includes('coin-in'), 'MGM was given a coin-in price');
+// 5. #last-day: eight rows, each program's rules sentence as read 2026-12-23, and our advice labelled as ours
+const ld = h.split('id="last-day"')[1].split('<h2 id="sources"')[0], ldt = text(ld);
+assert.strictEqual((ld.match(/<tr><td>/g) || []).length, 8, '#last-day should have eight program rows');
+for (const s of ['calendar year (January 1 through December 31)', 'annually begins January 1 and ends December 31', 'reset to zero annually (January 1 of each calendar year)',
+  'accumulated on a calendar year basis and is reset at the beginning of each calendar year', 'during the current calendar year', 'earned during a six month time period',
+  'The Tier earning year at RWLV is January 5 to January 4.', 'starting on March 1st of a given year through the last day of February', 'Promotional days vary by location',
+  'at or about 2:00 am PT', 'None gives an hour', "our reading, not a casino's rule", 'We could not find that sentence'])
+  assert(ldt.includes(s), '#last-day no longer says: ' + s);
 console.log(`check_tier_reset: 8 programs pinned to their pages, ${Object.keys(WANT).length * 2} dates, 3 worked examples — ok`);

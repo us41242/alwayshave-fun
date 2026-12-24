@@ -76,6 +76,6 @@ assert.strictEqual((ld.match(/<tr><td>/g) || []).length, 8, '#last-day should ha
 for (const s of ['calendar year (January 1 through December 31)', 'annually begins January 1 and ends December 31', 'reset to zero annually (January 1 of each calendar year)',
   'accumulated on a calendar year basis and is reset at the beginning of each calendar year', 'during the current calendar year', 'earned during a six month time period',
   'The Tier earning year at RWLV is January 5 to January 4.', 'starting on March 1st of a given year through the last day of February', 'Promotional days vary by location',
-  'at or about 2:00 am PT', 'None gives an hour', "Daily Tier Credit Bonuses earned on December 31 count toward the previous year's Tier Score.", 'begins at 12:00 am PT and ends at 11:59 pm PT', 'up to seventy-two (72) hours', "our reading, not a casino's rule", 'We could not find that sentence'])
+  'at or about 2:00 am PT', 'None gives an hour', "Daily Tier Credit Bonuses earned on December 31 count toward the previous year's Tier Score.", 'begins at 12:00 am PT and ends at 11:59 pm PT', 'up to seventy-two (72) hours', "our reading, not a casino's rule", 'Genting Tier Points reset at the start of gaming day on January 5 of each year.', 'Neither page says what hour a gaming day starts'])
   assert(ldt.includes(s), '#last-day no longer says: ' + s);
 console.log(`check_tier_reset: 8 programs pinned to their pages, ${Object.keys(WANT).length * 2} dates, 3 worked examples — ok`);

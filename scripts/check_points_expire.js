@@ -16,6 +16,7 @@ for (const q of [
   'after 6 months of card inactivity', 'All points expire from an account after 12 months of account inactivity',
   'is only valid for 30 days after Point Play conversion', 'will expire ninety (90) days from issuance',
   'may qualify as gaming activity', 'Unredeemed Club One points expire after 13 months of account inactivity',
+  'After six months of inactivity, your Boyd Points will expire',  // Boyd's FAQ, firmer than its rule 15 (read 2026-12-24)
 ]) assert(t.includes(q), 'page lost the quote: ' + q);
 // The lookup: run the page's own functions.
 const js = page.match(/const PX = [\s\S]*?(?=if \(typeof document)/)[0];
@@ -47,5 +48,7 @@ for (const [here, f, there] of [
   ['Elite is 3,000 Genting Tier Points', 'guides/resorts-world-genting-rewards-tiers/index.html', 'Elite at 3,000'],
   ['179 days', 'guides/station-boarding-pass-tiers/index.html', '395 days instead of 179'],
   ['every six months at Station', 'guides/station-boarding-pass-tiers/index.html', 'January 1 to June 30'],
+  ['your Boyd Points will expire', 'guides/boyd-rewards-tiers/index.html', 'your Boyd Points will expire'],
 ]) { assert(t.includes(here), 'page lost: ' + here); assert(text(fs.readFileSync(R + f, 'utf8')).includes(there), f + ' no longer says: ' + there); }
-console.log('ok: 8 rows, 17 quotes, lookup periods match the table, 5 copied facts agree with their pages');
+assert(!/Station and Boyd say they may be forfeited/.test(t), 'Boyd is back under may: its FAQ says will expire');
+console.log('ok: 8 rows, 18 quotes, lookup periods match the table, 6 copied facts agree with their pages');

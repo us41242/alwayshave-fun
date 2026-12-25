@@ -114,6 +114,9 @@ WEB = {
 }
 
 
+DASH = r"\s*[-\u2010-\u2015\u2212]\s*"   # hyphen, non-breaking hyphen, figure, en and em dashes, minus
+
+
 class Stalled(RuntimeError):
     pass
 
@@ -138,6 +141,7 @@ def ask_once(site, prompt):
     code = str(time.time_ns())[-7:]
     prompt = (f'Format: put a first line made of the word BEGIN, a hyphen and the number {code}, and a last line made '
               f'of the word END, a hyphen and the same number.\n\n{prompt}')
+    begin = rf"BEGIN{DASH}{code}"
     browser, tab = josh_tab()
     def ev(js):
         v = hub(browser, "eval", tabId=tab, expression=js)
@@ -171,15 +175,23 @@ def ask_once(site, prompt):
         for n in range(96):                      # up to 8 minutes
             time.sleep(5)
             txt = ev("document.body.innerText") or ""
-            m = re.findall(rf"BEGIN-{code}(.*?)END-{code}", txt, re.S)
+            # 12-24: a "stalled" Gemini page held the word BEGIN twice more than the question did and was no
+            # longer generating: the answer was there, with a marker line this did not match. Accept any
+            # dash (Gemini writes a non-breaking hyphen or an en dash at times) and spaces around it.
+            m = re.findall(rf"{begin}(.*?)END{DASH}{code}", txt, re.S)
             if m and m[-1].strip():
                 return f"{url.split('/')[2]}, signed in, live web", m[-1].strip()
-            if n == 35 and f"BEGIN-{code}" not in txt:   # 3 minutes; a working chat starts within about one
-                raise Stalled(f"no answer started in 3 minutes (page {len(txt)} characters, tab {ev('document.visibilityState')})")
+            if n == 35 and not re.search(begin, txt):   # 3 minutes; a working chat starts within about one
+                # 12-24: two stalled Gemini pages differed by 800 characters for one question, so something was
+                # written. Count only: an answer whose first line is not in the asked form shows up as extra BEGINs.
+                raise Stalled(f"no answer started in 3 minutes (page {len(txt)} characters, {len(txt) - len(prompt)} more than the question; "
+                              f"the word BEGIN {txt.count('BEGIN') - prompt.count('BEGIN')} more times than the question has it; "
+                              f"still generating: {ev('!!document.querySelector(' + json.dumps('button[aria-label^=Stop]') + ')')}; "
+                              f"tab {ev('document.visibilityState')})")
         # Say what the tab showed, so a time-out explains itself (12-22/23: four time-outs at 4 am with no
         # clue; the same questions answered in 20 to 70 seconds at 5 pm). Only counts, never page text.
         txt = ev("document.body.innerText") or ""
-        k = txt.rfind(f"BEGIN-{code}")
+        k = max([x.start() for x in re.finditer(begin, txt)], default=-1)
         gen = ev("!!document.querySelector('button[aria-label^=Stop]')")
         raise RuntimeError(f"no finished answer in 8 minutes (answer started: {'yes, %d characters and no END line' % (len(txt) - k) if k >= 0 else 'no'}; "
                            f"still generating: {gen}; "

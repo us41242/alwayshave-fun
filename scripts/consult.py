@@ -150,8 +150,9 @@ def ask_once(site, prompt):
         return v.get("value")
     try:
         hub(browser, "navigate", tabId=tab, url=url)
-        # 12-24: every stall, and every "message box took 0 characters", had the tab hidden. Put Chrome and
-        # this tab in front before typing. Best effort: a failure here should not stop the question.
+        # 12-24: Muse's message box took 0 characters with the tab hidden and the whole message with it in
+        # front (three of three). Put Chrome and this tab in front before typing. Best effort: a failure here
+        # should not stop the question. (Gemini's "stalls" were a different bug: see DASH.)
         try:
             subprocess.run(["osascript", "-e", 'tell application "Google Chrome" to activate'], capture_output=True, timeout=20)
             hub(browser, "select_tab", tabId=tab)

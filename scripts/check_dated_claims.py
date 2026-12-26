@@ -33,6 +33,8 @@ CLAIMS = [
      "Benefits use-by page: the Caesars and Wynn 2026 benefit years ended January 31. Re-read caesars.com/myrewards/benefits-overview, /sevenstars/rules and wynnlasvegas.com/terms/wynn-rewards fresh and roll every January 31, 2027 date (lede, table data-end, #dinner, #book, questions, description, llms.txt, README, homepage tile) to the 2027 benefit year; fix check_tier_benefits.js"),
     ("guides/tier-benefits-expire/index.html", "2027-03-01", "February 28, 2027 for this Tier Year",
      "Benefits use-by page: the Venetian Tier Year ended on the last day of February. Roll the Venetian row and its data-end to February 29, 2028 after re-reading the terms"),
+    ("guides/which-players-card/index.html", "2027-01-10", "Genting Rewards is becoming Resorts World Rewards",
+     "Casino lookup: Resorts World Rewards replaces Genting Rewards on February 1, 2027. Re-read rwlasvegas.com/genting-rewards/ and rewrite the Resorts World row, its note, the card name and check_which_card.js; re-read each program's list the same day (the page says read 2026-12-26)"),
     ("guides/casino-points-expire/index.html", "2027-01-10", "Resorts World Genting Rewards</a></td><td>Genting Points",
      "Points expiry page: Resorts World Rewards replaces Genting Rewards on February 1, 2027. Re-read the new program terms when they publish (rwlasvegas.com/genting-rewards/disclaimer/ today) and rewrite the Resorts World row, the lookup's rw entry, #earn, #tier and check_points_expire.js; also the homepage 'New today' sentence should go by then"),
     ("index.html", "2026-12-31", "Six counts close December 31.",

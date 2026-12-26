@@ -30,6 +30,7 @@ const ROUTES = {
   '/players-card-changes/': '/guides/players-card-changes/index.html',
   '/casino-points-expire/': '/guides/casino-points-expire/index.html',
   '/tier-benefits-expire/': '/guides/tier-benefits-expire/index.html',
+  '/which-players-card/': '/guides/which-players-card/index.html',
   '/site.css': '/site.css',
   '/robots.txt': '/robots.txt',
   '/sitemap.xml': '/sitemap.xml',

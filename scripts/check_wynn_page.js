@@ -60,6 +60,29 @@ assert(q.includes(`${n(red10.pts)} points and $${red10.fc} of FREE CREDIT at Red
 assert(q.includes(`${n(WYNN_TIERS[1][1])} Tier Credits in one calendar year`), 'questions: Platinum threshold');
 assert(q.includes(`${Math.round(BONUS.Platinum * 100 - 100)}% at Platinum and ${Math.round(BONUS.Black * 100 - 100)}% at Black`), 'questions: tier bonus');
 const chart = text(sec('wtab')), plat = k => +chart.match(new RegExp(k + ' - \\$(\\d+) \\$(\\d+)'))[1];  // Platinum column of the chart
+// 2026-12-25: Black threshold from the constants, Black-over-Platinum dollar figures from the chart, and the "neither MGM nor Caesars" answer
+assert(q.includes(`${n(WYNN_TIERS[2][1])} Tier Credits in one calendar year`) && q.includes(`ten times Platinum's ${n(WYNN_TIERS[1][1])}`) && WYNN_TIERS[2][1] === 10 * WYNN_TIERS[1][1], 'questions: Black threshold');
+const blk = k => chart.match(new RegExp(k + ' - \\$(\\d+) \\$(\\d+)')).slice(1);
+for (const [k, w] of [['spa or salon credit', 'spa or salon credit'], ['birthday dinner credit', 'birthday dinner credit']]) {
+  const [pl, bl] = blk(k); assert(q.includes(`${w} ($${bl} in place of $${pl})`), 'questions: Black ' + k + ' drifted from the chart');
+}
+for (const s of ['Black tier is reached when you earn 70,000 Tier Credits in a calendar year', 'effective February 1 through January 31', 'invite-only tier',
+  'give no Tier Credit number', 'Members may only redeem once per Tier Benefit Redemption Period', 'will already be deemed to have redeemed',
+  'Wynn and Encore Las Vegas and Encore Boston Harbor', 'mentions MGM or Caesars', "publishes no match from another casino's card into its Las Vegas tiers"])
+  assert(q.includes(s), 'questions copy missing: ' + s);
+// every chart row where Black differs from Platinum must be named in the Black answer (the first draft left out six)
+const cell = m => m[1].includes('na') ? '' : m[2].replace(/<[^>]+>/g, '') || 'yes';
+const differs = rows.filter(r => { const c = [...r.matchAll(/<td([^>]*)>(.*?)<\/td>/g)].slice(1).map(cell); return c[1] !== c[2]; }).map(text);
+const NAMED = { 'Bonus on slot points': 'bonus on slot points (30% in place of 20%)', 'Personal Casino Host': 'Personal Casino Host', 'Priority restaurant seating': 'priority restaurant seating',
+  'Preferred restaurant reservations': 'preferred restaurant reservations', 'hotel stay\\(s\\)': 'complimentary hotel stay(s)', 'nightclub entry': 'nightclub entry for two guests',
+  'late checkout': 'late checkout on request', 'Room upgrade to Tower Suites': 'room upgrade to Tower Suites', 'Courtesy check-in': 'courtesy check-in at Tower Suites',
+  'valet service': 'valet service', 'Oceanview': 'in place of an Oceanview stateroom', 'Aurea': 'an Aurea Suite', 'Connoisseur': 'Connoisseur Series classes (4 in place of 2)',
+  'round of golf': 'round of golf for two', 'Encore Boston Harbor hotel stay': 'one-night Encore Boston Harbor hotel stay', 'spa or salon credit': 'spa or salon credit', 'birthday dinner credit': 'birthday dinner credit' };
+for (const r of differs) {
+  const k = Object.keys(NAMED).find(k => new RegExp(k).test(r)); assert(k, 'chart row differs between Platinum and Black but the Black answer has no entry for it: ' + r);
+  assert(q.includes(NAMED[k]), 'Black answer should name: ' + NAMED[k]);
+}
+assert.equal(differs.length, Object.keys(NAMED).length, 'Black-vs-Platinum rows: ' + differs.length);
 assert(q.includes(`add up to $${plat('spa or salon credit') + plat('birthday dinner credit')} a year`), 'questions: Platinum annual dollars drifted from the chart');
 for (const s of ['Priority seating at The Buffet (max 4 people)', 'you still pay for the meal', 'must be redeemed before the last day of that month',
   'Delilah, Cipriani, Urth Caff', 'before check-out if you are', 'February 1 through January 31', 'reset to zero on January 1',
@@ -72,4 +95,4 @@ assert.equal((text(html).match(/free buffet|complimentary buffet/gi) || []).leng
 const d = wynn(2500, 'slots', 'Red', 0);
 assert(html.includes('<div class="big" id="w-fc">' + whole(d.fc) + '</div>'), 'static w-fc');
 assert(html.includes('id="w-loss">' + money(d.loss) + ' at 7.74%'), 'static w-loss');
-console.log('ok: wynn page — #fc ×3 tiers, lede, ratio ' + ratio + '×, 3 bands + Chairman, 29 benefit rows, 7 questions, static default');
+console.log('ok: wynn page — #fc ×3 tiers, lede, ratio ' + ratio + '×, 3 bands + Chairman, 29 benefit rows, 9 questions, static default');

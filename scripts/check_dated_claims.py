@@ -63,6 +63,8 @@ CLAIMS = [
      "Caesars Diamond Tier Match pointer"),
     ("guides/station-boarding-pass-tiers/index.html", "2026-12-31", "Through December 31, 2026, Caesars upgrades",
      "Caesars Diamond Tier Match pointer"),
+    ("guides/wynn-rewards-tiers/index.html", "2026-12-31", "The programs meet in one place we have found, a status match",
+     "Wynn #questions, MGM-or-Caesars answer: it repeats the Caesars Diamond Tier Match end date from #ways-in; rewrite both sentences together"),
     ("guides/wynn-rewards-tiers/index.html", "2026-12-31", "for new Caesars members through December 31, 2026",
      "Caesars Diamond Tier Match pointer (Wynn Platinum/Black are eligible cards)"),
     ("guides/mgm-gold-platinum/index.html", "2026-12-31", "Is MGM running a Tier Credit bonus in December 2026?",

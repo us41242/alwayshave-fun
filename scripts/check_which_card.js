@@ -17,10 +17,11 @@ const WANT = {
   seventysix: ['Seventy Six Taverns'],
   boyd: ['Aliante', 'The Orleans', 'Gold Coast', 'Suncoast', 'Sam’s Town', 'California', 'Fremont', 'Main Street Station', 'Cannery', 'Cadence Crossing Casino'],
   wynn: ['Wynn Las Vegas', 'Encore at Wynn Las Vegas'], venetian: ['The Venetian', 'The Palazzo'], rw: ['Resorts World Las Vegas'], rio: ['Rio'],
-  clubone: ['Circa', 'The D', 'Golden Gate'], true: ['The STRAT', 'Arizona Charlie’s Decatur', 'Arizona Charlie’s Boulder'], serrano: ['Palms'], fontainebleau: ['Fontainebleau Las Vegas'], infinity: ['Sahara Las Vegas'], cherry: ['Virgin Hotels Las Vegas'],
+  clubone: ['Circa', 'The D', 'Golden Gate'], true: ['The STRAT', 'Arizona Charlie’s Decatur', 'Arizona Charlie’s Boulder', 'PT’s Taverns'], serrano: ['Palms'], fontainebleau: ['Fontainebleau Las Vegas'], infinity: ['Sahara Las Vegas'], cherry: ['Virgin Hotels Las Vegas'],
   passport: ['Ellis Island'], silverton: ['Silverton'], grand: ['Downtown Grand'], treasury: ['Treasure Island'], plaza: ['Plaza'], '24k': ['Golden Nugget'], cortez: ['El Cortez'], davinci: ['Tuscany'],
   southpoint: ['South Point'], allaccess: ['Binion’s', 'Four Queens'], circus: ['Circus Circus'], wow: ['Westgate Las Vegas'],
   penn: ['M Resort'], rampart: ['The Resort at Summerlin'], royale: ['Casino Royale'], aplay: ['Silver Sevens'], moreclub: ['Jerry’s Nugget'],
+  junction: ['Railroad Pass'], bigshot: ['Longhorn'], edge: ['Klondike Sunset Casino'],   // added 2026-12-26 evening, each from its own club page
 };
 const got = {}; rows.forEach(r => (got[r.p] = got[r.p] || []).push(r.name));
 assert.deepEqual(got, WANT, 'table rows by program');
@@ -33,7 +34,7 @@ for (const [k, names] of Object.entries(WANT)) {
 assert.equal(new Set(rows.map(r => r.card)).size, CARDS, 'two programs share a card name');
 // Counts in the prose come from the table.
 for (const s of [`${N} Looked Up`, `${N} casinos, hotels and taverns in and around Las Vegas`, `The ${N} rows below use ${CARDS} different cards`, `The ${N} rows in the table use ${CARDS} different cards`,
-  `Caesars Rewards, ${cnt('caesars')} hotels.`, `MGM Rewards, ${cnt('mgm')} resorts.`, `Boarding Pass, ${cnt('station')} locations.`, `Boyd Rewards, ${cnt('boyd')} casinos.`, `True Rewards, ${cnt('true')} casinos.`,
+  `Caesars Rewards, ${cnt('caesars')} hotels.`, `MGM Rewards, ${cnt('mgm')} resorts.`, `Boarding Pass, ${cnt('station')} locations.`, `Boyd Rewards, ${cnt('boyd')} casinos.`, `True Rewards, ${cnt('true') - 1} casinos and the PT’s taverns.`,
   `the Boarding Pass (${cnt('station')} locations), MGM Rewards (${cnt('mgm')}), Boyd Rewards (${cnt('boyd')}) and Caesars Rewards (${cnt('caesars')})`])
   assert(t.includes(s) || text(page).includes(s), 'count in the prose no longer matches the table: ' + s);
 assert(new RegExp(`content="[^"]*${N} casinos, hotels and taverns in and around Las Vegas, ${CARDS} cards`).test(page), 'meta description counts');
@@ -60,7 +61,8 @@ for (const q of [
   'the Seventy Six Taverns VIP Club is separate and distinct from the Boarding Pass Program', 'Guests will need to sign up for each program separately',
   'Valid at participating Boyd Reward properties in Las Vegas, Nevada', 'The Program is available through Wynn Las Vegas and Encore Boston Harbor',
   'Genting Rewards is becoming Resorts World Rewards', 'One Card. Three Properties.', 'you can earn and redeem points at any of our properties all with one card',
-  'You can earn and access your Cash Back and Comp Dollars at both properties, using one card', 'Read 2026-12-26'.replace('Read', 'read'),
+  'You can earn and access your Cash Back and Comp Dollars at both properties, using one card',
+  'Players Club is our player rewards program', 'Join Player’s Junction Players Club to unlock all the benefits membership has to offer!', 'Our Bigshot Players’ Club rewards you for doing what you love', 'Make sure you join Player’s Edge, our signature loyalty club.', 'will share a rewards card within six to nine months', 'Earn points and redeem your comps at Railroad Pass Casino & Hotel and our sister properties!', 'the Player’s Junction at Railroad Pass or The Pass Casino', 'Great American Pub', 'Sierra Gold Jones & 215', 'at any participating tavern location', 'The Pass Casino has no row in this table', 'Read 2026-12-26'.replace('Read', 'read'),
 ]) assert(t.includes(q), 'page lost the quote: ' + q);
 assert(!/guarantee[ds]? (a|the|you)|sure thing/i.test(t), 'no guaranteed-result wording');
 // The lookup: run the page's own functions on the table.
@@ -73,7 +75,7 @@ for (const [q, want] of [['bellagio', 'MGM Rewards'], ['The Cosmopolitan', 'MGM 
   ['harrahs', 'Caesars Rewards'], ['Harrah\'s', 'Caesars Rewards'], ['wynn', 'Wynn Rewards'], ['encore', 'Wynn Rewards'], ['Main Street', 'Boyd Rewards'], ['sams town', 'Boyd Rewards'], ['the cal', 'Boyd Rewards'],
   ['rio', 'Rio Rewards'], ['the d', 'Club One'], ['TI', 'Treasury Players Club'], ['nyny', 'MGM Rewards'], ['new york new york', 'MGM Rewards'], ['red rock casino', 'Boarding Pass (Station Casinos)'],
   ['gvr', 'Boarding Pass (Station Casinos)'], ['strat', 'True Rewards'], ['palazzo', 'Venetian Rewards'], ['resorts world', 'Genting Rewards'], ['four queens', 'All Access Players Club'], ['binions', 'All Access Players Club'],
-  ['76 taverns', 'Seventy Six Taverns VIP Club'], ['rampart', 'Rampart Rewards'], ['arizona charlies', 'True Rewards'], ['m resort', 'PENN Play'], ['jerrys nugget', 'MoreClub'], ['golden nugget', '24K Select Club'], ['paris', 'Caesars Rewards'], ['planet hollywood', 'Caesars Rewards'], ['aria', 'MGM Rewards']])
+  ['76 taverns', 'Seventy Six Taverns VIP Club'], ['pts', 'True Rewards'], ['PT\'s', 'True Rewards'], ['sierra gold', 'True Rewards'], ['sean patricks', 'True Rewards'], ['great american pub', 'True Rewards'], ['big shot', 'Bigshot Players’ Club'], ['railroad pass', 'Player’s Junction'], ['longhorn', 'Bigshot Players’ Club'], ['klondike', 'Player’s Edge'], ['rampart', 'Rampart Rewards'], ['arizona charlies', 'True Rewards'], ['m resort', 'PENN Play'], ['jerrys nugget', 'MoreClub'], ['golden nugget', '24K Select Club'], ['paris', 'Caesars Rewards'], ['planet hollywood', 'Caesars Rewards'], ['aria', 'MGM Rewards']])
   assert.deepEqual(card(q), [want], `"${q}" should find ${want}, found ${card(q)}`);
 assert.deepEqual(find('aria'), ['ARIA'], 'ARIA typed alone is ARIA, not Vdara at ARIA');
 assert.deepEqual(find('mgm').sort(), ['MGM Grand', 'Park MGM', 'The Reserve at Park MGM', 'The Signature at MGM Grand'].sort(), 'a partial name lists every match');

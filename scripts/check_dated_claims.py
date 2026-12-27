@@ -35,6 +35,8 @@ CLAIMS = [
      "Benefits use-by page: the Venetian Tier Year ended on the last day of February. Roll the Venetian row and its data-end to February 29, 2028 after re-reading the terms"),
     ("guides/which-players-card/index.html", "2027-01-10", "Genting Rewards is becoming Resorts World Rewards",
      "Casino lookup: Resorts World Rewards replaces Genting Rewards on February 1, 2027. Re-read rwlasvegas.com/genting-rewards/ and rewrite the Resorts World row, its note, the card name and check_which_card.js; re-read each program's list the same day (the page says read 2026-12-26)"),
+    ("guides/which-players-card/index.html", "2027-01-15", "will share a rewards card within six to nine months",
+     "Casino lookup: CDC Gaming (2026-06-11) said Longhorn, Bighorn and Railroad Pass would share a rewards card within six to nine months. Re-read longhornhotelcasino.vegas/players-club/, railroadpass.com and railroadpass.com/players-junction fresh. If they now share a card, merge the rows under one data-p, add Bighorn from its own site, drop the CDC sentence and update check_which_card.js WANT and the counts; if not, move this date a month. Also re-check whether the sign-up form still names The Pass Casino"),
     ("guides/casino-points-expire/index.html", "2027-01-10", "Resorts World Genting Rewards</a></td><td>Genting Points",
      "Points expiry page: Resorts World Rewards replaces Genting Rewards on February 1, 2027. Re-read the new program terms when they publish (rwlasvegas.com/genting-rewards/disclaimer/ today) and rewrite the Resorts World row, the lookup's rw entry, #earn, #tier and check_points_expire.js; also the homepage 'New today' sentence should go by then"),
     ("index.html", "2026-12-31", "Six counts close December 31.",

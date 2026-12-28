@@ -21,7 +21,7 @@ const body = text(page.slice(page.indexOf('<body>')));
 const when = body.slice(body.indexOf('When the 2026 statement is ready Few'), body.indexOf('What a statement covers, in the casinos’ words Only'));
 const [dated, undated] = when.split('The pages we read for');
 const NAME = { caesars: 'Caesars', mgm: 'MGM', station: 'Station', boyd: 'Boyd', wynn: 'Wynn', venetian: 'Venetian', rw: 'Resorts World', rio: 'Rio', southpoint: 'South Point', strat: 'STRAT', pts: 'PT’s Taverns', clubone: 'Circa',
-  fontainebleau: 'Fontainebleau', nugget: 'Golden Nugget', palms: 'Palms', plaza: 'Plaza', rampart: 'Rampart', railroad: 'Railroad Pass', sahara: 'Sahara', ti: 'Treasure Island', virgin: 'Virgin', westgate: 'Westgate' };
+  fontainebleau: 'Fontainebleau', nugget: 'Golden Nugget', palms: 'Palms', plaza: 'Plaza', rampart: 'Rampart', railroad: 'Railroad Pass', sahara: 'Sahara', ti: 'Treasure Island', virgin: 'Virgin', westgate: 'Westgate', allaccess: 'Four Queens', ellis: 'Ellis Island', elcortez: 'El Cortez', aplay: 'Silver Sevens', penn: 'M Resort' };
 for (const id of ids) {
   assert(NAME[id], 'row ' + id + ' has no name in this guard');
   const a = dated.includes(NAME[id] + ':'), b = undated.split('give no date')[0].includes(NAME[id]);
@@ -29,7 +29,12 @@ for (const id of ids) {
 }
 for (const pin of ['“Statements will be available after January 15th”', '“in early February”', 'limited to 90% of the losses and may not exceed gambling winnings', '“Her deduction is limited to 90% of those losses, or $5,130.”',
   'leaves $270 of her winnings uncovered ($5,400 less $5,130)', '“The report will not appear until AFTER the calendar year concludes.”', '“For all PT’s Taverns and Golden Route Operations locations, please visit one of our locations to request a Win/Loss statement.”', 'notice of proposed rulemaking', '“The minimum threshold amount for payments made in calendar year 2026 is $2,000.”', '“including winnings that aren’t reported on a Form W-2G”',
-  '“We Do Not Provide Current Year Statements.”', 'https://www.mgmresorts.com/account/win-loss/', 'casinocagesupervisors@riolasvegas.com', 'riorewards@riolasvegas.com', '“3rd Party (Name) / Delivery Method”', 'do not give tax advice'])
+  '“We Do Not Provide Current Year Statements.”', 'https://www.mgmresorts.com/account/win-loss/', 'casinocagesupervisors@riolasvegas.com', 'riorewards@riolasvegas.com', '“3rd Party (Name) / Delivery Method”', 'do not give tax advice', '“Win/Loss Statement Request for 2026”', 'winloss@tlccasinos.com', 'please have it notarized, and then mail it to the address on the form', '“Win/Loss statements will only be processed for the current year.”', '“Request form may be emailed to winloss@ellisnv.com”', 'vip@elcortez.net and clubcortez@elcortez.net', '“Be sure to select your specific property.”', '“You can also view your Win/Loss Statement on the website. Visit PENNPlay.com', '“Return to: Arizona Charlie’s Boulder ATTN: TRUE REWARDS CLUB”'])
   assert(body.includes(pin), 'pinned phrase missing: ' + pin);
 assert.equal(5400 - Math.round(5700 * 0.9), 270);
+// 12-28: every row ends its second cell with one https link to the page it quotes, and nothing else on the page links out.
+const out = [...page.matchAll(/<a class="out" href="(https:\/\/[^"]+)" rel="noopener">Open the (?:page|form) at ([^<]+)<\/a><\/td><td>/g)];
+assert.equal(out.length, ids.length, 'rows with a source link: ' + out.length + ' of ' + ids.length);
+for (const [, url, host] of out) assert.equal(new URL(url).host.replace(/^www\./, ''), host, 'link label does not name the host of ' + url);
+assert.equal((page.match(/<a [^>]*href="https?:\/\/(?!alwayshave\.fun)/g) || []).length, ids.length, 'an outbound link outside the table rows');
 console.log('win_loss ok: ' + n + ' programs, ' + ids.filter(id => dated.includes(NAME[id] + ':')).length + ' with a date sentence');

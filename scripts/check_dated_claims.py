@@ -45,6 +45,8 @@ CLAIMS = [
      "Points expiry page: Resorts World Rewards replaces Genting Rewards on February 1, 2027. Re-read the new program terms when they publish (rwlasvegas.com/genting-rewards/disclaimer/ today) and rewrite the Resorts World row, the lookup's rw entry, #earn, #tier and check_points_expire.js; also the homepage 'New today' sentence should go by then"),
     ("index.html", "2026-12-31", "Six counts close December 31.",
      "homepage tile for /tier-credits-reset/ and the 'Short of a tier with the year ending?' sentence under the lede: drop both deadline phrasings"),
+    ("guides/status-match/index.html", "2026-12-31", "Both offers are still open.",
+     "Status match #last-days (written 2026-12-29 for the last three days): both offers have closed. Retitle it for a reader who matched in the last days of December (past tense; keep the table, the 30 days vs 30 business days arithmetic and the Rio 90-day dates, which stay useful until March 31), drop the lede and toc pointers' present tense, and drop 'What if I can't get to a desk by Thursday?' or turn it into what is open in January"),
     ("guides/status-match/index.html", "2026-12-31", "both end <b>December 31, 2026</b>",
      "Status match finder: the Caesars and Rio offers are over (the finder itself says so from January 1). Re-read caesars.com/myrewards/promotions/terms-and-conditions (Diamond Tier Match, state lists) and riolasvegas.com/rio-rewards/tier-match-* for 2027; rewrite the title, description, lede, #keep, #questions and END in the script"),
     ("guides/mgm-gold-platinum/index.html", "2026-12-31", "Do MGM Tier Credits roll over to 2027?",

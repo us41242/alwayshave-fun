@@ -78,4 +78,17 @@ for (const s of ['calendar year (January 1 through December 31)', 'annually begi
   'The Tier earning year at RWLV is January 5 to January 4.', 'starting on March 1st of a given year through the last day of February', 'Promotional days vary by location',
   'at or about 2:00 am PT', 'None gives an hour', "Daily Tier Credit Bonuses earned on December 31 count toward the previous year's Tier Score.", 'begins at 12:00 am PT and ends at 11:59 pm PT', 'up to seventy-two (72) hours', "our reading, not a casino's rule", 'Genting Tier Points reset at the start of gaming day on January 5 of each year.', 'Neither page says what hour a gaming day starts'])
   assert(ldt.includes(s), '#last-day no longer says: ' + s);
+// 6. #after-reset: eight rows; each "last day" is the day before the period this count's tier starts, i.e. the #dl end date
+// one period earlier (a year; six months at Station), and each rule sentence as read 2026-12-30
+const ar = h.split('id="after-reset"')[1].split('<h2 id="examples"')[0], art = text(ar);
+const rows = [...ar.matchAll(/<tr><td>(?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map(m => [m[1], m[2], m[3]]);
+assert.strictEqual(rows.length, 8, '#after-reset should have eight program rows');
+const back = (id, s) => { const d = new Date(s); return fmt(id === 'station' ? new Date(d.getFullYear(), d.getMonth() - 5, 0) : id === 'venetian' ? new Date(d.getFullYear() - 1, 2, 0) : new Date(d.getFullYear() - 1, d.getMonth(), d.getDate())); };
+Object.keys(WANT).forEach((id, i) => { assert(rows[i][2].startsWith(back(id, WANT[id][1])), `#after-reset ${rows[i][0]}: last day ${rows[i][2]} is not ${back(id, WANT[id][1])}`);
+  const z = new Date(rows[i][1].match(/^\w+ \d+, \d{4}/)[0]), l = new Date(back(id, WANT[id][1])); assert.strictEqual(fmt(new Date(l.getFullYear(), l.getMonth(), l.getDate() + 1)) === fmt(z) || ['caesars', 'mgm', 'wynn'].includes(id), true, `#after-reset ${id}: restart ${rows[i][1]}`); });
+for (const s of ['Tier Status must be earned each year to maintain your status for the following year', '2026 Caesars Rewards benefits are valid February 1, 2026 - January 31, 2027', 'which annually begins February 1 and ends January 31',
+  'through February 1, 2025', 'effective February 1 through January 31 of each year', 'at least the entire next year to enjoy it', 'your card may not reflect your most recent tier', 'For the remainder of the current year and for the entire following year',
+  'keep it for the next 6 months', 'as well as the duration of the following Tier Level Year', 'valid from the date a Tier is attained through the end of that Tier Year', 'rules again on December 30, 2026', 'Subject to promotional offers and MGM discretion', 'your benefits continue until your card level expires', 'time requirements will be available at the Rewards Center or Player Services',
+  'for less than one year', 'Please allow until January 31, 2027 for Rollover Tier Credits to be visible on your account', 'Carryover Tier Credits will be awarded no later than January 30 of that qualifying year', 'no sentence that dates the end of an earned tier', 'December 31, 2026 at the earliest', 'valid through ninety (90) days from sign up date', 'credits earned during a six month time period'])
+  assert(art.includes(s), '#after-reset no longer says: ' + s);
 console.log(`check_tier_reset: 8 programs pinned to their pages, ${Object.keys(WANT).length * 2} dates, 3 worked examples — ok`);

@@ -7,7 +7,7 @@ Saves docs/consults/YYYY-MM-DD-<slug>.md, which git ignores because this repo is
 Answers are suggestions, not sources: check every claimed error against the program's own page.
 Never send private data: the free tiers may train on what they receive.
 """
-import datetime, html, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
+import datetime, html, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KEYS = pathlib.Path.home() / "Documents/Environmental Variables/GLOBAL.txt"
@@ -124,13 +124,13 @@ class Stalled(RuntimeError):
 def ask_web(site, prompt):
     """12-23: Muse stalled on 2 of 4 tries (sent, Stop button showing, no answer ever started) and answered the
     other two inside 75 seconds. A stalled chat does not recover, so close it and ask again in a new one."""
-    for attempt in (1, 2, 3):
+    for attempt in range(1, int(os.environ.get('CONSULT_TRIES', 3)) + 1):   # 12-30: three Gemini stalls cost nine minutes; set 1 when the hour is short
         try:
             return ask_once(site, prompt)
         except Stalled as e:
             print(f"{site} try {attempt}: {e}", file=sys.stderr)
             last = e
-    raise RuntimeError(f"stalled three times; last: {last}")
+    raise RuntimeError(f"stalled on every try; last: {last}")
 
 
 def ask_once(site, prompt):
@@ -188,7 +188,10 @@ def ask_once(site, prompt):
                 raise Stalled(f"no answer started in 3 minutes (page {len(txt)} characters, {len(txt) - len(prompt)} more than the question; "
                               f"the word BEGIN {txt.count('BEGIN') - prompt.count('BEGIN')} more times than the question has it; "
                               f"still generating: {ev('!!document.querySelector(' + json.dumps('button[aria-label^=Stop]') + ')')}; "
-                              f"tab {ev('document.visibilityState')})")
+                              f"tab {ev('document.visibilityState')}; "
+                              # 12-30: two more stalls with one extra BEGIN on the page. Print the 30 characters after the
+                              # last BEGIN (the answer's marker line, nothing else) so the mismatch can be seen.
+                              f"after the last BEGIN: {txt[txt.rfind('BEGIN') + 5:][:30]!r})")
         # Say what the tab showed, so a time-out explains itself (12-22/23: four time-outs at 4 am with no
         # clue; the same questions answered in 20 to 70 seconds at 5 pm). Only counts, never page text.
         txt = ev("document.body.innerText") or ""

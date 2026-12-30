@@ -68,7 +68,7 @@ CLAIMS = [
     ("guides/resorts-world-genting-rewards-tiers/index.html", "2027-01-04", "January 4, 2027",
      "Genting Rewards tier year rolls over 2027-01-05; thresholds may change. Also rewrite #questions: the '2026 GR Tier F&B Credit' kiosk offer name, the 2028/2029 status dates"),
     ("guides/players-cards-compared/index.html", "2026-12-31", "its offer ends <b>December 31, 2026</b>",
-     "Caesars Diamond Tier Match offer period (caesars.com/myrewards/promotions/diamond-tier-upgrade + T&C); also the pointers on caesars-diamond and station pages"),
+     "Caesars Diamond Tier Match offer period (caesars.com/myrewards/promotions/diamond-tier-upgrade + T&C); also the pointers on caesars-diamond and station pages. A draft of the past-tense pointers on five pages (this one, caesars-diamond, station, wynn, homepage) for the 'no 2027 offer posted' case is scripts/jan1_match_pointers.py (read its docstring, dry run first; it has had no fact-check)"),
     ("guides/caesars-diamond/index.html", "2026-12-31", "new members only, through December 31, 2026",
      "Caesars Diamond Tier Match pointer"),
     ("guides/station-boarding-pass-tiers/index.html", "2026-12-31", "Through December 31, 2026, Caesars upgrades",

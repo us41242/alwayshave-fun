@@ -182,6 +182,14 @@ def ask_once(site, prompt):
             m = re.findall(rf"{begin}(.*?)END{DASH}{code}", txt, re.S)
             if m and m[-1].strip():
                 return f"{url.split('/')[2]}, signed in, live web", m[-1].strip()
+            # 12-30: six "stalls" were Gemini replying within five seconds with no marker line, to a one-word question
+            # too ("I'm having a hard time fulfilling your request. Can I help you with something else instead?"; the
+            # model picker read "Pro"). A finished reply without the marker will not grow one: report it at once and
+            # let the caller fall back. Gemini only: Muse's page carries Josh's own activity, so it is never printed.
+            if site == "Gemini" and n >= 3 and not re.search(begin, txt):
+                tail = txt[txt.rfind(prompt[-30:]) + 30:]
+                if "Gemini said" in tail and not ev("!!document.querySelector('button[aria-label^=Stop]')"):
+                    raise RuntimeError(f"Gemini replied without the marker: {tail.split('Gemini said', 1)[1].strip()[:160]!r}")
             if n == 35 and not re.search(begin, txt):   # 3 minutes; a working chat starts within about one
                 # 12-24: two stalled Gemini pages differed by 800 characters for one question, so something was
                 # written. Count only: an answer whose first line is not in the asked form shows up as extra BEGINs.
@@ -236,7 +244,7 @@ def main():
     today = datetime.date.today().isoformat()
     prompt = f"Today is {today}.\n\n{q}" + "".join(f"\n\n===== PAGE {p} =====\n{page_text(p)}" for p in pages)
     out, ok = [f"# Consult {today}: {slug}\n\n## Asked\n\n{q}\n\nPages: {', '.join(pages) or 'none'}"], 0
-    for name, ask in (("Gemini", gemini_any), ("Muse", muse)):
+    for name, ask in (("Muse", muse), ("Gemini", gemini_any)):   # Muse first: 12-30 a slow Gemini API fallback held it back six minutes
         try:
             model, text = ask(prompt)
             out.append(f"## {name} ({model})\n\n{text}")

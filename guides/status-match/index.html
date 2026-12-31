@@ -496,6 +496,7 @@ if (typeof document !== 'undefined') {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()), over = today > END;
   const days = Math.round((Date.parse(END) - Date.parse(today)) / 864e5);
   const end = over ? 'This offer ended December 31, 2026. Check for a 2027 version.' : 'Ends December 31, 2026 (' + (days ? days + ' day' + (days > 1 ? 's' : '') + ' left' : 'last day') + ')';
+  const NOCARD_OVER = 'Caesars Gold is free when you join. In 2026 Rio matched it to Azul for 90 days, and the Caesars Diamond match was for new members only. Both offers ended December 31, 2026.';
   const CARD = {
     diamond: ['Caesars Diamond', end, 'New Caesars members only. Show the card, unexpired, and photo ID in the same name at a Caesars Rewards Center, and sign up for its email. Lasts to January 31, 2027'
       + (today < END ? ', or to January 31, 2028 if you also earn 1,250 Tier Credits in December after you match' : '') + '. Normally 15,000 Tier Credits.', '#keep', 'How to keep it, and what can go wrong'],
@@ -519,11 +520,14 @@ if (typeof document !== 'undefined') {
   const draw = () => {
     const st = el('st').value, ids = find(lv, states, st, el('cd').value, el('tr').value), o = el('out');
     const h = document.createElement('h3'); h.textContent = label(); o.replaceChildren(h);
+    // Once the 2026 offers have closed: the matches that are still open come first, and a closed one is marked as last year's.
+    const ended = id => /^(diamond|rio|nocard)/.test(id);
+    if (over) ids.sort((a, b) => ended(a) - ended(b));
     ids.forEach(id => {
       const [t, e, p, u, ut] = CARD[id], d = document.createElement('div'); d.className = 'm' + (/^(diamond|rio[AGP]|nocard)/.test(id) && !over ? '' : ' ask');
       const b = document.createElement('b'); b.className = 't'; b.textContent = t;
       const s = document.createElement('span'); s.className = 'end'; s.textContent = e;
-      const q = document.createElement('p'); q.textContent = (typeof p === 'function' ? p(st) : p) + ' ';
+      const q = document.createElement('p'); q.textContent = (over && id === 'nocard' ? NOCARD_OVER : (over && ended(id) ? 'The 2026 offer, for reference. ' : '') + (typeof p === 'function' ? p(st) : p)) + ' ';
       const a = document.createElement('a'); a.href = u; a.textContent = ut; q.append(a); d.append(b, s, q); o.append(d);
     });
   };

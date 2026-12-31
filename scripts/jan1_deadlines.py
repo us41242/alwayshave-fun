@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """Draft of the January 1, 2027 roll-forward of /players-cards-compared/#deadlines and the homepage's deadline
+
+FRESH READ 2026-12-31 by an agent that saw only the page, the draft and that morning's fetched sources. Full findings:
+logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write:
+  - Resorts World row 'to January 4, 2028' has no 'under today's rules' hedge (the tier gap page has one); 'MGM, Boyd, Resorts World and the Venetian work the same way' overstates Resorts World for the same reason
+  - the lede's 'at Caesars, February 1, 2027 to January 31, 2028' rests on the 2026 benefits sentence only; say so as the tier gap page does
+  - 'Two programs give some of the old balance back' now sits under a 2027-count table: MGM's rollover is published for 2026 into 2027 only. Say 'check its Milestones page for a 2027 version'
+  - 'started again at zero on January 1' (players cards and homepage) ignores the Boyd and MGM carryovers
+  - Station is stated flat; the tier gap page carries the FAQ's 'Earned annually' conflict
+  - 'Every date below is from the program's own pages, read on 2026-12-01': no program page gives a 2028 or 2029 date. Say which dates are computed from the rules
+  - left stale by this script and the others, must land in the same push: contents link 'year-end deadlines', Sources 'Year-end deadlines, all read 2026-12-01', homepage 'two of those offers close on December 31' and the status-match tile, homepage '300,000 Tier Credits by December 31, 2026', 'New in December', #status-match 'by earning 2,500 Tier Credits by December 31' and 'Rio: a published match table, through December 31', the link 'Which cards matched' into an unrewritten #rio
+
 pointers (written 2026-12-31). Same pattern and same warning as scripts/jan1_status_match.py and
 scripts/jan1_match_pointers.py. Delete this file once it has been applied.
 
@@ -79,15 +90,15 @@ EDITS = [
     # lede: the five closed counts, the two still open, and the tiers the closed counts set (from the old rows)
     (PC, "<p>Five of the seven programs on this page stop counting on <b>December 31</b>. Resorts World counts until <b>January 4</b> and the Venetian until <b>the end of February</b>. Station counts in half-years, so December 31 closes its second period of 2026. Every date below is from the program&rsquo;s own pages, read on 2026-12-01.</p>",
      "<p>Five of the seven programs on this page stopped counting for 2026 on <b>December 31</b> and started again at zero on January 1, 2027. Two 2026 counts are still open: Resorts World counts until <b>January 4, 2027</b> and the Venetian until <b>the end of February</b>. Station counts in half-years, so the count it opened on January 1 closes on June 30, 2027. Every date below is from the program&rsquo;s own pages, read on 2026-12-01, applied to the count that is open now.</p>\n"
-     "<p>The counts that closed on December 31, 2026 set these tiers: at Caesars, February 1, 2027 to January 31, 2028; at MGM and Wynn, to January 31, 2028; at Boyd, to the end of 2027; at Station, for its July to December period, to June 30, 2027. If the closed count did not reach your tier again, see <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a>.</p>", 1),
+     "<p>The counts that closed on December 31, 2026 set these tiers: at Caesars, February 1, 2027 to January 31, 2028; at MGM and Wynn, to January 31, 2028; at Boyd, to at least the end of 2027; at Station, for its July to December period, to June 30, 2027. If the closed count did not reach your tier again, see <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a>.</p>", 1),
 
     # table: five rows to the count that opened January 1; Resorts World and Venetian rows untouched
     (PC, "<td>December 31, 2026</td><td>February 1, 2027 to <b>January 31, 2028</b></td></tr>",
-     "<td>December 31, 2027</td><td>February 1, 2028 to <b>January 31, 2029</b></td></tr>", 1),
+     "<td>December 31, 2027</td><td>February 1, 2028 to <b>January 31, 2029</b>, if Caesars keeps its February-to-January benefit year</td></tr>", 1),
     (PC, "<td>December 31, 2026</td>" + TD + "January 31, 2028</b></td></tr>",
      "<td>December 31, 2027</td>" + TD + "January 31, 2029</b></td></tr>", 2),          # MGM and Wynn
     (PC, "<td>December 31, 2026</td>" + TD + "the end of 2027</b></td></tr>",
-     "<td>December 31, 2027</td>" + TD + "the end of 2028</b></td></tr>", 1),
+     "<td>December 31, 2027</td>" + TD + "the end of 2028</b> at least</td></tr>", 1),
     (PC, "<td>December 31, 2026 (July to December period)</td><td>The next six months, to <b>June 30, 2027</b></td></tr>",
      "<td>June 30, 2027 (January to June period)</td><td>The next six months, to <b>December 31, 2027</b></td></tr>", 1),
 
@@ -104,7 +115,7 @@ EDITS = [
 
     # the December rule becomes the January rule
     (PC, "<p>That gives a plain rule for December. <b>If you are close, finish:</b> apart from the Boyd and MGM carryovers, the credits you have already earned are worth nothing after the restart. <b>If you are starting from zero</b> at Wynn, Boyd, Resorts World or the Venetian, <b>wait for the restart</b>, and the same play buys a second year. MGM no longer pulls the other way: its Daily Tier Status Accelerator, which makes Gold one $10,000 day instead of $18,750 of spend, was due to end on December 31, 2026, and MGM&rsquo;s page, read 2026-12-21, now runs it to March 31, 2027. The same day in January, February or March costs the same and holds the tier a year longer, to January 31, 2029.</p>",
-     "<p>That gives a plain rule for January. At Wynn, MGM and Boyd the restart has happened, so a tier reached now is held for the longest time the rules give: to January 31, 2029 at Wynn and MGM, and to the end of 2028 at Boyd. At Resorts World and the Venetian the 2026 count is still open. <b>If you are close there, finish:</b> the credits you have already earned are worth nothing after the restart. <b>If you are starting from zero</b> there, <b>wait for the restart</b>, and the same play buys a second year. MGM&rsquo;s Daily Tier Status Accelerator, which makes Gold one $10,000 day instead of $18,750 of spend, was due to end on December 31, 2026, and MGM&rsquo;s page, read 2026-12-21, now runs it to March 31, 2027. A bonus day in January, February or March holds the tier to January 31, 2029.</p>", 1),
+     "<p>That gives a plain rule for January. At Wynn, MGM and Boyd the restart has happened, so a tier reached now is held longest: to January 31, 2029 at Wynn and MGM, and to at least the end of 2028 at Boyd. At Resorts World and the Venetian the 2026 count is still open. <b>If you are close there, finish:</b> the credits you have already earned are worth nothing after the restart. <b>If you are starting from zero</b> at the Venetian, <b>wait for the restart</b>, and the same play buys a second year. At Resorts World, Genting Rewards becomes Resorts World Rewards on February 1, and until the new rules are out nothing says what a tier earned from January 5 is worth after that. <a href=\"/players-card-changes/#resorts-world\">Wait for them before starting a count there</a>. MGM&rsquo;s Daily Tier Status Accelerator, which makes Gold one $10,000 day instead of $18,750 of spend, was due to end on December 31, 2026, and MGM&rsquo;s page, read 2026-12-21, now runs it to March 31, 2027. A bonus day in January, February or March holds the tier to January 31, 2029.</p>", 1),
 
     # the list: what ended, in the past tense; the three items still running are left alone
     (PC, "<p>What else ends with the year:</p>", "<p>What ended with the year, and what is still running:</p>", 1),
@@ -120,7 +131,7 @@ EDITS = [
     # homepage: the line under the lede (the match clause in the middle of it belongs to jan1_match_pointers.py)
     (HM, "<p>New this week: <a href=\"/players-cards-compared/#sign-up\">", "<p>New in December: <a href=\"/players-cards-compared/#sign-up\">", 1),
     (HM, "Short of a tier with the year ending? <a href=\"/tier-credits-reset/\">The deadline, the cost of the gap and what carries over, for eight cards</a>.",
-     "Short of a tier? <a href=\"/tier-credits-reset/\">The deadline, the cost of the gap and what carries over, for eight cards</a>, and <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a> now that the count shows zero.", 1),
+     "Short of a tier? <a href=\"/tier-credits-reset/\">The deadline, the cost of the gap and what carries over, for eight cards</a>, and <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a> now that most counts have restarted.", 1),
     (HM, "New today: <a href=\"/tier-benefits-expire/\">when tier benefits expire</a>. The Caesars Diamond dinner",
      "And <a href=\"/tier-benefits-expire/\">when tier benefits expire</a>. The Caesars Diamond dinner", 1),
     # homepage tile for the tier gap page

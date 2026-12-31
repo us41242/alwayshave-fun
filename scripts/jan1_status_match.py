@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Draft of the January 1, 2027 rewrite of /status-match/ (written 2026-12-29). Delete this file once it has been applied.
 
+FRESH READ 2026-12-31 by an agent that saw only the page, the draft and that morning's fetched sources. Full findings:
+logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write:
+  - ATLANTIC CITY FIRST: its 2026 edition ran January 1 to December 31, 2026 and barred 2025 participants, so it looks annual and may have renewed by January 1. If c-ac shows a 2027 edition, 'Atlantic City (ended)', 'One route is still open' and the finder's diamondac text are wrong: write the 2027 edition up instead
+  - the top of the page does not say what is still open. Name El Cortez and Club One (and Atlantic City if renewed) in the lede and the contents line; 'What is still open if I missed both?' is the sixth h3 under #last-days and omits #offers; the finder's default result shows two ended cards first
+  - 'both read again on January 1' against #sources 'read again 2026-12-29'; 'The Reno casinos ... post one' is present tense and those pages are not on the read list
+  - wrong tense, beyond the docstring's own list: the finder texts ('Show the card...', 'Rio matches it to Azul for 90 days', 'If you can get a card on the Caesars list, do that first', 'Bring the physical card...'); lede 'You get every published Las Vegas match for it, when the offer ends'; meta and og descriptions ('matches to: Caesars Diamond, Rio Rewards', 'with the end date'); JSON-LD dateModified; '...because Caesars wants to see a current card.'; the 'Do I have to gamble to use a match?' answer; the #states h2 and its 22 'Tiers Caesars takes' headers; 'Rio wants more than the card.'; 'Two more match cards'
+  - Rio's end date rests on its Official Rules PDF alone (riolasvegas.com/wp-content/uploads/2026/06/Rio_Evergreen_Tier-Match_2026.pdf: 'will end 11:59 PM Thursday, December 31, 2026'); Rio's tier-match page still shows 'Get Matched' with no end date. jan1_fetch.sh saves it as rio-rules.txt
+
+
 This is the "neither Caesars nor Rio has posted a 2027 offer" version. It puts the two closed offers in the past
 tense and keeps the tables. It is a draft, not a source: every sentence below that says "when we looked on
 January 1" is only true after these are read on January 1 (curl with a browser user agent, or headless Chrome
@@ -78,7 +87,7 @@ EDITS = [
 
     # first
     ("<p><b>Caesars&rsquo; nationwide match is for new members only.</b> Its rules say existing Caesars Rewards members &ldquo;will not be eligible for this offer.&rdquo; So if your card is on the list, take it to a Caesars Rewards Center with photo ID and ask for the Diamond Tier Match when you sign up. The rules don&rsquo;t say how long a membership counts as new, so signing up online first is a risk with nothing to gain.</p>",
-     "<p><b>Caesars&rsquo; 2026 nationwide match was for new members only.</b> Its rules said existing Caesars Rewards members &ldquo;will not be eligible for this offer.&rdquo; It ended on December 31, 2026, and Caesars had posted no 2027 version when we looked on January 1, 2027. The 2026 offer opened on February 1. If a new one comes back on the same terms, anyone who joins Caesars in the meantime would be an existing member. So if your card is on the list below, joining Caesars before a 2027 offer is posted could cost you the match. The 2026 rules didn&rsquo;t say how long a membership counts as new.</p>", 1),
+     "<p><b>Caesars&rsquo; 2026 nationwide match was for new members only.</b> Its rules said existing Caesars Rewards members &ldquo;will not be eligible for this offer.&rdquo; It ended on December 31, 2026, and Caesars had posted no 2027 version when we looked on January 1, 2027. The 2026 offer opened on February 1. Our reading, not a Caesars rule: if a new one comes back on the same terms, anyone who joins Caesars in the meantime would be an existing member, so if your card is on the list below, joining before a 2027 offer is posted could cost you the match. The 2026 rules didn&rsquo;t say how long a membership counts as new.</p>", 1),
     ("<p>The card has to be current, with an expiration date that hasn&rsquo;t passed and the same name as your ID. You also have to sign up for Caesars&rsquo; marketing email.</p>",
      "<p>Under the 2026 terms the card had to be current, with an expiration date that hadn&rsquo;t passed and the same name as your ID. You also had to sign up for Caesars&rsquo; marketing email.</p>", 1),
     ("<p>This matters because there is a tempting shortcut the other way. Caesars Gold is free to anyone who joins, and Rio matches it to Azul. Take that, and you have become an existing Caesars member and may have given up Diamond to get it.</p>",

@@ -47,6 +47,9 @@ boyd-tiers    https://rewards.boydgaming.com/tier-benefits
 boyd-carry    https://rewards.boydgaming.com/tier-benefits/carryover-tier-credits
 EOF
 wait
+# Rio's match end date is only in its Official Rules PDF (the tier-match page shows no end date)
+curl -sL -m 60 -A "$UA" -o rio-rules.pdf https://www.riolasvegas.com/wp-content/uploads/2026/06/Rio_Evergreen_Tier-Match_2026.pdf \
+  && pdftotext -layout rio-rules.pdf rio-rules.txt && echo "== rio-rules (PDF): lines naming an end or 2027:" && grep -n -i -E "will end|2027" rio-rules.txt | cut -c1-200
 python3 -I - "$OUT" "$OLD" <<'EOF'
 import sys, re, html, pathlib, difflib
 out, old = map(pathlib.Path, sys.argv[1:3])

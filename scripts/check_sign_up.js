@@ -23,7 +23,10 @@ assert.equal(5 + 10 + 15 + 20, 50); assert(sec.includes('$50 in all') && sec.inc
 assert.equal((sec.split('id="signup"')[1].split('</table>')[0].match(/<tr><td>/g) || []).length, 8, 'eight programs in the table');
 for (const t of ['$25, $50, $100, $250, $500, $1,000 or $5,000', 'Earn 100 Rewards Points', 'April 22, 2027', '300 points for the first, 3,000 in total for the second, 8,000 in total',
   'Three calendar days', '10, 30, 60 and 100 Tier Credits', 'Seven days from sign-up', 'redeemed within 24 hours of sign-up', 'no play since October 2023', '$5, $10, $25, $50, $100, $200, $500 or $5,000 in free credit', 'One spin for every 150 slot points', 'two hours of rated table play', 'Seven days from your first rated play',
-  'the day you enroll is day one', 'Experiential Spend', 'casino where you earned the credits', 'each of you gets 500 Tier Credits', 'Genting Base Points', 'Eight programs were checked'])
+  'the day you enroll is day one', 'Experiential Spend', 'casino where you earned the credits', 'each of you gets 500 Tier Credits', 'Genting Base Points', 'Eight programs were checked',
+  // Resorts World, re-read 2026-12-31: rules '2026 v2 (12.18.2026)' extend the offer a month
+  'January 31, 2027 (extended from December 31, 2026)', 'through 11:59 p.m. (PT) on Sunday, January 31, 2027', 'on your first rating day',
+  'non-local Genting Rewards members must complete a qualifying hotel stay at RWLV during the specified offer dates to redeem Free Play, Free Bet, or Match Play'])
   assert(sec.includes(t), 'copy missing ' + t);
 // Ten more casinos (read 2026-12-20). Thresholds and rates as published; same SLOT and VP as above.
 assert.equal((sec.split('id="signup2"')[1].split('</table>')[0].match(/<tr><td>/g) || []).length, 14, 'fourteen casinos in the second table');

@@ -248,6 +248,7 @@ def main():
         try:
             model, text = ask(prompt)
             out.append(f"## {name} ({model})\n\n{text}")
+            print(out[-1], file=sys.stderr, flush=True)   # 12-31: a hung Gemini key fallback held a finished Muse answer back for ten minutes
             ok += 1
         except Exception as e:
             out.append(f"## {name}: NO ANSWER\n\n{e}")

@@ -41,6 +41,16 @@ on the page as written before the push.
 
 The finder: 'over' is true from January 1, so the nocard card's own text and the 'today < END' clause are never shown again.
 They are left in place (dead, harmless); delete them with END when the page is next rebuilt for a 2027 offer.
+
+Left as written on purpose: the El Cortez and Club One bullets (still open), #offers and #no (read 2026-12-17 and
+2026-11-30, dated in place).
+
+SECOND FRESH READ 2026-12-31 evening, on the draft with the additions (20 quotes: 18 exact, 'open to existing' differs by a
+capital, Fontainebleau's "may honor" has no saved source). Twelve points, all written into EDITS: #still-open is its own h2
+above #last-days; Rio's closed cards carry their own end line (its rules ended it, its page gives no date); "90 days from the
+sign up date, which they don't define"; the no-card answer is retitled; El Cortez's card asks whether an out-of-state card
+counts; Wyndham "with no end date in its rules" and Caesars' "may adjust" sentence; Salute quoted as "Platinum level benefits";
+"Hotel credits can post after check-out" (no page we have read says when they post).
 """
 import pathlib, subprocess, sys
 
@@ -52,14 +62,14 @@ h = PAGE.read_text()
 EDITS = [
     ("What Your Players Card Gets You (December 2026)</title>", "What Your Players Card Gets You (January 2027)</title>", 1),
     ("Pick the casino card you hold and see every Las Vegas tier it matches to: Caesars Diamond, Rio Rewards, El Cortez, Club One. Covers 172 listings across 22 states and Ontario. The Caesars and Rio offers end December 31, 2026.\">",
-     "Pick the casino card you hold and see which Las Vegas status matches are still open. El Cortez and Club One give no end date; the Caesars Diamond and Rio offers ended December 31, 2026. Covers 172 listings across 22 states and Ontario from the 2026 Caesars list.\">", 1),
+     "Pick the casino card you hold and see which Las Vegas status matches are still open. El Cortez and Club One give no end date; the Caesars Diamond and Rio offers ended December 31, 2026 under their posted rules. Covers 172 listings across 22 states and Ontario from the 2026 Caesars list.\">", 1),
     ("\"dateModified\":\"2026-12-29\"", "\"dateModified\":\"2027-01-01\"", 1),
     ("Pick your card and see every Las Vegas status match it gets you, with the end date and the catch. Two offers end December 31.\">",
      "Pick your card and see which Las Vegas status matches are still open. El Cortez and Club One give no end date; the Caesars and Rio offers ended December 31, 2026.\">", 1),
     ("You get every published Las Vegas match for it, when the offer ends, and the catch. The two biggest, Caesars Diamond and Rio Rewards, both end <b>December 31, 2026</b>. <a href=\"#last-days\">What a match made in the last three days gets you</a>.</p>",
      "You get every published Las Vegas match for it, whether it is still open, and the catch. <b>El Cortez and Club One still match</b>, and neither gives an end date (<a href=\"#still-open\">what is still open</a>). "
      "The two biggest offers, Caesars Diamond and Rio Rewards, both ended <b>December 31, 2026</b>. Neither casino had posted a 2027 offer when we looked on January 1, 2027, "
-     "so their 2026 lists stay below for reference. <a href=\"#last-days\">If you matched in the last days of December</a>.</p>", 1),
+     "so their 2026 lists stay below for reference. Rio&rsquo;s end date is in its Official Rules only, and its tier-match page gives none, so it costs nothing to ask at its desk. <a href=\"#last-days\">If you matched in the last days of December</a>.</p>", 1),
     ("<a href=\"#last-days\">matching on December 29, 30 or 31</a>", "<a href=\"#still-open\">what is still open</a> &middot; <a href=\"#last-days\">if you matched in late December</a>", 1),
 
     # last-days: same table, past tense around it
@@ -98,7 +108,7 @@ EDITS = [
     ("<p>The card has to be current, with an expiration date that hasn&rsquo;t passed and the same name as your ID. You also have to sign up for Caesars&rsquo; marketing email.</p>",
      "<p>Under the 2026 terms the card had to be current, with an expiration date that hadn&rsquo;t passed and the same name as your ID. You also had to sign up for Caesars&rsquo; marketing email.</p>", 1),
     ("<p>This matters because there is a tempting shortcut the other way. Caesars Gold is free to anyone who joins, and Rio matches it to Azul. Take that, and you have become an existing Caesars member and may have given up Diamond to get it.</p>",
-     "<p>The same goes for a shortcut that looked tempting in 2026. Caesars Gold is free to anyone who joins, and Rio&rsquo;s offer matched it to Azul. Anyone who took that became an existing Caesars member.</p>", 1),
+     "<p>One shortcut in 2026 had that cost. Caesars Gold is free to anyone who joins, and Rio&rsquo;s offer matched it to Azul. Anyone who took that became an existing Caesars member.</p>", 1),
     ("<h3>Already a Caesars member? Two routes are still open</h3>", "<h3>Already a Caesars member? One route is still open</h3>", 1),
     ("<li><b>Atlantic City.</b> Caesars, Harrah&rsquo;s and Tropicana there run their own Diamond match, &ldquo;open to existing and new Caesars Rewards members&rdquo;, through December 31, 2026. You do it in person in Atlantic City with a card from",
      "<li><b>Atlantic City (ended).</b> Caesars, Harrah&rsquo;s and Tropicana there ran their own Diamond match, &ldquo;open to existing and new Caesars Rewards members&rdquo;, through December 31, 2026. No 2027 version was posted when we looked on January 1, 2027. It was done in person in Atlantic City with a card from", 1),
@@ -109,7 +119,7 @@ EDITS = [
     ("<p>A matched Diamond tier runs out on <b>January 31, 2027</b>. Caesars extends it a full year, to January 31, 2028, if you earn enough Tier Credits by December 31. The later you match, the less it takes:</p>",
      "<p>A Diamond tier matched in 2026 runs out on <b>January 31, 2027</b>. Caesars&rsquo; terms extend it a full year, to January 31, 2028, for anyone who earned enough Tier Credits by December 31, 2026. The later the match, the less it took:</p>", 1),
     ("<p>At Caesars&rsquo; published rates, 1,250 is <b>$1,250</b> of direct-booked rooms and dining, or $6,250 through reel slots, which costs about $500 on average at an 8% hold. Earning Diamond the usual way takes 15,000. So a December trip you were taking anyway could carry Diamond through all of 2027.</p>\n<p>Three things can go wrong, and the rules don&rsquo;t settle them:</p>",
-     "<p>At Caesars&rsquo; published rates, 1,250 was <b>$1,250</b> of direct-booked rooms and dining, or $6,250 through reel slots, which costs about $500 on average at an 8% hold. Earning Diamond the usual way takes 15,000. That earning window closed on December 31.</p>\n<p>If you earned the credits, three things can still get in the way, and the rules don&rsquo;t settle them:</p>", 1),
+     "<p>At Caesars&rsquo; published rates, 1,250 was <b>$1,250</b> of direct-booked rooms and dining, or $6,250 through reel slots, which costs about $500 on average at an 8% hold. Earning Diamond the usual way takes 15,000. The window for earning the 1,250 closed on December 31, 2026.</p>\n<p>If you earned the credits, three things can still get in the way, and the rules don&rsquo;t settle them:</p>", 1),
     ("You could spend for the 1,250 before you ever see Diamond on your account. Ask the desk to confirm your match date, and get it in writing if you can.</li>",
      "You could have earned the 1,250 before Diamond ever showed on your account. Ask a Rewards Center to confirm your match date.</li>", 1),
     ("The rules want them earned in December and don&rsquo;t mention late posting. Check out well before December 31, or ask first.</li>",
@@ -155,7 +165,7 @@ EDITS = [
     ("'Rio lists Caesars Platinum and Diamond Plus but not plain Diamond. Platinum matches to Rio Gold, so ask for at least that.'",
      "'Rio listed Caesars Platinum and Diamond Plus but not plain Diamond. Platinum matched to Rio Gold.'", 1),
     ("'Lasts 90 days. Bring the physical card, unexpired, photo ID in the same name, and a printed offer or your casino’s app to the Rio Rewards desk. U.S. residents, 21 and over. Earned the usual way, it takes '",
-     "'A match lasts 90 days from the day it was made. Rio asked for the physical card, unexpired, photo ID in the same name, and a printed offer or your casino’s app at the Rio Rewards desk. U.S. residents, 21 and over. Earned the usual way, the tier takes '", 1),
+     "'Rio’s rules made a matched tier valid 90 days from the sign up date, which they don’t define. Rio asked for the physical card, unexpired, photo ID in the same name, and a printed offer or your casino’s app at the Rio Rewards desk. U.S. residents, 21 and over. Earned the usual way, the tier takes '", 1),
 
     # sources: the January 1 read (only true after the five reads in the docstring)
     ("(the Caesars and Rio offer rules again on 2026-12-24, 2026-12-28 and 2026-12-29)", "(the Caesars and Rio offer rules again on 2026-12-24, 2026-12-28, 2026-12-29 and 2027-01-01)", 1),
@@ -164,6 +174,26 @@ EDITS = [
     ("riolasvegas.com/frequently-asked-questions, read again 2026-12-24 at its new address)", "riolasvegas.com/frequently-asked-questions, read again 2026-12-24 at its new address and 2027-01-01)", 1),
     ("clubone.vegas/faqs, read again 2026-12-29)", "clubone.vegas/faqs, read again 2026-12-29 and 2027-01-01)", 1),
     ("Caesars Atlantic City <i>Diamond Tier Match</i> (caesars.com/caesars-ac/casino/promotions/diamond-tier-match);", "Caesars Atlantic City <i>Diamond Tier Match</i> (caesars.com/caesars-ac/casino/promotions/diamond-tier-match, read again 2027-01-01);", 1),
+    # second fresh read, 2026-12-31 evening
+    ("<li><b>Hotel credits post days after check-out.</b>", "<li><b>Hotel credits can post after check-out.</b>", 1),
+    ("<h2 id=\"keep\">Keeping Diamond past January</h2>", "<h2 id=\"keep\">Keeping Diamond past January: what a 2026 match took</h2>", 1),
+    ("and Wyndham Diamond or Titanium to Caesars Diamond, any time of year.", "and Wyndham Diamond or Titanium to Caesars Diamond, with no end date in its rules.", 1),
+    ("So if the choice is yours, apply in January 2027 and it lasts to January 31, 2028.</li>",
+     "So if the choice is yours, apply in January 2027 and it lasts to January 31, 2028. That is the rule as written: the same rules say Caesars &ldquo;may adjust the February 1 &ndash; January 31 program year&rdquo; at any time, and the end date with it.</li>", 1),
+    ("<p>Caesars and Wyndham match both ways, all year, and", "<p>Caesars and Wyndham match both ways, with no end date in Caesars&rsquo; rules, and", 1),
+    ("Caesars&rsquo; Salute card upgrades you to Platinum when you sign up and show military ID.",
+     "Caesars&rsquo; promotions list says veterans and active duty military who sign up and show military ID get its Salute card, &ldquo;with an automatic upgrade to Platinum level benefits&rdquo;. Signing up for it is joining Caesars, so the note above applies.", 1),
+    ("cortez: ['El Cortez: your tier matched', 'No end date given', 'Takes a current card from any Las Vegas based casino, for “qualified players”. It doesn’t publish which tier you get, so ask at the Club Cortez desk.',",
+     "cortez: ['El Cortez: matches your tier', 'No end date given', st => 'Takes a current card from any Las Vegas based casino, for “qualified players”. ' + (st === LV ? '' : 'Yours is a Las Vegas program’s card from a casino elsewhere, so ask whether it counts. ') + 'It doesn’t publish which tier you get, so ask at the Club Cortez desk.',", 1),
+    ("diamondask: ['Caesars Diamond: ask',", "diamondask: ['Caesars Diamond: card not named',", 1),
+    ("+ '. Normally 15,000 Tier Credits.'", "+ '. Diamond normally takes 15,000 Tier Credits.'", 1),
+    ("  const NOCARD_OVER = 'Caesars Gold is free when you join. In 2026 Rio matched it to Azul for 90 days, and the Caesars Diamond match was for new members only. Both offers ended December 31, 2026.';",
+     "  const RIO_END = over ? 'Rio’s rules ended this offer December 31, 2026. Its tier-match page gave no end date when we looked on January 1, 2027, so ask at the desk.' : end;\n"
+     "  const NOCARD_OVER = 'Caesars Gold is free when you join. In 2026 Rio matched it to Azul for 90 days, and the Caesars Diamond match was for new members only. Both offers ended December 31, 2026. If the Caesars match comes back on the same terms, joining now would make you an existing member.';", 1),
+    ("rioask: ['Rio Rewards: ask', end,", "rioask: ['Rio Rewards: ask', RIO_END,", 1),
+    ("CARD['rio' + t] = ['Rio ' + t, end,", "CARD['rio' + t] = ['Rio ' + t, RIO_END,", 1),
+    ("nocard: ['Start with a free card', end,", "nocard: ['Before you join Caesars', end,", 1),
+    ("'#first', 'Why the order matters']", "'#first', 'Read this before you join Caesars']", 1),
 ]
 
 bad = [(a[:70], h.count(a)) for a, b, n in EDITS if (h.count(a) != n if n else h.count(a) < 1)]
@@ -171,6 +201,12 @@ if bad:
     sys.exit("anchors not found as expected (the page changed since 2026-12-29; fix the draft):\n" + "\n".join(f"  {c}x  {a}" for a, c in bad))
 for a, b, n in EDITS:
     h = h.replace(a, b)
+# what is still open leads the page: lift its block out of #last-days and set it above, as an h2
+i, j = h.index('<h3 id="still-open">'), h.index('<h2 id="first">')
+blk = h[i:j].replace('<h3 id="still-open">What is still open?</h3>', '<h2 id="still-open">What is still open</h2>')
+assert blk.count("<h2") == 1 and blk.count("<p>") == 1, "the still-open block is not one heading and one paragraph"
+h = h[:i] + h[j:]
+k = h.index('<h2 id="last-days">'); h = h[:k] + blk + h[k:]
 
 # The guard, the dated claims and llms.txt follow the page (added 2026-12-31 evening). Old pin -> new pin.
 GUARD = [("'Match first, then spend.'", "'El Cortez and Club One still match'"),

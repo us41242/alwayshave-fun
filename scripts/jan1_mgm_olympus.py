@@ -28,9 +28,7 @@ STILL TO FIX BEFORE --write, none of it on the "Not covered" list below:
   - MGM contradiction: 'The night of December 31 posts on January 1, too late for 2026' against 'Two things MGM's pages don't
     say ... which tier year the January 1 posting of a December 31 room night belongs to'. Make it 'too late for a December 31
     bonus'
-  - Olympus arithmetic, untouched text: 'would earn $700 to $1,400 a year extra' and 'it is priced above: $700 to $1,400 a year
-    on $1 million of video poker'. That is the whole return at the faster rate; the 40% alone adds $200 to $400
-    ($500 to $1,000 x 0.4). Recompute from the page's own rates before changing it
+  (the Olympus 40% arithmetic the reader found was corrected on the live page the same evening: $200 to $400, commit b4ec2aa)
   - MGM, wrong tense: 'both by December 31, 2026, or both between January 1 and March 31, 2027' (keep the second half);
     title 'The 2026 Tier Status Accelerator, Priced'; 'Part of them, if you earn enough.'; 'The combined balance on December
     31, 2026 decides the amount'; 'MGM says you have to <i>earn</i> 50,000 or 125,000 in 2026'; 'is issued at about 9:00 am

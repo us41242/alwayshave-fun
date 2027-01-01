@@ -2,17 +2,12 @@
 r"""Draft of the January 1, 2027 rewrite of /tier-credits-reset/ (written 2026-12-31). Delete this file once it has been applied.
 
 FRESH READ 2026-12-31 by an agent that saw only the page, the draft and that morning's fetched sources. Full findings:
-logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write:
-  - Caesars cell 'January 31, 2029': the page quotes no rule that dates an earned tier; carry the hedge the example sentence now has into the cell or the paragraph under the table
+logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write (written into EDITS on the evening of 2026-12-31: the Caesars cell's hedge, Boyd's 'at least' in the
+cell, the Earn for Next Year bonus date, the MGM heading, the #rules heading, and the examples' lead sentence):
   - the lookup contradicts 'At Wynn and Boyd the wait is over': on January 1 with 0 credits it still prints the 'less than halfway ... earned after January 1, 2028 would hold ... to 2030' wait line for Wynn and Boyd. Fix the lookup's rule or the sentence
   - Station is stated flat (June 30, 2027; 'it counts in six-month periods') while #last-day keeps 'December 31 closes the count under both' and the FAQ's 'Earned annually'. Carry the conflict
-  - 'Nothing. The Earn for Next Year promotion ended December 31, 2026.': /caesars-diamond/ says its bonus posts by January 31, 2027; say so, and name it beside the MGM and Boyd carryovers that 'can take all of January to show'
   - the lookup has no January 5 switch for Caesars' 2,500-credit bonus day (it prints the 5,000 total for a gap that is priced after January 5)
-  - Boyd cell 'December 31, 2028' has no 'at least' (the example now does)
-  - 'These are the lookup's own answers for January 1, 2027' is not true of the Boyd example (the lookup adds 'you hold Sapphire, and 500 carry'); the MGM example should say rollover credits may not show until January 31
-  - 'The same holds at MGM through March 31.': no quoted MGM rule says a tier applies from the day reached; reword
   - lookup date tests compare against midnight: at 10:00 on March 31, 2027 it drops the Accelerator (not new; fix with >= end of day)
-  - 'The count has restarted' heads a section where two counts are still open
 
 
 Six counts closed December 31, 2026. The lookup rolls its own dates; this rolls the static copy and moves
@@ -108,14 +103,14 @@ EDITS = [
     # dates table: the six counts that began January 1 (dates are the lookup's own for 2027-01-01)
     ("<p>Every date and rate is from the program&rsquo;s own pages. The page for each card gives the source and the date we read it.</p>",
      "<p>Every date and rate is from the program&rsquo;s own pages. The page for each card gives the source and the date we read it. Six rows are the counts that began on January 1, 2027 (at Station, its January to June period). The Resorts World and Venetian rows are last year&rsquo;s counts, still open.</p>", 1),
-    ("Caesars Rewards</a></td><td>December 31, 2026</td><td>January 31, 2028</td>", "Caesars Rewards</a></td><td>December 31, 2027</td><td>January 31, 2029</td>", 1),
+    ("Caesars Rewards</a></td><td>December 31, 2026</td><td>January 31, 2028</td>", "Caesars Rewards</a></td><td>December 31, 2027</td><td>January 31, 2029, if Caesars keeps its February-to-January benefit year</td>", 1),
     ("<td>Nothing, apart from <a href=\"/caesars-diamond/#earn-for-next-year\">Earn for Next Year</a>, a promotion through December 31, 2026</td>",
-     "<td>Nothing. The <a href=\"/caesars-diamond/#earn-for-next-year\">Earn for Next Year</a> promotion ended December 31, 2026.</td>", 1),
+     "<td>Nothing. The <a href=\"/caesars-diamond/#earn-for-next-year\">Earn for Next Year</a> promotion ended December 31, 2026; its bonus posts by January 31, 2027.</td>", 1),
     ("MGM Rewards</a></td><td>December 31, 2026</td><td>January 31, 2028</td>", "MGM Rewards</a></td><td>December 31, 2027</td><td>January 31, 2029</td>", 1),
     ("<td>7,500 if you earned 50,000 in 2026, 25,000 if you earned 125,000</td>",
      "<td>For the 2026 count MGM added 7,500 at 50,000 earned and 25,000 at 125,000. Check its Milestones page for a 2027 version.</td>", 1),
     ("Wynn Rewards</a></td><td>December 31, 2026</td><td>January 31, 2028</td>", "Wynn Rewards</a></td><td>December 31, 2027</td><td>January 31, 2029</td>", 1),
-    ("Boyd Rewards</a></td><td>December 31, 2026</td><td>December 31, 2027</td>", "Boyd Rewards</a></td><td>December 31, 2027</td><td>December 31, 2028</td>", 1),
+    ("Boyd Rewards</a></td><td>December 31, 2026</td><td>December 31, 2027</td>", "Boyd Rewards</a></td><td>December 31, 2027</td><td>At least December 31, 2028</td>", 1),
     ("Rio Rewards</a></td><td>December 31, 2026</td><td>December 31, 2027</td>", "Rio Rewards</a></td><td>December 31, 2027</td><td>December 31, 2028</td>", 1),
     ("<td>December 31, 2026 (July to December period)</td><td>June 30, 2027</td>", "<td>June 30, 2027 (January to June period)</td><td>December 31, 2027</td>", 1),
 
@@ -126,7 +121,7 @@ EDITS = [
 
     # examples: the lookup's answers for January 1, 2027
     ("<p>These are the lookup&rsquo;s own answers for December 21, 2026.</p>",
-     "<p>These are the lookup&rsquo;s own answers for January 1, 2027, the first day of six new counts.</p>", 1),
+     "<p>Three examples for January 1, 2027, the first day of six new counts, priced the way the lookup prices them. A carryover or rollover may not show on the account yet: MGM says to allow until January 31, and Boyd awards its credits no later than January 30.</p>", 1),
     ("<li><b>Caesars, 13,800 Tier Credits, wants Diamond.</b> You are 1,200 short. One day with 1,000 Tier Credits from play pays a 1,000 bonus and finishes it. That is <b>$10,000 of video poker coin-in, about $46 of expected loss</b> on 9/6 Jacks or Better, or $5,000 of slot coin-in at about $400. Without a bonus day the same gap is $12,000 of video poker. <a",
      "<li><b>Caesars, starting from zero, wants Diamond.</b> You are 15,000 short. One day with 5,000 Tier Credits from play pays a 10,000 bonus and finishes it. That is <b>$50,000 of video poker coin-in, about $230 of expected loss</b> on 9/6 Jacks or Better, or $25,000 of slot coin-in at about $2,000. Without a bonus day the same gap is $150,000 of video poker. Diamond set by this count runs to January 31, 2029 if Caesars keeps its February-to-January benefit year. <a", 1),
     ("<li><b>MGM, 68,000 Tier Credits, wants Gold.</b> You are 7,000 short, which is <b>$1,750 of hotel, dining, show or spa spend</b> at 4 per $1. With the Daily Tier Status Accelerator, which counts Tier Credits earned at MGM&rsquo;s Las Vegas properties and now runs to March 31, 2027, one day of 5,000 Tier Credits pays 1,250 more, and the gap becomes $1,438 of spend. You have already passed 50,000, so <b>7,500 rollover Tier Credits go to your 2027 count either way</b>. <a",
@@ -135,14 +130,14 @@ EDITS = [
      "<li><b>Boyd, 3,000 Tier Credits carried over from 2026, wants Onyx.</b> Onyx is 47,000 away, and Boyd publishes no Tier Credit rate for any game, so nobody outside Boyd can price that gap. Onyx set by this count runs to at least December 31, 2028. Boyd awards carryover credits no later than January 30, so yours may not show yet. <a", 1),
 
     # rules
-    ("<h2 id=\"rules\">Finish now, or wait for the restart?</h2>", "<h2 id=\"rules\">The count has restarted: what a tier costs now and how long it runs</h2>", 1),
+    ("<h2 id=\"rules\">Finish now, or wait for the restart?</h2>", "<h2 id=\"rules\">Six counts have restarted: what a tier costs now and how long it runs</h2>", 1),
     ("<p><b>If you are close, finish.</b> Apart from the Boyd and MGM carryovers and <a href=\"/caesars-diamond/#earn-for-next-year\">Caesars&rsquo; Earn for Next Year promotion</a>, what you have earned counts for nothing toward a tier after the restart.",
      "<p><b>What carried.</b> Apart from the Boyd and MGM carryovers and <a href=\"/caesars-diamond/#earn-for-next-year\">Caesars&rsquo; Earn for Next Year promotion</a>, which ended December 31, 2026, what you earned in the closed count counts for nothing toward a tier in the new one.", 1),
     ("<p><b>At Caesars, one bonus level gets smaller after the restart.</b>", "<p><b>At Caesars, one bonus level gets smaller on January 5.</b>", 1),
     ("a day of 2,500 Tier Credits pays a bonus of 2,500, where it pays 5,000 today.", "a day of 2,500 Tier Credits pays a bonus of 2,500, where it pays 5,000 through January 4.", 1),
     ("<p><b>If you are far away at Wynn, Boyd, Resorts World or the Venetian, wait.</b> Each of those says a tier applies from the day you reach it, and each count also sets the tier for the period after it. Wynn Platinum reached on December 30, 2026 runs 13 months, to January 31, 2028. Reached on January 2, 2027 it runs almost 25 months, to January 31, 2029, for the same 7,000 Tier Credits.</p>",
      "<p><b>At Wynn and Boyd the wait is over.</b> Each says a tier applies from the day you reach it, and each count also sets the tier for the period after it. Wynn Platinum reached on December 30, 2026 runs 13 months, to January 31, 2028. Reached on January 2, 2027 it runs almost 25 months, to January 31, 2029, for the same 7,000 Tier Credits. <b>If you are far away at Resorts World or the Venetian, wait</b>, for the same reason: their counts are still open, to January 4 and February 28.</p>", 1),
-    ("<p><b>MGM no longer pulls the other way.</b>", "<p><b>The same holds at MGM through March 31.</b>", 1),
+    ("<p><b>MGM no longer pulls the other way.</b>", "<p><b>At MGM the Accelerator runs through March 31.</b>", 1),
     ("So the same rule holds at MGM for the first three months: starting from zero, a Gold day in January costs the same $10,000 and runs a year longer. The December 31 room night posts after midnight, too late for 2026. <a href=\"/mgm-gold-platinum/#time-left\">The MGM page has the day-by-day plan</a>.</p>",
      "So starting from zero, a Gold day in January, February or March costs $10,000, and Gold reached in the 2027 count runs to January 31, 2029. <a href=\"/mgm-gold-platinum/#time-left\">The MGM page has the Accelerator chart</a>.</p>", 1),
     ("At the Venetian a tier reached in December ends on the same date as one reached in January or February. December only gets you the tier sooner.",

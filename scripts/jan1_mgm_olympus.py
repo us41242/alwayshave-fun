@@ -16,6 +16,33 @@ On 2026-12-30 all five read as the site describes them: Accelerator to March 31,
 2026 into 2027, Olympus page unchanged since 2026-12-06. If 3 or 5 has new 2027 text, write that up instead of the
 "hasn't said" sentences below. READ is the date string the new sentences carry; they are only true after the read.
 
+FRESH READ 2026-12-31 evening by an agent that saw the two drafted pages and the 2026-12-30 copies in /tmp/ahf30 (20 quotes,
+19 exact, "on each January 1" differs by a capital; every worked figure holds except the Olympus one below; the Signature
+Experiences figures could not be checked, that page is not saved). Fixed in EDITS: "The reset does not lower your tier before
+February 1" (rule 17 lets a member advance at any time), "is a promotional day", "MGM says to allow until January 31",
+"by program rule 17" on the 2029 date, "Founding Members" for "first class".
+STILL TO FIX BEFORE --write, none of it on the "Not covered" list below:
+  - MGM calculator row 'Rolls over to 2027, if bonuses count' / 'nothing (it starts at 50,000)': credits entered on January 1
+    are 2027 credits and Milestones publishes a rollover for 2026 only. Remove the row and its script strings until MGM
+    publishes a 2027 rule
+  - MGM contradiction: 'The night of December 31 posts on January 1, too late for 2026' against 'Two things MGM's pages don't
+    say ... which tier year the January 1 posting of a December 31 room night belongs to'. Make it 'too late for a December 31
+    bonus'
+  - Olympus arithmetic, untouched text: 'would earn $700 to $1,400 a year extra' and 'it is priced above: $700 to $1,400 a year
+    on $1 million of video poker'. That is the whole return at the faster rate; the 40% alone adds $200 to $400
+    ($500 to $1,000 x 0.4). Recompute from the page's own rates before changing it
+  - MGM, wrong tense: 'both by December 31, 2026, or both between January 1 and March 31, 2027' (keep the second half);
+    title 'The 2026 Tier Status Accelerator, Priced'; 'Part of them, if you earn enough.'; 'The combined balance on December
+    31, 2026 decides the amount'; 'MGM says you have to <i>earn</i> 50,000 or 125,000 in 2026'; 'is issued at about 9:00 am
+    on January 1'
+  - Olympus, wrong tense: 'Twenty of them is about 67 hours between now and December 31.'; 'To be considered you need
+    <b>300,000 Tier Credits earned in 2026</b>'
+  - JSON-LD dateModified on both pages (2026-12-25 and 2026-12-23)
+  - the "Not covered" list says the Olympus title carries the date; it does not
+  - still in the draft from the "Not covered" list: MGM lede 'What you can still reach before December 31', 'earn it by
+    December 30 and ask at an MGM Rewards desk first', 'late-December purchases may miss the cutoff', 'whether it fits before
+    December 31', 'read 2026-12-21, now runs the offer'; Olympus description, lede, calculator intro, Atlantic City question
+
 usage: python3 scripts/jan1_mgm_olympus.py            dry run: checks every old text is on its page exactly as often as stated
        python3 scripts/jan1_mgm_olympus.py --write    edits the two pages
 After --write: bash scripts/check_all.sh and fix the pins check_mgm_page.js and check_olympus_page.js report; remove
@@ -55,20 +82,20 @@ EDITS = [
     (MGM, block(MGM, '<h2 id="time-left">', "<h3>The New Year's Eve room night doesn't count for 2026</h3>"),
      '<h2 id="time-left">The 2026 count has closed: what January changes</h2>\n'
      "<p>The 2026 count closed at the end of December 31, 2026, and program rule 17 set every balance to zero on January 1. "
-     "<b>Your tier does not move until February 1.</b> Credits earned in 2026 set your tier for February 1, 2027 to January 31, 2028, "
+     "<b>The reset does not lower your tier before February 1.</b> Credits earned in 2026 set your tier for February 1, 2027 to January 31, 2028, "
      "and until then the benefit year that began February 1, 2026 is still running "
      '(<a href="/tier-credits-reset/#after-reset">when the tier on your card ends, program by program</a>). '
      'Rollover Tier Credits, 7,500 or 25,000, are added after the reset, and MGM says to allow until January 31, 2027 (<a href="#rollover">below</a>). '
      f"The Accelerator did not end with the year: MGM's Accelerator page, read {READ}, gives <b>March 31, 2027</b> as the last promotional day. "
-     "A bonus day now counts toward your 2027 count, and a tier reached in 2027 lasts through January 31, 2029.</p>\n", 1),
+     "A bonus day now counts toward your 2027 count, and by program rule 17 a tier reached in 2027 lasts through January 31, 2029.</p>\n", 1),
     (MGM, "<h3>The New Year's Eve room night doesn't count for 2026</h3>", "<h3>The New Year's Eve room night posted on January 1</h3>", 1),
     (MGM, "The night of December 30 posts at about 2:00 am on December 31, the last promotional day of 2026. The night of December 31 posts at about 2:00 am on <b>January 1</b>, after the 2026 count has closed. So the New Year's Eve room night can't count toward a December 31 bonus. Now that the offer runs to March 31, 2027, January 1 is a promotional day as well, and by the same rule that night's charges are earned on it.</p>",
-     "The night of December 30 posted at about 2:00 am on December 31, the last promotional day of 2026. The night of December 31 posted at about 2:00 am on <b>January 1</b>, after the 2026 count had closed, so it could not count toward a December 31 bonus. The offer runs to March 31, 2027, so January 1 was a promotional day as well, and by the same rule that night's charges were earned on it.</p>", 1),
+     "The night of December 30 posted at about 2:00 am on December 31, the last promotional day of 2026. The night of December 31 posted at about 2:00 am on <b>January 1</b>, after the 2026 count had closed, so it could not count toward a December 31 bonus. The offer runs to March 31, 2027, so January 1 is a promotional day as well, and by the same rule that night's charges were earned on it.</p>", 1),
     (MGM, block(MGM, "<p>What does count on December 31: dinner, a show, the spa and gaming", "<p>Two things MGM's pages don't say"), "", 1),
     (MGM, "<p>Two things MGM's pages don't say (program rules read 2026-12-10, Accelerator page read again 2026-12-21).",
      f"<p>Two things MGM's pages don't say (program rules and Accelerator page read again {READ}).", 1),
     (MGM, "While the offer ended on December 31 it was fair to assume 2026. Now that it runs on into 2027, that is less safe. If your plan depends on a December 31 bonus, ask at an MGM Rewards desk before you spend, or finish a day earlier.</p>",
-     "If a December 31 bonus or that room night is what decides your tier or your rollover, look at your account once the rollover has posted (MGM says by January 31, 2027) and ask at an MGM Rewards desk if it is not what you expected.</p>", 1),
+     "If a December 31 bonus or that room night is what decides your tier or your rollover, look at your account once the rollover has posted (MGM says to allow until January 31, 2027) and ask at an MGM Rewards desk if it is not what you expected.</p>", 1),
 
     # MGM #rollover: tense, and the December decision paragraph goes
     (MGM, "Your 2026 balance goes to zero on January 1, 2027, and MGM then adds back a fixed amount. Earn 50,000 Tier Credits between January 1 and December 31, 2026 and you start 2027 with <b>7,500</b>. Earn 125,000 and you start with <b>25,000</b>.",
@@ -88,7 +115,7 @@ EDITS = [
      f"Caesars hasn't said what it will take to qualify in 2027 for the year after, or whether 300,000 stays the line (its Olympus page, read {READ}).</p>", 1),
     (OLY, block(OLY, '<h3 id="time-left">Is there still time to reach 300,000?</h3>', "<p>The same arithmetic for every other Caesars tier"),
      '<h3 id="time-left">Is there still time to reach 300,000?</h3>\n'
-     "<p><b>No. The count for the first Olympus class closed on December 31, 2026.</b> Caesars' page says members had until that date to earn 300,000 Tier Credits "
+     "<p><b>No. The count for Olympus&rsquo;s Founding Members closed on December 31, 2026.</b> Caesars' page says members had until that date to earn 300,000 Tier Credits "
      "&ldquo;and become eligible for consideration&rdquo;, that reaching it &ldquo;does not guarantee membership&rdquo;, and that Founding Members &ldquo;will be notified in January 2027&rdquo;. "
      f"Tier Credits reset to 0 on January 1, and Caesars has not published what a 2027 count has to reach (read {READ}). "
      "The prices on this page are what 300,000 cost under the 2026 earn rates and bonus chart; one bonus level gets smaller on January 5, 2027 "

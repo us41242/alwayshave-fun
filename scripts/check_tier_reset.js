@@ -7,7 +7,7 @@ const pc = fs.readFileSync(process.argv[3] || 'guides/players-cards-compared/ind
 const text = s => s.replace(/<[^>]+>/g, ' ').replace(/&rsquo;/g, "'").replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
 const js = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function gap'));
 const { P, gap, lines } = new Function(js + '; return { P, gap, lines };')();
-const page = f => fs.readFileSync('guides/' + f + '/index.html', 'utf8'), T = new Date(2026, 11, 21), c = n => n.toLocaleString('en-US');
+const page = f => fs.readFileSync('guides/' + f + '/index.html', 'utf8'), T = new Date(2027, 0, 1), c = n => n.toLocaleString('en-US');
 
 // 1. constants equal the program pages' own calculator constants (source text, so a rate change there fails here)
 const has = (f, s) => assert(page(f).includes(s), `${f}: no longer contains ${s}`);
@@ -37,9 +37,12 @@ eq([P.rio.tiers, P.rio.rate, P.rio.hold, P.rio.spend[0]], [[['Azul', 10000], ['G
 // 2. date rules reproduce the #deadlines table on players-cards and this page's own static table
 const fmt = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const dl = text(pc.split('id="deadlines"')[1].split('<h2')[0]), own = text(h.split('id="dl"')[1].split('</table>')[0]);
-const WANT = { caesars: ['December 31, 2026', 'January 31, 2028'], mgm: ['December 31, 2026', 'January 31, 2028'], wynn: ['December 31, 2026', 'January 31, 2028'],
+const WANT26 = { caesars: ['December 31, 2026', 'January 31, 2028'], mgm: ['December 31, 2026', 'January 31, 2028'], wynn: ['December 31, 2026', 'January 31, 2028'],
   boyd: ['December 31, 2026', 'December 31, 2027'], rio: ['December 31, 2026', 'December 31, 2027'], station: ['December 31, 2026', 'June 30, 2027'],
   rw: ['January 4, 2027', 'January 4, 2028'], venetian: ['February 28, 2027', 'February 29, 2028'] };
+const WANT = { caesars: ['December 31, 2027', 'January 31, 2029'], mgm: ['December 31, 2027', 'January 31, 2029'], wynn: ['December 31, 2027', 'January 31, 2029'],
+  boyd: ['December 31, 2027', 'December 31, 2028'], rio: ['December 31, 2027', 'December 31, 2028'], station: ['June 30, 2027', 'December 31, 2027'],
+  rw: WANT26.rw, venetian: WANT26.venetian };
 for (const [id, [close, runs]] of Object.entries(WANT)) {
   const k = gap(id, 0, P[id].tiers[0][1], T);
   eq([fmt(k.close), fmt(k.runs)], [close, runs], id + ' dates');
@@ -58,17 +61,17 @@ assert(!lines('caesars', 0, 15000, new Date(2027, 0, 1)).join(' ').includes('Ear
 assert(lines('mgm', 68000, 75000, new Date(2027, 0, 1)).join(' ').includes("Check MGM's Milestones page"), 'MGM rollover claimed for 2027');
 // the wait line belongs to the end of a count: shown on December 21, not on the first day of the next count or in June
 for (const id of ['wynn', 'boyd']) { const w = d => lines(id, 0, P[id].tiers[1][1], d).join(' ').includes('less than halfway');
-  assert(w(T) && w(new Date(2026, 11, 31)), id + ': wait line missing in December'); assert(!w(new Date(2027, 0, 1)) && !w(new Date(2027, 5, 1)), id + ': told to wait a year with most of the count left'); }
+  assert(w(new Date(2026, 11, 21)) && w(new Date(2026, 11, 31)), id + ': wait line missing in December'); assert(!w(new Date(2027, 0, 1)) && !w(new Date(2027, 5, 1)), id + ': told to wait a year with most of the count left'); }
 assert(lines('venetian', 0, P.venetian.tiers[1][1], new Date(2027, 0, 1)).join(' ').includes('less than halfway') || !P.venetian.wait, 'Venetian count is still open on January 1 and closes within two months');
 
-// 3. the worked examples are the lookup's own answers for 2026-12-21
+// 3. the worked examples are the lookup's own answers for 2027-01-01
 const page_text = text(h.split('id="examples"')[1].split('<h2')[0]);
 const ex = (id, have, goal, wants) => { const out = lines(id, have, goal, T).join(' '); for (const w of wants) { assert(out.includes(w), `${id} ${have}: lookup does not say ${w}\n${out}`); } };
-ex('caesars', 13800, 15000, ['1,200 Tier Credits short of Diamond', 'one bonus day of 1,000', '$10,000 of video poker coin-in, about $46', '$5,000 of slot coin-in at about $400', '$12,000 of video poker']);
-ex('mgm', 68000, 75000, ['7,000 Tier Credits short of Gold', '$1,750 of hotel', 'it is $1,438, using one bonus day of 5,000', '7,500 rollover Tier Credits go to your 2027 count']);
-ex('boyd', 18000, 50000, ['32,000 Tier Credits short of Onyx', 'you hold Emerald, and 3,000 of your Tier Credits carry', 'cannot be priced']);
-for (const s of ['1,200 short', '1,000 Tier Credits from play pays a 1,000 bonus', '$10,000 of video poker coin-in, about $46', '$5,000 of slot coin-in at about $400', '$12,000 of video poker',
-  '7,000 short', '$1,750 of hotel', '5,000 Tier Credits pays 1,250 more', '$1,438 of spend', '7,500 rollover Tier Credits', 'hold Emerald', '3,000 of your credits carry', 'Onyx is 32,000 away'])
+ex('caesars', 0, 15000, ['15,000 Tier Credits short of Diamond', 'one bonus day of 5,000', '$50,000 of video poker coin-in, about $230', '$25,000 of slot coin-in at about $2,000', '$150,000 of video poker', 'runs to January 31, 2029 if Caesars keeps']);
+ex('mgm', 7500, 75000, ['67,500 Tier Credits short of Gold', '$16,875 of hotel', 'it is $10,000, using one bonus day of 40,000', "Check MGM's Milestones page", 'runs to January 31, 2029']);
+ex('boyd', 3000, 50000, ['47,000 Tier Credits short of Onyx', 'cannot be priced', 'runs to at least December 31, 2028']);
+for (const s of ['15,000 short', '5,000 Tier Credits from play pays a 10,000 bonus', '$50,000 of video poker coin-in, about $230', '$25,000 of slot coin-in at about $2,000', '$150,000 of video poker',
+  '67,500 short', '$16,875 of hotel', '40,000 Tier Credits pays 60,000 more', '$10,000 of spend', 'Onyx is 47,000 away'])
   assert(page_text.includes(s), 'examples section lacks: ' + s);
 assert(text(h).includes('Gold one $10,000 day instead of $18,750 of spend') && gap('mgm', 0, 75000, T).spend === 10000 && gap('mgm', 0, 75000, T).spendPlain === 18750, 'MGM Gold prices');
 // 4. programs with no published rate must get no price
@@ -84,12 +87,12 @@ for (const s of ['calendar year (January 1 through December 31)', 'annually begi
   assert(ldt.includes(s), '#last-day no longer says: ' + s);
 // 6. #after-reset: eight rows; each "last day" is the day before the period this count's tier starts, i.e. the #dl end date
 // one period earlier (a year; six months at Station), and each rule sentence as read 2026-12-30
-const ar = h.split('id="after-reset"')[1].split('<h2 id="examples"')[0], art = text(ar);
+const ar = h.split('id="after-reset"')[1].split('<h2 id="dates"')[0], art = text(ar);
 const rows = [...ar.matchAll(/<tr><td>(?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map(m => [m[1], m[2], m[3]]);
 assert.strictEqual(rows.length, 8, '#after-reset should have eight program rows');
 const back = (id, s) => { const d = new Date(s); return fmt(id === 'station' ? new Date(d.getFullYear(), d.getMonth() - 5, 0) : id === 'venetian' ? new Date(d.getFullYear() - 1, 2, 0) : new Date(d.getFullYear() - 1, d.getMonth(), d.getDate())); };
-Object.keys(WANT).forEach((id, i) => { assert(rows[i][2].startsWith(back(id, WANT[id][1])), `#after-reset ${rows[i][0]}: last day ${rows[i][2]} is not ${back(id, WANT[id][1])}`);
-  const z = new Date(rows[i][1].match(/^\w+ \d+, \d{4}/)[0]), l = new Date(back(id, WANT[id][1])); assert.strictEqual(fmt(new Date(l.getFullYear(), l.getMonth(), l.getDate() + 1)) === fmt(z) || ['caesars', 'mgm', 'wynn'].includes(id), true, `#after-reset ${id}: restart ${rows[i][1]}`); });
+Object.keys(WANT26).forEach((id, i) => { assert(rows[i][2].startsWith(back(id, WANT26[id][1])), `#after-reset ${rows[i][0]}: last day ${rows[i][2]} is not ${back(id, WANT26[id][1])}`);
+  const z = new Date(rows[i][1].match(/^\w+ \d+, \d{4}/)[0]), l = new Date(back(id, WANT26[id][1])); assert.strictEqual(fmt(new Date(l.getFullYear(), l.getMonth(), l.getDate() + 1)) === fmt(z) || ['caesars', 'mgm', 'wynn'].includes(id), true, `#after-reset ${id}: restart ${rows[i][1]}`); });
 for (const s of ['Tier Status must be earned each year to maintain your status for the following year', '2026 Caesars Rewards benefits are valid February 1, 2026 - January 31, 2027', 'which annually begins February 1 and ends January 31',
   'through February 1, 2025', 'effective February 1 through January 31 of each year', 'at least the entire next year to enjoy it', 'your card may not reflect your most recent tier', 'For the remainder of the current year and for the entire following year',
   'keep it for the next 6 months', 'as well as the duration of the following Tier Level Year', 'valid from the date a Tier is attained through the end of that Tier Year', 'rules again on December 30, 2026', 'Subject to promotional offers and MGM discretion', 'your benefits continue until your card level expires', 'time requirements will be available at the Rewards Center or Player Services',

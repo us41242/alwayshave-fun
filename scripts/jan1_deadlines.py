@@ -4,11 +4,9 @@
 FRESH READ 2026-12-31 by an agent that saw only the page, the draft and that morning's fetched sources. Full findings:
 logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write:
   - Resorts World row 'to January 4, 2028' has no 'under today's rules' hedge (the tier gap page has one); 'MGM, Boyd, Resorts World and the Venetian work the same way' overstates Resorts World for the same reason
-  - the lede's 'at Caesars, February 1, 2027 to January 31, 2028' rests on the 2026 benefits sentence only; say so as the tier gap page does
   - 'Two programs give some of the old balance back' now sits under a 2027-count table: MGM's rollover is published for 2026 into 2027 only. Say 'check its Milestones page for a 2027 version'
-  - 'started again at zero on January 1' (players cards and homepage) ignores the Boyd and MGM carryovers
-  - Station is stated flat; the tier gap page carries the FAQ's 'Earned annually' conflict
-  - 'Every date below is from the program's own pages, read on 2026-12-01': no program page gives a 2028 or 2029 date. Say which dates are computed from the rules
+  - Station: the lede now carries the FAQ's 'Earned annually' conflict; the table row and the restart sentence still state six months flat
+  (fixed 2026-12-31 evening: the Caesars benefit year in the lede is tied to its 2026 pages; 'opened a new count' with the carryovers named, on both pages; the lede says no program page prints a 2028 or 2029 date)
   - left stale by this script and the others, must land in the same push: contents link 'year-end deadlines', Sources 'Year-end deadlines, all read 2026-12-01', homepage 'two of those offers close on December 31' and the status-match tile, homepage '300,000 Tier Credits by December 31, 2026', 'New in December', #status-match 'by earning 2,500 Tier Credits by December 31' and 'Rio: a published match table, through December 31', the link 'Which cards matched' into an unrewritten #rio
 
 pointers (written 2026-12-31). Same pattern and same warning as scripts/jan1_status_match.py and
@@ -89,8 +87,8 @@ TD = "<td>From the day you reach it to <b>"
 EDITS = [
     # lede: the five closed counts, the two still open, and the tiers the closed counts set (from the old rows)
     (PC, "<p>Five of the seven programs on this page stop counting on <b>December 31</b>. Resorts World counts until <b>January 4</b> and the Venetian until <b>the end of February</b>. Station counts in half-years, so December 31 closes its second period of 2026. Every date below is from the program&rsquo;s own pages, read on 2026-12-01.</p>",
-     "<p>Five of the seven programs on this page stopped counting for 2026 on <b>December 31</b> and started again at zero on January 1, 2027. Two 2026 counts are still open: Resorts World counts until <b>January 4, 2027</b> and the Venetian until <b>the end of February</b>. Station counts in half-years, so the count it opened on January 1 closes on June 30, 2027. Every date below is from the program&rsquo;s own pages, read on 2026-12-01, applied to the count that is open now.</p>\n"
-     "<p>The counts that closed on December 31, 2026 set these tiers: at Caesars, February 1, 2027 to January 31, 2028; at MGM and Wynn, to January 31, 2028; at Boyd, to at least the end of 2027; at Station, for its July to December period, to June 30, 2027. If the closed count did not reach your tier again, see <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a>.</p>", 1),
+     "<p>Five of the seven programs on this page stopped counting for 2026 on <b>December 31</b> and opened a new count on January 1, 2027 (Boyd and MGM carry part of the old balance into it, below). Two 2026 counts are still open: Resorts World counts until <b>January 4, 2027</b> and the Venetian until <b>the end of February</b>. Station counts in half-years, so the count it opened on January 1 closes on June 30, 2027. Every date below is from the program&rsquo;s own pages, read on 2026-12-01, applied to the count that is open now. No program page prints a 2028 or 2029 date: those are its rules applied one year on, and they hold only while the rules do.</p>\n"
+     "<p>The counts that closed on December 31, 2026 set these tiers: at Caesars, February 1, 2027 to January 31, 2028, the benefit year its 2026 pages give; at MGM and Wynn, to January 31, 2028; at Boyd, to at least the end of 2027; at Station, for its July to December period, to June 30, 2027 by its Boarding Pass page (its FAQ calls the credits &ldquo;Earned annually&rdquo;: <a href=\"/tier-credits-reset/#last-day\">both wordings</a>). If the closed count did not reach your tier again, see <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a>.</p>", 1),
 
     # table: five rows to the count that opened January 1; Resorts World and Venetian rows untouched
     (PC, "<td>December 31, 2026</td><td>February 1, 2027 to <b>January 31, 2028</b></td></tr>",
@@ -139,7 +137,7 @@ EDITS = [
      "<p>Eight cards: the deadline, the cost of the gap, and what carries over.</p>", 1),
     # homepage pointer to #deadlines
     (HM, "<p><b>Year-end deadlines.</b> Five of these programs stop counting on December 31: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4 and the Venetian until the end of February.",
-     "<p><b>Tier Credit deadlines.</b> Five of these programs stopped counting for 2026 on December 31 and started again at zero on January 1: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4, 2027 and the Venetian until the end of February.", 1),
+     "<p><b>Tier Credit deadlines.</b> Five of these programs stopped counting for 2026 on December 31 and opened a new count on January 1: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4, 2027 and the Venetian until the end of February.", 1),
 ]
 
 pages, bad = {}, 0

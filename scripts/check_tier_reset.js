@@ -56,6 +56,10 @@ eq(fmt(gap('venetian', 0, 3000, new Date(2027, 2, 1)).close), 'February 29, 2028
 eq(gap('mgm', 0, 75000, new Date(2026, 11, 31)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 0, 1)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 2, 31)).spend, 10000); eq(gap('mgm', 0, 75000, new Date(2027, 3, 1)).spend, 18750);
 assert(!lines('caesars', 0, 15000, new Date(2027, 0, 1)).join(' ').includes('Earn for Next Year'), 'Caesars promotion shown after it ended');
 assert(lines('mgm', 68000, 75000, new Date(2027, 0, 1)).join(' ').includes("Check MGM's Milestones page"), 'MGM rollover claimed for 2027');
+// the wait line belongs to the end of a count: shown on December 21, not on the first day of the next count or in June
+for (const id of ['wynn', 'boyd']) { const w = d => lines(id, 0, P[id].tiers[1][1], d).join(' ').includes('less than halfway');
+  assert(w(T) && w(new Date(2026, 11, 31)), id + ': wait line missing in December'); assert(!w(new Date(2027, 0, 1)) && !w(new Date(2027, 5, 1)), id + ': told to wait a year with most of the count left'); }
+assert(lines('venetian', 0, P.venetian.tiers[1][1], new Date(2027, 0, 1)).join(' ').includes('less than halfway') || !P.venetian.wait, 'Venetian count is still open on January 1 and closes within two months');
 
 // 3. the worked examples are the lookup's own answers for 2026-12-21
 const page_text = text(h.split('id="examples"')[1].split('<h2')[0]);

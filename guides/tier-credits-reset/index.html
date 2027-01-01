@@ -254,7 +254,8 @@ function lines(id, have, goal, today) {
   if (p.promo && today <= p.promo[0]) out.push(p.promo[1]);
   out.push(`${tier} set by this count runs to ${fmt(k.runs)}.`);
   if (p.note && today <= p.note[0]) out.push(p.note[1]);
-  if (p.wait && k.need && have * 2 < goal) { const c2 = p.close(k.restart); out.push(`You are less than halfway. ${p.n} applies a tier from the day you reach it, so the same ${c(goal)} earned after ${fmt(k.restart)} would hold ${tier} to ${fmt(p.runs(c2))}.`); }
+  // ponytail: the wait line is a year-end question, so it shows only in a count's last 61 days (our cutoff, not a casino rule). Without it the lookup told a January 1 reader to wait a year.
+  if (p.wait && k.need && have * 2 < goal && k.left <= 61) { const c2 = p.close(k.restart); out.push(`You are less than halfway. ${p.n} applies a tier from the day you reach it, so the same ${c(goal)} earned after ${fmt(k.restart)} would hold ${tier} to ${fmt(p.runs(c2))}.`); }
   return out;
 }
 if (typeof document !== 'undefined') {

@@ -2,7 +2,12 @@
 """Draft of the January 1, 2027 roll-forward of /players-cards-compared/#deadlines and the homepage's deadline
 
 FRESH READ 2026-12-31 by an agent that saw only the page, the draft and that morning's fetched sources. Full findings:
-logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write:
+logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". 2027-01-01 morning: the tier gap page was rolled and its homepage tile and 'Short of a tier' line rewritten by hand, so those two
+edits were taken out of EDITS (18 left). caesars.com refused every read that day: date any Caesars sentence to its last read. The tier gap
+lookup now hedges each projected end date (Caesars 'if it keeps its February to January benefit year', Boyd 'at least', Station's FAQ,
+MGM rule 17, Resorts World no 2029 date): use the same conditions in this table's rolled rows, and check_tier_reset.js still pins seven
+strings of the 2026 table, so change them in the same commit.
+STILL TO FIX BEFORE --write:
   - Resorts World row 'to January 4, 2028' has no 'under today's rules' hedge (the tier gap page has one); 'MGM, Boyd, Resorts World and the Venetian work the same way' overstates Resorts World for the same reason
   - 'Two programs give some of the old balance back' now sits under a 2027-count table: MGM's rollover is published for 2026 into 2027 only. Say 'check its Milestones page for a 2027 version'
   - Station: the lede now carries the FAQ's 'Earned annually' conflict; the table row and the restart sentence still state six months flat
@@ -128,13 +133,8 @@ EDITS = [
 
     # homepage: the line under the lede (the match clause in the middle of it belongs to jan1_match_pointers.py)
     (HM, "<p>New this week: <a href=\"/players-cards-compared/#sign-up\">", "<p>New in December: <a href=\"/players-cards-compared/#sign-up\">", 1),
-    (HM, "Short of a tier with the year ending? <a href=\"/tier-credits-reset/\">The deadline, the cost of the gap and what carries over, for eight cards</a>.",
-     "Short of a tier? <a href=\"/tier-credits-reset/\">The deadline, the cost of the gap and what carries over, for eight cards</a>, and <a href=\"/tier-credits-reset/#after-reset\">when the tier on your card ends</a> now that most counts have restarted.", 1),
     (HM, "New today: <a href=\"/tier-benefits-expire/\">when tier benefits expire</a>. The Caesars Diamond dinner",
      "And <a href=\"/tier-benefits-expire/\">when tier benefits expire</a>. The Caesars Diamond dinner", 1),
-    # homepage tile for the tier gap page
-    (HM, "<p>Eight cards: the deadline, the cost of the gap, and what carries over. Six counts close December 31.</p>",
-     "<p>Eight cards: the deadline, the cost of the gap, and what carries over.</p>", 1),
     # homepage pointer to #deadlines
     (HM, "<p><b>Year-end deadlines.</b> Five of these programs stop counting on December 31: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4 and the Venetian until the end of February.",
      "<p><b>Tier Credit deadlines.</b> Five of these programs stopped counting for 2026 on December 31 and opened a new count on January 1: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4, 2027 and the Venetian until the end of February.", 1),

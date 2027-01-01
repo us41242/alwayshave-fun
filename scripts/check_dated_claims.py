@@ -91,7 +91,7 @@ CLAIMS = [
      "Station January Gift Days are over: read stationcasinos.com/play/gaming-promotions/ for February's gift days (the link is /play/sc-gaming-promotions/<month>-gift-days/), put them in #gift-days, move January to the past-months sentence (300 base points three months running?), and check Bonus Multiplier Days still says Thursday and Sunday"),
     ("guides/players-cards-compared/index.html", "2027-01-08", "Sign-ups from October 1 to December 31, 2026",
      "#sign-up-more Virgin Cherry Rewards New Sign-Up Offer (virginhotelslv.com/casino/promotions/): re-read for the 2027 offer; also re-read Fontainebleau's Instant Indulgence terms (the posted period ended June 30, 2026) and the other seven rows"),
-    ("index.html", "2026-12-31", "Five of these programs stop counting on December 31",
+    ("index.html", "2027-01-04", "Resorts World counts until January 4, 2027 and the Venetian until the end of February",
      "homepage pointer to /players-cards-compared/#deadlines; rewrite with the same roll-forward"),
     ("guides/caesars-olympus/index.html", "2027-01-31", "redeemed by January 31, 2027",
      "Seven Stars 2026 Signature Experiences redemption deadline; then re-read for the 2027 program"),

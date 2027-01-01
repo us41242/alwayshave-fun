@@ -25,7 +25,7 @@ for (const t of ['$40 of free play', '$15 cash at South Point, $10 at Club One a
   'pays $100 of free play', 'about $1,000 of expected loss at 8% hold', 'read on 2026-12-04']) assert(sec.includes(t), 'copy missing ' + t);
 // the pointers elsewhere on the page must agree with the section
 const sm = html.split('id="status-match"')[1].split('<h2')[0];
-assert(sm.includes(`costs ${usd(50000 * SLOT)} of slot play`) && sm.includes('matched tier lasts 90 days'), 'status-match Rio bullet');
+assert(sm.includes(`costs ${usd(50000 * SLOT)} of slot play`) && sm.includes('a matched tier valid for 90 days from the sign up date'), 'status-match Rio bullet');
 assert(html.includes('0.8% on slots and 0.1% on video poker, paid as free play or resort credit, not cash'), 'locals lede Rio rates');
 assert(!/Vegas Advantage's 2025 survey lists Rio/.test(html), 'secondhand Rio figure is back');
 console.log('ok');

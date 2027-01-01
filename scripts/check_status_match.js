@@ -46,7 +46,7 @@ const rio = cells(pc.split('id="riomatch">')[1].split('</table>')[0]).slice(1), 
 for (const r of rio) assert.deepEqual(['Rio Azul', 'Rio Gold', 'Rio Platinum'].map(k => lv[name[r[0]] || r[0]][k]), r.slice(1).map(x => x === 'No match' ? [] : list(x)), r[0] + ' differs from #riomatch');
 // quotes and rules
 for (const q of ['will not be eligible for this offer.', 'present your current player&rsquo;s card from any Las Vegas based casino and we&rsquo;ll match your tier status.',
-  'one match for the life of the account', 'up to 30 business days', '100 Tier Credits before certain Diamond benefits', 'Matched December 1 to 30: <b>1,250</b>', 'Match first, then spend.', 'apply in January 2027 and it lasts to January 31, 2028', 'open to existing and new Caesars Rewards members', 'stopped taking new status matches on October 1, 2026'])
+  'one match for the life of the account', 'up to 30 business days', '100 Tier Credits before certain Diamond benefits', 'Matched December 1 to 30: <b>1,250</b>', 'El Cortez and Club One still match', 'apply in January 2027 and it lasts to January 31, 2028', 'open to existing and new Caesars Rewards members', 'stopped taking new status matches on October 1, 2026'])
   assert(h.includes(q), 'missing: ' + q);
 assert.equal(1250 * 5, 6250); assert.equal(Math.round(6250 * 0.08), 500);
 assert(h.includes('$6,250 through reel slots') && h.includes('about $500'), '1,250 credits priced');
@@ -64,8 +64,8 @@ assert.equal(md(day('2026-12-29', 30)), 'January 28'); assert.equal(md(weekdays(
 assert.equal(md(weekdays('2026-12-29', 30, ['2027-01-01', '2027-01-18'])), 'February 11', 'thirty weekdays without New Year\'s Day and MLK Day (third Monday of January 2027 = the 18th)');
 assert.equal(day('2026-12-31', 0).getUTCDay(), 4, 'December 31, 2026 is a Thursday');
 for (const q of ['Counted from December 29, thirty days is January 28. Thirty weekdays is February 9, or February 11 if New Year&rsquo;s Day and Martin Luther King Jr. Day are left out.', 'Counted from December 29, that is February 9 or later, after the matched tier ends',
-  '&ldquo;must earn 100 Tier Credits to qualify for certain Diamond benefits&rdquo;', 'A year longer for 1,250 Tier Credits earned December 1 to 31', '&ldquo;TIER MATCH DATE&rdquo;', 'only the Official Rules carry the December 31 end', '&ldquo;may be cancelled or modified at any time, without notice&rdquo;',
+  '&ldquo;must earn 100 Tier Credits to qualify for certain Diamond benefits&rdquo;', 'A year longer for 1,250 Tier Credits earned December 1 to 31', '&ldquo;TIER MATCH DATE&rdquo;', 'only the Official Rules carried the December 31 end', '&ldquo;may be cancelled or modified at any time, without notice&rdquo;',
   '&ldquo;It may take up to 30 days to process your upgrade request.&rdquo;', '&ldquo;up to thirty (30) business days&rdquo;', '&ldquo;December 1 - 30&rdquo;', '&ldquo;December 1 - 31&rdquo;',
-  '&ldquo;valid through ninety (90) days from sign up date&rdquo;', '&ldquo;can be redeemed at the Rio Rewards located at the cage&rdquo;', '&ldquo;All Promotion times are approximate&rdquo;', 'December 31, 2026 at 11:59 p.m. PT'])
+  '&ldquo;valid through ninety (90) days from sign up date&rdquo;', 'id="still-open"', 'Tiers Caesars took in 2026', 'December 31, 2026 at 11:59 p.m. PT'])
   assert(h.includes(q), 'missing: ' + q);
 console.log(`ok; ${rows.length} Las Vegas cards, ${n} listings in ${s} states and provinces, every listed tier finds its match`);

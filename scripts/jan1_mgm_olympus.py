@@ -29,13 +29,7 @@ STILL TO FIX BEFORE --write, none of it on the "Not covered" list below:
     say ... which tier year the January 1 posting of a December 31 room night belongs to'. Make it 'too late for a December 31
     bonus'
   (the Olympus 40% arithmetic the reader found was corrected on the live page the same evening: $200 to $400, commit b4ec2aa)
-  - MGM, wrong tense: 'both by December 31, 2026, or both between January 1 and March 31, 2027' (keep the second half);
-    title 'The 2026 Tier Status Accelerator, Priced'; 'Part of them, if you earn enough.'; 'The combined balance on December
-    31, 2026 decides the amount'; 'MGM says you have to <i>earn</i> 50,000 or 125,000 in 2026'; 'is issued at about 9:00 am
-    on January 1'
-  - Olympus, wrong tense: 'Twenty of them is about 67 hours between now and December 31.'; 'To be considered you need
-    <b>300,000 Tier Credits earned in 2026</b>'
-  - JSON-LD dateModified on both pages (2026-12-25 and 2026-12-23)
+  (the wrong-tense MGM and Olympus sentences the reader listed, and both dateModified values, are now in EDITS)
   - the "Not covered" list says the Olympus title carries the date; it does not
   - still in the draft from the "Not covered" list: MGM lede 'What you can still reach before December 31', 'earn it by
     December 30 and ask at an MGM Rewards desk first', 'late-December purchases may miss the cutoff', 'whether it fits before
@@ -118,6 +112,18 @@ EDITS = [
      f"Tier Credits reset to 0 on January 1, and Caesars has not published what a 2027 count has to reach (read {READ}). "
      "The prices on this page are what 300,000 cost under the 2026 earn rates and bonus chart; one bonus level gets smaller on January 5, 2027 "
      '(<a href="/caesars-diamond/#bonus-2027">what changes</a>), and the 5,000-credit day the cheap route uses is not the one that changes.</p>\n\n', 1),
+    # added 2026-12-31 evening from the fresh read: tense leftovers outside the sections above
+    (MGM, "only in the same calendar year: both by December 31, 2026, or both between January 1 and March 31, 2027.", "only in the same calendar year: both between January 1 and March 31, 2027.", 1),
+    (MGM, "The 2026 Tier Status Accelerator, Priced (Calculator)</title>", "The Tier Status Accelerator, Priced (Calculator)</title>", 1),
+    (MGM, "<p><b>Part of them, if you earn enough.</b>", "<p><b>Part of them, if you earned enough in 2026.</b>", 1),
+    (MGM, "The combined balance on December 31, 2026 decides the amount,", "The combined balance on December 31, 2026 decided the amount,", 1),
+    (MGM, "MGM says you have to <i>earn</i> 50,000 or 125,000 in 2026,", "MGM says you had to <i>earn</i> 50,000 or 125,000 in 2026,", 1),
+    (MGM, "the bonus for a December 31 promotional day is issued at about 9:00 am on January 1.", "the bonus for a December 31 promotional day was issued at about 9:00 am on January 1.", 1),
+    (MGM, "The night of December 31 posts on January 1, <a href=\"#time-left\">too late for 2026</a>.", "The night of December 31, 2026 posted on January 1, <a href=\"#time-left\">too late for a December 31 bonus</a>.", 1),
+    (MGM, "\"dateModified\":\"2026-12-25\"", "\"dateModified\":\"2027-01-01\"", 1),
+    (OLY, "Twenty of them is about 67 hours between now and December 31.", "Twenty of them is about 67 hours.", 1),
+    (OLY, "To be considered you need <b>300,000 Tier Credits earned in 2026</b>,", "To be considered you needed <b>300,000 Tier Credits earned in 2026</b>,", 1),
+    (OLY, "\"dateModified\":\"2026-12-23\"", "\"dateModified\":\"2027-01-01\"", 1),
 ]
 
 pages, bad = {}, 0

@@ -4,7 +4,7 @@ r"""Draft of the January 1, 2027 rewrite of /tier-credits-reset/ (written 2026-1
 FRESH READ 2026-12-31 by an agent that saw only the page, the draft and that morning's fetched sources. Full findings:
 logs/daily/2026-12-31.md, "Fresh readers on the January 1 drafts". STILL TO FIX BEFORE --write (written into EDITS on the evening of 2026-12-31: the Caesars cell's hedge, Boyd's 'at least' in the
 cell, the Earn for Next Year bonus date, the MGM heading, the #rules heading, and the examples' lead sentence):
-  - the lookup contradicts 'At Wynn and Boyd the wait is over': on January 1 with 0 credits it still prints the 'less than halfway ... earned after January 1, 2028 would hold ... to 2030' wait line for Wynn and Boyd. Fix the lookup's rule or the sentence
+  (the lookup's wait line was fixed on the live page 2026-12-31 evening, commit 7cca012: it shows only in a count's last 61 days, so 'At Wynn and Boyd the wait is over' now agrees with it)
   - Station is stated flat (June 30, 2027; 'it counts in six-month periods') while #last-day keeps 'December 31 closes the count under both' and the FAQ's 'Earned annually'. Carry the conflict
   - the lookup has no January 5 switch for Caesars' 2,500-credit bonus day (it prints the 5,000 total for a gap that is priced after January 5)
   - lookup date tests compare against midnight: at 10:00 on March 31, 2027 it drops the Accelerator (not new; fix with >= end of day)

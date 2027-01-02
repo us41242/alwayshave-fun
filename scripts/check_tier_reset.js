@@ -50,9 +50,9 @@ for (const [id, [close, runs]] of Object.entries(WANT)) {
   eq([fmt(k.close), fmt(k.runs)], [close, runs], id + ' dates');
   assert(own.includes(close) && own.includes(runs), id + ': static table lacks ' + close + ' / ' + runs);
 }
-for (const s of ['Caesars Rewards December 31, 2026 February 1, 2027 to January 31, 2028', 'MGM Rewards December 31, 2026 From the day you reach it to January 31, 2028',
-  'Wynn Rewards December 31, 2026 From the day you reach it to January 31, 2028', 'Boyd Rewards December 31, 2026 From the day you reach it to the end of 2027',
-  'to June 30, 2027', 'Resorts World January 4, 2027 From the day you reach it to January 4, 2028', 'Venetian Rewards February 28, 2027 From the day you reach it to the end of February 2028'])
+for (const s of ['Caesars Rewards December 31, 2027 February 1, 2028 to January 31, 2029', 'MGM Rewards December 31, 2027 From the day you reach it to January 31, 2029',
+  'Wynn Rewards December 31, 2027 From the day you reach it to January 31, 2029', 'Boyd Rewards December 31, 2027 From the day you reach it to the end of 2028',
+  'Station Boarding Pass June 30, 2027 (January to June period) The next six months, to December 31, 2027', 'Resorts World January 4, 2027 From the day you reach it to January 4, 2028', 'Venetian Rewards February 28, 2027 From the day you reach it to the end of February 2028'])
   assert(dl.includes(s), '#deadlines no longer says: ' + s);
 // rollovers of the calendar: Station's halves, Resorts World's January 4, a leap February, the Accelerator's end
 eq(fmt(gap('station', 0, 1000, new Date(2027, 2, 1)).close), 'June 30, 2027'); eq(fmt(gap('station', 0, 1000, new Date(2027, 2, 1)).runs), 'December 31, 2027');

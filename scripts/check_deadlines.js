@@ -60,7 +60,7 @@ assert(t.includes(`at Caesars, February 1, ${Y + 1} to January 31, ${Y + 2}, the
 assert(t.includes('Two programs give some of the old balance back. Boyd carries over a capped slice from Sapphire up') && text(boyd).includes('with a capped carryover from Sapphire up'));
 // 12-16: MGM's rollover was missing here for two weeks (nobody had read its Milestones page). Three pages must agree.
 assert(t.includes('MGM adds 7,500 Tier Credits to your 2027 count if you earned 50,000 in 2026, or 25,000 if you earned 125,000') && text(boyd).includes('7,500 at 50,000 earned, 25,000 at 125,000'));
-assert(text(mgm).includes('Earn 125,000 and you start with 25,000') && text(mgm).includes('yours from that day') && !/nothing carries over:|Only Boyd carries/.test(text(mgm) + t));
+assert(text(mgm).includes('If you earned 125,000 you start with 25,000') && text(mgm).includes('yours from that day') && !/nothing carries over:|Only Boyd carries/.test(text(mgm) + t));
 // MGM published the rollover for 2026 into 2027 only (Milestones page, read 2027-01-01)
 assert(t.includes('MGM published that rollover for the 2026 count only: on January 1, 2027 its Milestones page said of 2027 "More details coming soon" and printed no rollover into 2028'));
 const months = (a, b) => (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + (b.getUTCDate() - a.getUTCDate()) / 31;

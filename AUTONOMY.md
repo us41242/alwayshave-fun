@@ -23,9 +23,18 @@ first, traffic second, everything else third.
   guides: players club math, comp optimization, tournament strategy, video
   poker, promotions. Free guides drive traffic; premium guides can be sold
   once there is an audience (selling requires payment setup = ASK JOSH first).
-- **Modern, mobile-first design.** Assume a phone in a casino. Fast, dark,
-  no frameworks needed. The Final Hand felt aesthetic is the starting brand
-  direction.
+- **Modern, mobile-first design: "The Board" (Josh chose it 2027-01-02).** Assume a phone in a casino.
+  Light bone page, ink text, Barlow Condensed headings, IBM Plex Sans body, red and cobalt accents; all of it
+  lives in `site.css` (the old felt variable names, new values). No felt, no brass, no frameworks. Final Hand
+  keeps its own felt table because it is a game table.
+  The home page is a selection, not an archive: the station board of dated deadlines ("What ends next"),
+  the cheapest-status bars, Play, Guides, Tools, What changed, and the long lessons folded under "The math,
+  worked out". Keep it that way: a new guide gets one row under Guides, a dated rule change gets one row
+  under What changed (newest first, keep about five), and a new dated deadline gets a `.brow` row on the
+  board with `data-d="YYYY-MM-DD"` in date order (the script hides rows whose date has passed and shows the
+  next four, so the board needs at least four future dates at all times). Never put paragraphs of links
+  back at the top. The mock-ups and the three models' advice are in
+  `~/Documents/daily-in-box/alwayshave-redesign/`.
 
 ## Hard rules (never break)
 

@@ -25,7 +25,7 @@ DAY_EARN, DAY_BONUS = 5_000, 10_000                   # Caesars daily Tier Credi
 MGM_RATE, MGM_DAY_EARN, MGM_DAY_BONUS = 4, 40_000, 60_000
 
 src = open(sys.argv[1], encoding="utf-8").read()
-sec = src.split('id="cheapest-status"', 1)[1].split("<h2>Guides", 1)[0]
+sec = src.split('id="cheapest-status"', 1)[1].split("<footer", 1)[0]
 plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sec)))
 
 def row(label):
@@ -91,7 +91,7 @@ print("ok  ranked cheapest-first; prose: 267 h @ $1.25, 13 h @ $25")
 print("ALL CHECKS PASS")
 
 # the homepage tier tiles (id="tiers") repeat the table's figures: pin them to the same derivations
-tiles = html.unescape(re.sub(r"<[^>]+>", " ", src.split('id="tiers"', 1)[1].split("<h2>Trainers", 1)[0]))
+tiles = html.unescape(re.sub(r"<[^>]+>", " ", src.split('id="tiers"', 1)[1].split('id="tools"', 1)[0]))
 by = {l: (tc / vp * VP_EDGE, tc / sp) for l, tc, vp, sp in PROGRAMS}
 for want in (f"Gold costs about {money(by['Station Gold'][0])}.",
              f"Platinum costs about {money(by['Station Platinum'][0])}, or one {money(by['Station Platinum'][1])} hotel bill",

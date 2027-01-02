@@ -74,7 +74,8 @@ for url, target in routed_pages():
     head = fetch(url if LIVE else "/" + target)[0].decode("utf-8", "replace").split("</head>")[0]
     if 'rel="manifest" href="/manifest.webmanifest"' not in head:
         fails.append("%s does not link the manifest" % url)
-    if 'name="theme-color" content="%s"' % theme not in head:
+    # Final Hand is a felt game table on a light site (The Board, 2027-01-02), so its browser bar stays felt green.
+    if 'name="theme-color" content="%s"' % ("#0b241a" if url == "/final-hand/" else theme) not in head:
         fails.append("%s theme-color does not match the manifest (%s)" % (url, theme))
     # shared links: one og:image per page, routed by the Worker, a real 1200x630 PNG
     og = re.findall(r'property="og:image" content="https://alwayshave\.fun(/[^"]+)"', head)

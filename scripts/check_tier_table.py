@@ -26,7 +26,7 @@ rows = [
 
 if len(sys.argv) < 2: sys.exit("usage: check_tier_table.py <index.html>")
 src = open(sys.argv[1], encoding='utf-8').read()
-sec = src.split('id="tier-price"', 1)[1].split('<h2>Guides', 1)[0]
+sec = src.split('id="tier-price"', 1)[1].split('<footer', 1)[0]
 plain = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', sec)))
 
 def money(x): return "${:,.0f}".format(x)

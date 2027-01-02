@@ -18,35 +18,35 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A last-hand blackjack tournament question with three bets to choose from">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Franklin:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="/site.css">
 <style>
-.game{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:1rem .8rem;margin:1rem 0}
+.game{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem .8rem;margin:1rem 0}
 .cards{display:flex;gap:.45rem;justify-content:center;margin:.6rem 0}
-.card5{flex:1 1 0;max-width:84px;aspect-ratio:5/7;background:#f7f1e3;color:#1a1a1a;border-radius:8px;border:2px solid transparent;display:flex;flex-direction:column;justify-content:space-between;padding:.3rem .35rem;font:700 1.25rem/1 "Libre Franklin",sans-serif;cursor:pointer;user-select:none;position:relative;transition:transform .1s}
+.card5{flex:1 1 0;max-width:84px;aspect-ratio:5/7;background:#f7f1e3;color:#1a1a1a;border-radius:8px;border:2px solid transparent;display:flex;flex-direction:column;justify-content:space-between;padding:.3rem .35rem;font:700 1.25rem/1 "IBM Plex Sans",sans-serif;cursor:pointer;user-select:none;position:relative;transition:transform .1s}
 .card5.red{color:#b3202b}
 .card5 .s{font-size:1.6rem;text-align:right}
 .card5.held{border-color:var(--brass);transform:translateY(-6px);box-shadow:0 0 0 2px var(--brass)}
 .card5.best::after{content:"BEST";position:absolute;left:0;right:0;bottom:-1.35rem;text-align:center;font-size:.6rem;letter-spacing:.1em;color:var(--good)}
 .card5.back{background:repeating-linear-gradient(45deg,#26543f,#26543f 6px,#1c4031 6px,#1c4031 12px);border-color:var(--line)}
 .bar{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
-.btn{background:var(--brass);color:#231b06;font:inherit;font-weight:700;border:0;border-radius:8px;padding:.7rem 1.3rem;font-size:1.05rem;cursor:pointer}
+.btn{background:var(--brass);color:#fff;font:inherit;font-weight:700;border:0;border-radius:8px;padding:.7rem 1.3rem;font-size:1.05rem;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
 .btn:disabled{opacity:.4;cursor:default}
-.status{text-align:center;min-height:1.6rem;margin:.6rem 0 0;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:1.5rem;letter-spacing:.03em;color:var(--brass)}
+.status{text-align:center;min-height:1.6rem;margin:.6rem 0 0;font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.5rem;letter-spacing:.03em;color:var(--brass)}
 .coach{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem;font-size:.95rem}
 .coach .ok{color:var(--good)} .coach .no{color:var(--bad)}
 .coach table{font-size:.9rem;margin:.5rem 0}
-.credits{text-align:center;margin:.4rem 0 0;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--cream)}
+.credits{text-align:center;margin:.4rem 0 0;font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--cream)}
 .credits small{font:inherit;font-size:.85rem;color:var(--dim)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;text-align:center;margin-top:.8rem;font-size:.8rem;color:var(--dim)}
-.stats b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:1.4rem;color:var(--cream)}
+.stats b{display:block;font-family:"Barlow Condensed",Impact,sans-serif;font-size:1.4rem;color:var(--cream)}
 .leakline{margin:.7rem 0 0;padding-top:.6rem;border-top:1px solid var(--line);font-size:.9rem}
 .leakline b{color:var(--brass)}
 .pay{font-size:.85rem}
 .pay td:last-child{text-align:right}
 .gamepick{text-align:center;margin:.2rem 0 .6rem;font-size:.9rem}
-.gamepick select{background:#1c4031;color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:.3rem .45rem;font:inherit}
+.gamepick select{background:#fff;color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:.3rem .45rem;font:inherit}
 .gamepick #rtp{display:block;margin-top:.25rem}
 @media (max-width:420px){.card5{font-size:1.05rem}.card5 .s{font-size:1.3rem}}
 </style>
@@ -55,7 +55,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Always Have Fun">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0b241a">
+<meta name="theme-color" content="#EEF0EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>/* ponytail: arrival beacon. One anonymous /e/v-<page>~<source> hit per real page load (no
@@ -73,7 +73,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="/">ALWAYS<span>HAVE</span>.FUN</a><a href="/final-hand/">Play Final Hand</a></nav>
+<nav><a class="brand" href="/">always<span>have</span>.fun</a><a href="/#guides">Guides</a><a href="/#play">Play</a><a href="/#tools">Tools</a></nav>
 
 <h1>Video poker <span>trainer</span></h1>
 <p class="lede">Jacks or Better, Bonus Poker, Double Double Bonus, or Full-Pay Deuces Wild — <b>the one common video poker game a perfect player beats (100.76%)</b> — five coins. Pick a pay table, tap the cards you want to hold, and draw. The coach scores your hold against all 32 possible holds using the exact expected value of every draw from the remaining 47 cards <b>on the table you chose</b>, so it is right on every hand including the odd ones (Bonus and DDB change which quads to chase; Deuces Wild rewrites the whole strategy around wild cards). Four pay tables in one page, free, no ads, no account, nothing to install, and a play-money credit balance that carries over between visits.</p>

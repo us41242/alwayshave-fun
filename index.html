@@ -7,7 +7,7 @@
 <meta name="description" content="What each Las Vegas players card tier really costs, from the casino's own published rates: Station Gold $5, Resorts World Elite $16, Venetian Sapphire $138, Caesars Diamond $230. Plus free trainers you play: a coached blackjack tournament trainer, a video poker trainer that scores every hold by exact EV, and a daily card puzzle.">
 <link rel="canonical" href="https://alwayshave.fun/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"alwayshave.fun","url":"https://alwayshave.fun/","description":"Las Vegas casino tier-cost math and free strategy trainers: a blackjack tournament trainer, a video poker trainer that scores every hold by exact expected value, and every priceable Vegas players-club tier costed in coin-in and expected loss.","inLanguage":"en","dateModified":"2026-12-26","publisher":{"@type":"Organization","name":"alwayshave.fun","url":"https://alwayshave.fun/"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"alwayshave.fun","url":"https://alwayshave.fun/","description":"Las Vegas casino tier-cost math and free strategy trainers: a blackjack tournament trainer, a video poker trainer that scores every hold by exact expected value, and every priceable Vegas players-club tier costed in coin-in and expected loss.","inLanguage":"en","dateModified":"2027-01-02","publisher":{"@type":"Organization","name":"alwayshave.fun","url":"https://alwayshave.fun/"}}
 </script>
 <meta property="og:title" content="Las Vegas Players Card Tiers, Priced + Free Strategy Trainers">
 <meta property="og:description" content="What each Vegas players card tier really costs, from the casinos' own published rates. Plus coached trainers for blackjack tournaments and video poker. Free, no account.">
@@ -18,46 +18,97 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A last-hand blackjack tournament question with three bets to choose from">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Franklin:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="/site.css">
 <style>
-.calc{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:1rem 0}
+.wrap{max-width:1180px}
+.hero{padding:.4rem 0 0}
+.hero h1{font-size:clamp(2.6rem,8.4vw,5.4rem);max-width:13ch;margin:0}
+.hero .lede{max-width:56ch;margin:.9rem 0 1.3rem}
+@media(min-width:900px){.hero .top{display:grid;grid-template-columns:1fr 380px;align-items:end;gap:40px;margin-bottom:1.4rem}.hero .top .lede{margin:0 0 .5rem}}
+.board{background:var(--board);color:#F2F1EC;border-radius:10px;padding:16px 14px 6px;box-shadow:0 18px 40px -22px rgba(21,24,28,.7)}
+.board .head{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 12px;border-bottom:1px solid #3a3f48}
+.board h2{font-size:1.6rem;color:var(--amber);margin:0;padding:0;border:0}
+.board .head span{font-size:.8rem;color:#9aa1ab}
+.brow{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;padding:14px 4px;border-bottom:1px solid #2c3038;text-decoration:none;color:#F2F1EC}
+.brow:hover .what{color:var(--amber)}
+.flaps{display:flex;gap:3px;align-items:center}
+.flaps:empty{display:none}
+.flap{position:relative;width:34px;height:50px;border-radius:5px;background:#262A31;color:var(--amber);font:700 40px/50px "Barlow Condensed",Impact,sans-serif;text-align:center;overflow:hidden}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--board)}
+.flap.tick{animation:tick .16s ease-in}
+@keyframes tick{50%{transform:rotateX(-82deg);filter:brightness(.6)}}
+.flaps small{font:600 15px/1.1 "Barlow Condensed",Impact,sans-serif;color:#9aa1ab;margin-left:6px;width:2.6em}
+.brow .meta{font:600 17px/1.1 "Barlow Condensed",Impact,sans-serif;color:#9aa1ab;text-align:right}
+.brow .meta b{color:#F2F1EC;font-weight:700}
+.brow .what{font-size:1rem;line-height:1.35;grid-column:1/-1}
+.board .all{display:block;padding:12px 4px 10px;color:#9aa1ab;font-size:.9rem}
+@media(min-width:760px){.board{padding:22px 24px 10px}.brow{grid-template-columns:150px 170px 1fr;gap:20px}.brow .what{grid-column:auto;font-size:1.1rem}.brow .meta{text-align:left}.flap{width:40px;height:58px;font-size:46px;line-height:58px}}
+.note{color:var(--dim);font-size:.92rem;max-width:64ch;margin:.2rem 0 1rem}
+.bar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;color:var(--cream)}
+.bar b{font:700 1.35rem/1.1 "Barlow Condensed",Impact,sans-serif}
+.bar .c{font:700 1.6rem/1 "Barlow Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums}
+.bar .alt{font-size:.85rem;color:var(--dim)}
+.bar .track{grid-column:1/-1;height:10px;background:#DDE0DA;border-radius:2px;overflow:hidden}
+.bar .fill{display:block;height:100%;width:var(--w);background:var(--brass)}
+.js .bar .fill{width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.js .bars.go .fill{width:var(--w)}
+.bar:nth-child(-n+2) .fill{background:var(--chip-red)}
+.bar:hover b{text-decoration:underline}
+@media(min-width:760px){.bar{grid-template-columns:230px 1fr 90px 280px;align-items:center}.bar .track{grid-column:auto;order:2}.bar .c{order:3;text-align:right}.bar .alt{order:4}}
+.play{display:grid;gap:14px}
+@media(min-width:900px){.play{grid-template-columns:1.1fr 1fr 1fr}}
+.play .card{margin:0;border-width:2px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.play .card>*{margin:0;max-width:100%}
+.play .card h3{font-size:1.85rem}
+.play .card p{font-size:.95rem;color:#30363d}
+.play .card>div,.play .card>table{width:100%}
+.puz{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.b9{display:grid;grid-template-columns:repeat(3,46px);gap:5px}
+.b9 span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:58px;border-radius:5px;background:var(--board);color:#F2F1EC;font:700 22px/1 "Barlow Condensed",Impact,sans-serif}
+.b9 span i{font-style:normal;font-size:15px;margin-top:2px}
+.b9 .r{color:#FF8A6E}
+.b9 .e{background:none;border:2px dashed var(--line)}
+.par{font:700 1.2rem/1.2 "Barlow Condensed",Impact,sans-serif}
+.par em{font-style:normal;color:var(--chip-red);display:block}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.btns .cta{cursor:pointer}
+#lh-opts{flex-direction:column}
+#lh-opts .cta{font:500 1rem/1.2 "IBM Plex Sans",system-ui,sans-serif;text-align:left;background:var(--felt-deep);padding:.75rem .9rem}
+#lh-opts .cta:hover{background:#fff;color:var(--cream)}
+.lh-tag{float:right;color:var(--dim);font:400 .85rem/2 "IBM Plex Sans",system-ui,sans-serif}
+.ret td:last-child{text-align:right;font:700 1.3rem/1 "Barlow Condensed",Impact,sans-serif;color:var(--brass)}
+.ret td{padding:.6rem 0}
+.dir{display:grid;gap:26px}
+@media(min-width:900px){.dir{grid-template-columns:1.25fr 1fr 1fr}.dir.two{grid-template-columns:1fr 1fr;gap:0 28px}}
+.dir h3{font-size:1.35rem;color:var(--chip-red);margin:0 0 4px}
+.dir a{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--cream)}
+.dir a b{font-weight:600}
+.dir a span{grid-column:1;font-size:.88rem;color:var(--dim)}
+.dir a i{grid-row:1/3;grid-column:2;align-self:center;font:700 1.3rem/1 "Barlow Condensed",Impact,sans-serif;font-style:normal;color:var(--brass);white-space:nowrap}
+@media(max-width:899px){.dir a i{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}}
+.dir a:hover b{text-decoration:underline}
+.log a{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--cream)}
+.log time{font:700 1.3rem/1.1 "Barlow Condensed",Impact,sans-serif;color:var(--chip-red)}
+.log a:hover span{text-decoration:underline}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.9rem 0;font:700 1.5rem/1.1 "Barlow Condensed",Impact,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.8rem;line-height:.8;color:var(--chip-red)}
+details[open] summary::after{content:"\2212"}
+summary:hover{color:var(--brass)}
+details>*:not(summary){max-width:760px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0}
 .calc label{display:block;font-size:.85rem;color:var(--dim);margin-top:.6rem}
 .calc input,.calc select{width:100%;margin-top:.2rem;padding:.55rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--felt-deep);color:var(--cream);font:inherit;font-size:1rem}
 .calc .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .out{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
-.out .big{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:2.2rem;font-weight:900;color:var(--brass);line-height:1}
+.out .big{font-family:"Barlow Condensed",Impact,sans-serif;font-size:2.4rem;font-weight:700;color:var(--brass);line-height:1}
 .out small{color:var(--dim)}
 .out table{margin:.6rem 0 0}
-.btns{display:flex;flex-wrap:wrap;gap:.6rem}
-.btns .cta{font-family:inherit;cursor:pointer}
-.btns .cta:not(.ghost){border:1px solid var(--brass)}
-#lh-quiz{border-color:var(--brass)}
-.lh-tag{float:right;color:var(--dim);font-size:.85rem}
-.puz{display:flex;gap:1.2rem;align-items:center}
-.puz>div{flex:1}
-.puz figure{margin:0;flex:0 0 138px}
-.puz figcaption{color:var(--dim);font-size:.78rem;line-height:1.35;margin-top:.5rem;text-align:center}
-.b9{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.b9 span{display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;background:var(--cream);color:#1c1c1c;border-radius:6px;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:1.7rem;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.4)}
-.b9 .r{color:#b3261e}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
-.tiles .card{margin:0;position:relative}
-.tiles .card:hover{border-color:var(--brass)}
-.tiles .card p{margin:.3rem 0 0;color:var(--dim);font-size:.95rem}
-.tiles a.t::after{content:"";position:absolute;inset:0;border-radius:14px}
-.tiles a.t:focus-visible{outline:0}
-.tiles a.t:focus-visible::after{outline:3px solid var(--brass)}
-/* Phones: each row of a wide table becomes a card. Labels repeat the hidden header row. */
 @media(max-width:600px){
-  .tiles{grid-template-columns:1fr;gap:.6rem}
-  .tiles .card{padding:.75rem .9rem}
-  #lh-opts .cta{flex:1 1 100%}
-  p.btns .cta{flex:1 1 auto;text-align:center;padding:.75rem .8rem;font-size:1rem}
-  .puz{gap:.9rem}
-  .puz figure{flex-basis:112px}
   .stack,.stack tbody{display:block}
-  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;margin:.6rem 0}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;margin:.6rem 0}
   .stack tr:first-child{display:none}
   .stack td{border:0;padding:0}
   .stack td:first-child{grid-column:1/-1;font-weight:700;font-size:1.05rem}
@@ -74,14 +125,16 @@
   .routes td:nth-child(4)::before{content:"Expected loss"}
   .routes td:nth-child(4){font-weight:700}
 }
+@media(prefers-reduced-motion:reduce){.flap.tick{animation:none}.js .bar .fill{transition:none}}
 </style>
+<script>document.documentElement.className = 'js';</script>
 <noscript><style>#lh-quiz{display:none}</style></noscript>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Always Have Fun">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0b241a">
+<meta name="theme-color" content="#EEF0EC">
 <script>/* ponytail: arrival beacon. One anonymous /e/v-<page>~<source> hit per real page load (no
    cookies, no IDs) so the interaction beacons have a denominator AND a channel. <source> is the
    referrer HOST only, never a path: 'direct' when there is none, 'internal' for our own pages.
@@ -97,128 +150,120 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="/">ALWAYS<span>HAVE</span>.FUN</a><a href="/final-hand/">Play Final Hand</a></nav>
+<nav><a class="brand" href="/">always<span>have</span>.fun</a><a href="#guides">Guides</a><a href="#play">Play</a><a href="#tools">Tools</a></nav>
 
-<h1>Vegas players cards, priced. Strategy you <span>play</span>.</h1>
+<div class="hero">
+<div class="top">
+<h1>Vegas players cards, priced.</h1>
 <p class="lede">What each Las Vegas players card tier really costs, worked out from the casino&rsquo;s own published rates. And free trainers for blackjack tournaments and video poker, so you play it before you bet it.</p>
-<p><b>December 23:</b> Caesars&rsquo; earn page now says its daily bonus for earning 2,500 Tier Credits drops from +5,000 to +2,500 on January 5, 2027. <a href="/caesars-diamond/#bonus-2027">What that changes for each tier</a>.</p>
-<p>New in December: <a href="/players-cards-compared/#sign-up">what 22 Las Vegas players cards pay a new member</a>, priced. And <a href="/status-match/">which Vegas tier the casino card you hold already matches</a>. Caesars&rsquo; offer ended December 31, 2026, and so did Rio&rsquo;s under its posted rules. El Cortez and Club One still match (<a href="/status-match/#still-open">what is still open</a> &middot; <a href="/status-match/#last-days">if you matched in the last days of December</a>). Six counts restarted at zero on January 1. <a href="/tier-credits-reset/">When the tier on your card ends, the next deadline and the cost of a tier, for eight cards</a>. And <a href="/players-card-changes/">what each program has published for 2027</a>: four of eight have, and Rio&rsquo;s rules page, updated January 1, lists new earn rates and tiers. And <a href="/casino-points-expire/">do casino points expire?</a> Each of the eight rules, quoted. And <a href="/tier-benefits-expire/">when tier benefits expire</a>. The Caesars Diamond dinner is good through January 31, not December 31.</p>
+</div>
+<!-- The board: one row per dated deadline, soonest first. The script fills the day counts and hides a row once its date has passed, so add new rows here as programs publish dates. -->
+<div class="board">
+<div class="head"><h2 id="next">What ends next</h2><span id="asof"></span></div>
+<a class="brow" href="/caesars-diamond/#bonus-2027" data-d="2027-01-05"><span class="flaps"></span><span class="meta"><b>Jan 5</b><br>Caesars</span><span class="what">Daily bonus for earning 2,500 Tier Credits drops from +5,000 to +2,500</span></a>
+<a class="brow" href="/tier-benefits-expire/" data-d="2027-01-31"><span class="flaps"></span><span class="meta"><b>Jan 31</b><br>Caesars</span><span class="what">2026 benefits end. The Diamond dinner is good through this day</span></a>
+<a class="brow" href="/tier-credits-reset/" data-d="2027-01-31"><span class="flaps"></span><span class="meta"><b>Jan 31</b><br>MGM and Wynn</span><span class="what">Last day of a tier you did not earn again in 2026</span></a>
+<a class="brow" href="/venetian-rewards-tiers/" data-d="2027-02-28"><span class="flaps"></span><span class="meta"><b>Feb 28</b><br>Venetian</span><span class="what">Tier year ends. Tier Points count March through February</span></a>
+<a class="brow" href="/mgm-gold-platinum/" data-d="2027-03-31"><span class="flaps"></span><span class="meta"><b>Mar 31</b><br>MGM</span><span class="what">Daily Tier Status Accelerator ends: Gold for $10,000 of spend in one day</span></a>
+<a class="all" href="/tier-credits-reset/">Every deadline for eight cards</a>
+</div>
+</div>
 
+<h2 id="rank">The cheapest status in Vegas</h2>
+<p class="note">Expected loss on 9/6 video poker played correctly, from each program&rsquo;s published earn rate. The second figure is the same tier with no gambling at all. Each step along the bar is ten times the money. <a href="#cheapest-status">The full table, with what each program asks for</a>.</p>
+<div class="bars" id="bars">
+<a class="bar" href="/station-boarding-pass-tiers/"><b>Station Gold</b><span class="c">$5</span><span class="track"><span class="fill" style="--w:7.0%"></span></span><span class="alt">or $20 of hotel</span></a>
+<a class="bar" href="/resorts-world-genting-rewards-tiers/"><b>Resorts World Elite</b><span class="c">$16</span><span class="track"><span class="fill" style="--w:22.8%"></span></span><span class="alt">or $600 of dining, retail or spa</span></a>
+<a class="bar" href="/venetian-rewards-tiers/"><b>Venetian Sapphire</b><span class="c">$138</span><span class="track"><span class="fill" style="--w:52.2%"></span></span><span class="alt">or $1,500 of resort spend booked direct</span></a>
+<a class="bar" href="/station-boarding-pass-tiers/"><b>Station Platinum</b><span class="c">$184</span><span class="track"><span class="fill" style="--w:56.1%"></span></span><span class="alt">or one $800 hotel bill</span></a>
+<a class="bar" href="/caesars-diamond/"><b>Caesars Diamond</b><span class="c">$230</span><span class="track"><span class="fill" style="--w:59.2%"></span></span><span class="alt">or $15,000 of room rate, dining or spa</span></a>
+<a class="bar" href="/resorts-world-genting-rewards-tiers/"><b>Resorts World Prime</b><span class="c">$403</span><span class="track"><span class="fill" style="--w:66.8%"></span></span><span class="alt">or $15,000 of dining, retail or spa</span></a>
+<a class="bar" href="/venetian-rewards-tiers/"><b>Venetian Ruby</b><span class="c">$920</span><span class="track"><span class="fill" style="--w:78.1%"></span></span><span class="alt">or $10,000 of resort spend booked direct</span></a>
+<a class="bar" href="/caesars-olympus/"><b>Caesars Olympus</b><span class="c">$4,600</span><span class="track"><span class="fill" style="--w:100.0%"></span></span><span class="alt">or $300,000 of room rate, dining or spa</span></a>
+</div>
+
+<h2 id="play">Play</h2>
+<div class="play" id="trainers">
+<div class="card">
+  <h3><a class="t" href="/eight-ways/">Eight Ways to 21</a></h3>
+  <p id="ew-sub">Nine cards, eight lines. Everyone gets the same cards each day, and the dealer has already played them. Beat its score.</p>
+  <div class="puz">
+    <div class="b9" id="ew-b" role="img" aria-label="Example board. Top row 10, 3, 8. Middle row 5, 7, 9. Bottom row 6, ace, 4."><span>10</span><span class="r">3</span><span>8</span><span class="r">5</span><span>7</span><span class="r">9</span><span>6</span><span class="r">A</span><span>4</span></div>
+    <div class="par" id="ew-par">A perfect board: all eight lines make 21</div>
+  </div>
+  <a class="cta" href="/eight-ways/">Play today&rsquo;s cards</a>
+</div>
 <div class="card" id="lh-quiz">
-  <h3><span class="lh-tag" id="lh-score"></span>Try it: last hand of the tournament</h3>
+  <h3><span class="lh-tag" id="lh-score"></span>Last hand of the tournament</h3>
   <p id="lh-q">Leader has <b>$2,600</b> and bets <b>$500</b>. You have <b>$1,800</b> and bet last. Minimum bet $25. Your bet?</p>
   <div class="btns" id="lh-opts"><button class="cta ghost" data-i="0">Chase: $1,325</button><button class="cta ghost" data-i="1">Copy the leader: $500</button><button class="cta ghost" data-i="2">Minimum: $25</button></div>
   <div id="lh-a" aria-live="polite"></div>
-</div>
-<p class="btns"><a class="cta" href="/final-hand/">Play Final Hand</a><a class="cta ghost" href="/blackjack-tournament-strategy/">Read the strategy</a></p>
-
-<h2 id="trainers">Today's puzzle</h2>
-<div class="card puz">
-  <div>
-    <h3><a class="t" href="/eight-ways/">Eight Ways to 21</a></h3>
-    <p>Nine cards, eight lines. Everyone gets the same cards each day, and the dealer has already played them. Beat its score.</p>
-    <p><a class="cta" href="/eight-ways/">Play today's cards</a></p>
-  </div>
-  <figure>
-    <div class="b9" role="img" aria-label="Example board. Top row 10, 3, 8. Middle row 5, 7, 9. Bottom row 6, ace, 4."><span>10</span><span class="r">3</span><span>8</span><span class="r">5</span><span>7</span><span class="r">9</span><span>6</span><span class="r">A</span><span>4</span></div>
-    <figcaption>A perfect board: all eight lines make 21</figcaption>
-  </figure>
-</div>
-
-<h2 id="tiers">What each players card tier costs</h2>
-<p>Worked out from each casino&rsquo;s own published earn rates. A cost here is the expected loss on 9/6 video poker played correctly, unless it says spend. <a href="#cheapest-status">The full ranking</a> is further down.</p>
-<div class="tiles">
-<div class="card">
-  <h3><a class="t" href="/station-boarding-pass-tiers/">Station Boarding Pass</a></h3>
-  <p>Gold costs about $5. Platinum costs about $184, or one $800 hotel bill.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/caesars-diamond/">Caesars Rewards</a></h3>
-  <p>Diamond costs about $230 on one daily-bonus day. All six tiers and what each one gets you.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/mgm-gold-platinum/">MGM Rewards</a></h3>
-  <p>MGM publishes no machine rate. Gold is $18,750 of spend at 4 Tier Credits per $1.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/venetian-rewards-tiers/">Venetian Rewards</a></h3>
-  <p>Sapphire costs about $138, or $1,500 of resort spend booked direct.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/resorts-world-genting-rewards-tiers/">Resorts World Genting Rewards</a></h3>
-  <p>Elite costs about $16. Prime costs about $403.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/caesars-olympus/">Caesars Olympus</a></h3>
-  <p>The new tier above Seven Stars. What 300,000 Tier Credits cost, by game and by day.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/boyd-rewards-tiers/">Boyd Rewards</a></h3>
-  <p>Five tiers and no published earn rate. The one price Boyd does put in writing.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/wynn-rewards-tiers/">Wynn Rewards</a></h3>
-  <p>Four tiers, one by invitation only. Every benefit, and what the free credit costs.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/players-cards-compared/">Players cards compared</a></h3>
-  <p>Cents back per $100 at each program, and what 22 cards pay a new member.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/tier-credits-reset/">Tier Credits short?</a></h3>
-  <p>Eight cards: the deadline, the cost of the gap, and what carries over. Six counts restarted at zero on January 1.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/casino-points-expire/">Do points expire?</a></h3>
-  <p>Eight cards: six months, twelve, or never. Each rule quoted, with a date lookup.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/tier-benefits-expire/">When benefits expire</a></h3>
-  <p>The Caesars dinner, MGM credits, Resorts World dining credit: each use-by date, quoted.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/which-players-card/">Which card is it?</a></h3>
-  <p>Type a casino, get its players card. 88 casinos, hotels and taverns in and around Las Vegas, 35 cards, each from the casino&rsquo;s own site.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/win-loss-statement/">Win/loss statements</a></h3>
-  <p>Where 26 Las Vegas programs put the 2026 statement, each quoted from the casino&rsquo;s own page, and two federal tax changes for 2026.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/status-match/">Status match finder</a></h3>
-  <p>Pick the casino card you hold. See which Vegas tiers it gets you. Caesars&rsquo; offer ended December 31, 2026, and so did Rio&rsquo;s under its posted rules. El Cortez and Club One still match. <a href="/status-match/#still-open">What is still open</a>.</p>
-</div>
-</div>
-
-<h2>Trainers and calculators</h2>
-<div class="tiles">
-<div class="card">
-  <h3><a class="t" href="/final-hand/">Final Hand: blackjack tournament trainer</a></h3>
-  <p>Six seats, 15 hands, most chips wins. A coach shows you the bet that covers the leader.</p>
+  <p class="btns"><a class="cta" href="/final-hand/">Play Final Hand</a><a class="cta ghost" href="/blackjack-tournament-strategy/">Read the strategy</a></p>
 </div>
 <div class="card">
   <h3><a class="t" href="/video-poker-trainer/">Video poker trainer</a></h3>
-  <p>Jacks or Better, Bonus, Double Double, Deuces Wild. See the best hold and what your mistake cost, on every hand.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/tournament-bet-sizer/">Tournament bet sizer</a></h3>
-  <p>Your stack, their stack, their bet. Get the bet to make on the last hand.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/tournament-ev-calculator/">Tournament EV calculator</a></h3>
-  <p>Is the entry fee worth it? Handles rebuys and places paid.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/tournament-card/">Printable tournament card</a></h3>
-  <p>The final-hand math on one sheet for your pocket. Free, no email.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/casino-comps/#calculator">Comp calculator</a></h3>
-  <p>What your play is worth to the casino, and what it should get you back.</p>
+  <p>See the best hold and what your mistake cost, on every hand. Return with perfect play:</p>
+  <table class="ret">
+  <tr><td>Full-Pay Deuces Wild</td><td>100.76%</td></tr>
+  <tr><td>Jacks or Better 9/6</td><td>99.54%</td></tr>
+  <tr><td>Bonus Poker 8/5</td><td>99.17%</td></tr>
+  <tr><td>Double Double Bonus 9/6</td><td>98.98%</td></tr>
+  </table>
+  <a class="cta" href="/video-poker-trainer/">Deal a hand</a>
 </div>
 </div>
 
-<h2 id="last-hand">The last hand of a blackjack tournament is arithmetic</h2>
+<h2 id="guides">Guides</h2>
+<p class="note">Each one worked out or quoted from the casino&rsquo;s own pages. A cost here is the expected loss on 9/6 video poker played correctly, unless it says spend.</p>
+<div class="dir" id="tiers">
+<div><h3>One card at a time</h3>
+<a href="/station-boarding-pass-tiers/"><b>Station Boarding Pass</b><span>Gold costs about $5. Platinum costs about $184, or one $800 hotel bill.</span><i>$5</i></a>
+<a href="/caesars-diamond/"><b>Caesars Rewards</b><span>Diamond costs about $230 on one daily-bonus day. All six tiers and what each one gets you.</span><i>$230</i></a>
+<a href="/mgm-gold-platinum/"><b>MGM Rewards</b><span>MGM publishes no machine rate. Gold is $18,750 of spend at 4 Tier Credits per $1.</span><i>$18,750 spend</i></a>
+<a href="/venetian-rewards-tiers/"><b>Venetian Rewards</b><span>Sapphire costs about $138, or $1,500 of resort spend booked direct.</span><i>$138</i></a>
+<a href="/resorts-world-genting-rewards-tiers/"><b>Resorts World Genting Rewards</b><span>Elite costs about $16. Prime costs about $403.</span><i>$16</i></a>
+<a href="/caesars-olympus/"><b>Caesars Olympus</b><span>The new tier above Seven Stars. What 300,000 Tier Credits cost, by game and by day.</span><i>$4,600</i></a>
+<a href="/boyd-rewards-tiers/"><b>Boyd Rewards</b><span>Five tiers and no published earn rate. The one price Boyd does put in writing.</span></a>
+<a href="/wynn-rewards-tiers/"><b>Wynn Rewards</b><span>Four tiers, one by invitation only. Every benefit, and what the free credit costs.</span></a>
+</div>
+<div><h3>Dates and deadlines</h3>
+<a href="/tier-credits-reset/"><b>Tier Credits short?</b><span>Eight cards: the deadline, the cost of the gap, and what carries over. Six counts restarted at zero on January 1.</span></a>
+<a href="/casino-points-expire/"><b>Do points expire?</b><span>Eight cards: six months, twelve, or never. Each rule quoted, with a date lookup.</span></a>
+<a href="/tier-benefits-expire/"><b>When benefits expire</b><span>The Caesars dinner, MGM credits, Resorts World dining credit: each use-by date, quoted.</span></a>
+<a href="/players-card-changes/"><b>What changed for 2027</b><span>What each program has published for 2027: four of eight have, and Rio&rsquo;s rules page lists new earn rates and tiers.</span></a>
+</div>
+<div><h3>Every card, side by side</h3>
+<a href="/players-cards-compared/"><b>Players cards compared</b><span>Cents back per $100 at each program, and what 22 cards pay a new member.</span></a>
+<a href="/win-loss-statement/"><b>Win/loss statements</b><span>Where 26 Las Vegas programs put the 2026 statement, each quoted from the casino&rsquo;s own page, and two federal tax changes for 2026.</span></a>
+<a href="/casino-comps/"><b>Casino comps explained</b><span>The formula the host runs on you, the 30 to 40 percent rule, the ADT levers, and why comps never make you a winner.</span></a>
+<a href="/blackjack-tournament-strategy/"><b>Blackjack tournament strategy</b><span>The rules the authorities agree on, with worked numbers, and a trainer to drill them.</span></a>
+</div>
+</div>
+
+<h2 id="tools">Tools</h2>
+<div class="dir two">
+<a href="/status-match/"><b>Status match finder</b><span>Pick the casino card you hold. See which Vegas tiers it gets you. El Cortez and Club One still match.</span></a>
+<a href="/which-players-card/"><b>Which card is it?</b><span>Type a casino, get its players card. 88 casinos, hotels and taverns in and around Las Vegas, 35 cards.</span></a>
+<a href="/tournament-bet-sizer/"><b>Tournament bet sizer</b><span>Your stack, their stack, their bet. Get the bet to make on the last hand.</span></a>
+<a href="/tournament-ev-calculator/"><b>Tournament EV calculator</b><span>Is the entry fee worth it? Handles rebuys and places paid.</span></a>
+<a href="/casino-comps/#calculator"><b>Comp calculator</b><span>What your play is worth to the casino, and what it should get you back.</span></a>
+<a href="/players-cards-compared/#tier-calc"><b>Tier price calculator</b><span>Every tier at Caesars, Station, Venetian and Resorts World, priced for your game and bet.</span></a>
+<a href="/tournament-card/"><b>Printable tournament card</b><span>The final-hand math on one sheet for your pocket. Free, no email.</span></a>
+<a href="/final-hand/"><b>Final Hand trainer</b><span>Six seats, 15 hands, most chips wins. A coach shows you the bet that covers the leader.</span></a>
+</div>
+
+<h2 id="log">What changed</h2>
+<div class="log">
+<a href="/players-card-changes/"><time datetime="2027-01-01">Jan 1</time><span>Rio&rsquo;s rules page, updated January 1, lists new earn rates and tiers.</span></a>
+<a href="/tier-credits-reset/"><time datetime="2027-01-01">Jan 1</time><span>Six tier counts restarted at zero. When the tier on your card ends, and the next deadline.</span></a>
+<a href="/status-match/#still-open"><time datetime="2026-12-31">Dec 31</time><span>Caesars&rsquo; status match offer ended, and so did Rio&rsquo;s under its posted rules. El Cortez and Club One still match.</span></a>
+<a href="/caesars-diamond/#bonus-2027"><time datetime="2026-12-23">Dec 23</time><span>Caesars&rsquo; earn page now says its daily bonus for earning 2,500 Tier Credits drops from +5,000 to +2,500 on January 5, 2027.</span></a>
+<a href="/players-cards-compared/#sign-up"><time datetime="2026-12-01">Dec</time><span>What 22 Las Vegas players cards pay a new member, priced.</span></a>
+</div>
+
+<h2 id="math">The math, worked out</h2>
+<details id="last-hand">
+<summary>The last hand of a blackjack tournament is arithmetic</summary>
 <p>In a tournament you are not playing the house, you are playing the other stacks, and the table is decided by arithmetic on the last hand or two. The usual mistake is to copy the leader. Say the leader has $2,600 and bets $500, you have $1,800, and you bet after them. Here is what two bets do across the four ways the hand can land (even-money results, no doubles):</p>
 <table>
 <tr><th>Hand result</th><th>You copy: bet $500</th><th>You chase: bet $1,325</th></tr>
@@ -230,7 +275,9 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p>The chase bet is <b>gap + leader&rsquo;s bet + one chip</b>: $800 + $500 + $25 = $1,325. It wins both results where you win the hand; the copy wins only one. The both-lose row is the one you give up, and the dealer decides the rest. Flip it around and the math flips: if the leader bets big and you cannot reach them, bet the minimum and let the dealer beat you both. A player loses about 49% of blackjack hands (wizardofodds.com), so &ldquo;lose with the leader&rdquo; is often your best line. And if you are the leader, match the biggest threat&rsquo;s bet, so only the split result can beat you.</p>
 <p>Knowing this at a desk is easy. Doing it with a dealer waiting and five stacks you had to count yourself is the whole tournament. <a href="/final-hand/">Final Hand</a> drills it with a coach; the <a href="/tournament-bet-sizer/">bet sizer</a> does the sum for any three numbers; the <a href="/blackjack-tournament-strategy/">strategy guide</a> covers doubles, betting to lose and the held-back chip, from Stanford Wong and Kenneth Smith; the <a href="/tournament-card/">printable card</a> is all of it on one sheet for your pocket.</p>
 
-<h2 id="tournament-ev">Is a tournament worth the entry fee?</h2>
+</details>
+<details id="tournament-ev">
+<summary>Is a tournament worth the entry fee?</summary>
 <p>Before the last hand comes a simpler question: is the tournament worth entering at all? If the entrants play about equally well, each seat&rsquo;s expected share of the prize pool is the pool divided by the number of entrants, however the prizes are split. So the math is one division. A <b>$10,000 guaranteed pool with 40 entrants is worth $250 a seat</b>. At a $200 entry, an average player is $50 ahead before the first hand. At 60 entrants the seat is worth $167, and the same player is $33 behind. The break-even field is <b>pool &divide; entry fee</b>, which is 50 entrants here.</p>
 <p>That is why the word to look for on a tournament flyer is <i>guaranteed</i>. The casino owes that pool whether 30 people show up or 300, so a small field can make the entry a good bet for an average player. When the pool is only the entry fees paid back, the average seat is worth exactly the fee. Any cut the casino keeps is an edge you have to make up with skill. A room, meals or free play that come with the entry count on your side.</p>
 <div class="calc" id="tev">
@@ -255,7 +302,9 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 </div>
 <p class="why">&ldquo;Skill you need&rdquo; is how many times an average entrant&rsquo;s share you would have to win, on average, to get your fee back. The average share is exact for a field of equal players, wherever the prizes fall. Taxes on big prizes are left out; for rebuys, a percentage-of-fees pool and places paid, use the <a href="/tournament-ev-calculator/">full tournament EV calculator</a>. Skill is where <a href="/final-hand/">Final Hand</a> comes in: most tournament tables are decided by the bet on the last hand or two, and that bet is learnable.</p>
 
-<h2>Which video poker games are worth playing</h2>
+</details>
+<details id="video-poker-returns">
+<summary>Which video poker games are worth playing</summary>
 <p>Return with perfect strategy on the pay table the trainer uses for each game. The pay table is the whole game: the same machine with a cut table returns less, so read the full house and flush lines before you sit.</p>
 <table>
 <tr><th>Game (pay table)</th><th>Return</th></tr>
@@ -267,7 +316,9 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 </table>
 <p>Those returns assume you play every hand right, which is what the trainer drills. Full-Pay Deuces Wild is the one commonly found game where a perfect player has the edge, and it is getting rare. Source: Michael Shackleford, wizardofodds.com video poker return tables. Comps and players-club points come on top; the <a href="/casino-comps/">comps guide</a> shows what they are worth.</p>
 
-<h2 id="tier-price">What a casino tier really costs you</h2>
+</details>
+<details id="tier-price">
+<summary>What a casino tier really costs you</summary>
 <p>A players-club tier has two prices, and the programs publish only one. The published price is <b>coin-in</b> &mdash; how much money has to pass through the machine. The price you actually pay is <b>expected loss</b>, and that depends entirely on which game you run the coin-in through. Only four Vegas programs publish a per-dollar Tier Credit rate for machine play &mdash; Caesars, Station, Venetian and Resorts World &mdash; so only those four can be priced from outside, and the <a href="/players-cards-compared/#tier-calc">tier price calculator</a> prices every tier they publish. Here is <a href="/caesars-diamond/">Caesars Diamond</a>, the tier most people chase, priced four ways.</p>
 <table class="stack routes">
 <tr><th>Route to Caesars Diamond (15,000 Tier Credits)</th><th>Coin-in</th><th>Edge</th><th>Expected loss</th></tr>
@@ -281,7 +332,9 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p>Two catches the table cannot show. <b>Time:</b> $50,000 through a machine in one day is about 67 hours at $1.25 a hand and a bit over three hours at $25 a hand, so the cheap one-day route is a high-denomination play, not a quarter one. <b>Skill:</b> the 0.46% only exists if you play the hand right, and that is what the <a href="/video-poker-trainer/">video poker trainer</a> drills. Play video poker like a slot machine and you are back at the $6,000 price.</p>
 <p class="why">Even at $230 this is money spent on status, not a way to come out ahead: Diamond waives resort fees and feeds you once a year, so price that against whichever route applies to you before you chase it. Earn rates, tier bands and the daily bonus chart read at caesars.com/myrewards/earn-and-redeem on 2026-09-23; Caesars notes some machines earn at lower rates and are marked as such. 8% is the reel-slot hold the <a href="/casino-comps/#rated">comps guide</a> uses; 0.46% is the house edge of 9/6 Jacks or Better with optimal play (Shackleford, wizardofodds.com). The 600-hands-an-hour pace behind the time figures is a common estimate, not a published number &mdash; time your own. Every tier at Caesars, Station, Venetian and Resorts World, priced for your game and bet, plus the programs that cannot be priced at all: <a href="/players-cards-compared/#tier-calc">the tier price calculator</a>. Or skip the machines: <a href="/players-cards-compared/#no-gambling">every tier priced in hotel and dining spend</a>, from Resorts World Elite for $600 of meals to Station Platinum for one $800 hotel bill.</p>
 
-<h2 id="cheapest-status">The cheapest status in Vegas, ranked</h2>
+</details>
+<details id="cheapest-status">
+<summary>The cheapest status in Vegas, ranked</summary>
 <p>Four Vegas programs publish a per-dollar earn rate for machine play, which is what makes them priceable from outside; MGM makes five in the table because its published non-gaming rate prices its tiers in spend instead. Price every tier at each program in its cheapest route and the ladder is not what the marketing suggests: a card that looks expensive is cheap if you earn it on the one game that barely charges you, and a tier three programs call entry-level costs single-digit dollars. Ranked from cheapest, by expected loss on 9/6 Jacks or Better played correctly:</p>
 <table class="stack ranked">
 <tr><th>Tier</th><th>What the program asks for</th><th>9/6 video poker: coin-in &rarr; expected loss</th><th>Or, with no gambling at all</th></tr>
@@ -300,29 +353,7 @@ if (location.protocol === 'https:' && navigator.sendBeacon && !/back_forward|rel
 <p><b>Tier Credit deadlines.</b> Five of these programs stopped counting for 2026 on December 31 and opened a new count on January 1: Caesars, MGM, Boyd, Wynn, and Station&rsquo;s second half-year. Resorts World counts until January 4, 2027 and the Venetian until the end of February. MGM members who earned 50,000 Tier Credits in 2026 <a href="/mgm-gold-platinum/#rollover">start 2027 with 7,500, or 25,000 if they earned 125,000</a>. <a href="/players-cards-compared/#deadlines">When each count resets, and how long the tier it sets lasts</a>.</p>
 <p class="why">Every figure is a program&rsquo;s own published rate divided into its own published tier threshold, then multiplied by a house edge where play is involved; <code>scripts/check_tier_routes.py</code> re-derives all of them from the rates on each program&rsquo;s page. Rates re-read from each operator&rsquo;s own site between 2026-09-23 and 2026-10-24; the dates and source URLs are on each program&rsquo;s page. Two things the table cannot show. <b>Time:</b> coin-in is hours. $200,000 through a machine is about 267 hours at $1.25 a hand and about 13 at $25 a hand, at 600 hands an hour, so the cheap routes to the big tiers are high-denomination plays. <b>Skill:</b> the 0.46% edge of 9/6 Jacks or Better only exists if you play every hand correctly, which is what the <a href="/video-poker-trainer/">video poker trainer</a> drills; play it like a slot machine and the real cost is several times these numbers. And a cheap tier is often a cheap tier because it is worth little &mdash; price the benefits, not the badge.</p>
 
-<h2>Guides</h2>
-<div class="card">
-  <h3><a class="t" href="/blackjack-tournament-strategy/">Blackjack tournament strategy: the final-hand math</a></h3>
-  <p>The rules the authorities agree on, with worked numbers, and a trainer to drill them.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/casino-comps/">Casino comps explained: theo, ADT, and what your play is worth</a></h3>
-  <p>The formula the host runs on you, the 30 to 40 percent rule, the ADT levers, and why comps never make you a winner.</p>
-</div>
-<div class="card">
-  <h3><a class="t" href="/players-cards-compared/">Players cards compared: Caesars, MGM, Boyd, Station, Wynn</a></h3>
-  <p>Published earn rates turned into cents back per $100, every tier priced in both coin-in and expected loss, and the smaller clubs that pay more.</p>
-</div>
-
-<div class="card">
-  <h3><a class="t" href="/boyd-rewards-tiers/">Boyd Rewards tiers: the one big Vegas program you can&rsquo;t price</a></h3>
-  <p>Five tiers, no published credit rate for any game, and one price Boyd does put in writing &mdash; $4.99 per Tier Credit, in a phone game.</p>
-</div>
-
-<div class="card">
-  <h3><a class="t" href="/wynn-rewards-tiers/">Wynn Rewards tiers: every benefit, and what the free credit really costs</a></h3>
-  <p>Red, Platinum, Black and the invite-only Chairman&rsquo;s Club. $5 of FREE CREDIT is about $193.50 of expected loss on slots, $23 on video poker.</p>
-</div>
+</details>
 
 <footer>Strategy and education only. Nothing here guarantees a win. Gambling problem? Call 1-800-GAMBLER.</footer>
 </div>
@@ -394,6 +425,45 @@ if (typeof document !== 'undefined') {
   el('tev').addEventListener('input', () => { if (!pinged++ && navigator.sendBeacon) navigator.sendBeacon('/e/home-ev'); calc(); });
   calc();
 }
+</script>
+<script>
+// The Board. ponytail: everything below only decorates HTML that already reads correctly without it.
+(function () {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, now = new Date(), noon = d => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+  document.getElementById('asof').textContent = 'Las Vegas, ' + now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  // day counts flip up from random digits like a station board; a row whose date has passed is hidden
+  let shown = 0;
+  document.querySelectorAll('.brow').forEach(r => {
+    const [y, m, d] = r.dataset.d.split('-').map(Number), n = Math.round((new Date(y, m - 1, d, 12) - noon(now)) / 864e5);
+    if (n < 0 || shown >= 4) { r.hidden = true; r.style.display = 'none'; return; }
+    const s = String(n).padStart(2, '0'), f = r.querySelector('.flaps'), i = shown++;
+    f.setAttribute('aria-label', n + (n === 1 ? ' day' : ' days'));
+    f.innerHTML = [...s].map(() => '<span class="flap" aria-hidden="true">0</span>').join('') + '<small aria-hidden="true">' + (n === 1 ? 'day' : 'days') + '</small>';
+    f.querySelectorAll('.flap').forEach((x, k) => {
+      if (still) { x.textContent = s[k]; return; }
+      let left = 6 + i * 3 + k * 2;
+      const t = setInterval(() => { x.textContent = --left ? Math.floor(Math.random() * 10) : s[k]; x.classList.remove('tick'); void x.offsetWidth; x.classList.add('tick'); if (!left) clearInterval(t); }, 90);
+    });
+  });
+  // the price bars grow when they scroll into view
+  const bars = document.getElementById('bars');
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { bars.classList.add('go'); o.disconnect(); } }, { threshold: .15 }).observe(bars); else bars.classList.add('go');
+  // a link to a section inside a closed "math" block opens it
+  const openHash = () => { const t = location.hash && document.getElementById(location.hash.slice(1)), d = t && t.closest('details'); if (d) { d.open = true; t.scrollIntoView(); } };
+  addEventListener('hashchange', openHash); openHash();
+  // Today's Eight Ways board. ponytail: runs the game's own ENGINE block, fetched from /eight-ways/, so the home page
+  // can never deal different cards than the game does. If the fetch fails the example board above stays.
+  fetch('/eight-ways/').then(r => r.text()).then(t => {
+    const src = t.split('/* ENGINE')[1].split('/* END ENGINE */')[0].replace(/^[^\n]*\n/, '');
+    const E = new Function(src + '; return { deal, dealer, dayNumber };')(), n = E.dayNumber(now), h = E.deal(n).map(E.dealer);
+    const R = ['A', 2, 3, 4, 5, 6, 7, 8, 9, 10, 'J', 'Q', 'K'], S = ['\u2660', '\u2665', '\u2663', '\u2666'], SN = ['spades', 'hearts', 'clubs', 'diamonds'];
+    const b = document.getElementById('ew-b');
+    b.innerHTML = h[0].cells.map(c => c == null ? '<span class="e"></span>' : '<span' + ((c / 13 | 0) % 2 ? ' class="r"' : '') + '>' + R[c % 13] + '<i>' + S[c / 13 | 0] + '\uFE0E</i></span>').join('');
+    b.setAttribute('aria-label', 'The dealer\u2019s first board today: ' + h[0].cells.map(c => c == null ? 'empty' : R[c % 13] + ' of ' + SN[c / 13 | 0]).join(', '));
+    document.getElementById('ew-sub').textContent = 'Puzzle ' + n + ', ' + now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '. Everyone gets the same cards, and the dealer has already played them.';
+    document.getElementById('ew-par').innerHTML = 'The dealer\u2019s first board<em>Score to beat over three boards: ' + h.reduce((s, x) => s + x.score, 0) + '</em>';
+  }).catch(() => {});
+})();
 </script>
 </body>
 </html>

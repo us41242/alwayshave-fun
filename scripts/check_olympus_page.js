@@ -27,16 +27,13 @@ assert(!html.includes('a year extra'), 'the whole faster-rate return is not the 
 // #questions (2026-11-22): $450 free slot play is "about a tenth" of the cheapest route's loss; dates and credit levels as read
 assert.equal(Math.round(450 / r('vp', true).loss * 10), 1, '$450 vs cheapest loss is no longer about a tenth');
 for (const s of ['id="questions"', 'Founder\'s Party at Caesars Palace Las Vegas in March 2027', 'Experience Credit for every 250,000 Tier Credits', '$450 of free slot play', '$800 Forum Shops gift card', 'redeemed by January 31, 2027', 'finished by June 30, 2027', 'WSOP Online', 'don\'t trigger the daily bonus', 'gives back about a tenth']) assert(html.includes(s), 'questions copy missing ' + s);
-// 2026-12-06: #what-is, #vs-seven-stars (Seven Stars column from Caesars' grid + Seven Stars rules), #time-left table.
-// Each time-left row is re-derived: first day = 32 - days, credits to hold = 300,000 - 15,000 x days (5,000 earned + 10,000 bonus per day).
+// 2026-12-06: #what-is, #vs-seven-stars (Seven Stars column from Caesars' grid + Seven Stars rules).
+// 2027-01-02: the December #time-left table is gone (the Founding Members count closed 2026-12-31). What must hold now:
+// the route arithmetic, the Earn for Next Year cap the 20-day run reaches, no December deadline left in copy or script,
+// and every "as of" sentence dated to the last read (caesars.com refused reads on January 1 and 2).
 const dayWorth = 5000 + 10000; assert.equal(r('vp', true).days.length, 20); assert.equal(20 * dayWorth, 300000);
-const rows = [...html.split('id="time-left"')[1].split('</table>')[0].matchAll(/<tr><td>December (\d+)<\/td><td>(\d+)<\/td><td>([\d,]+)<\/td><\/tr>/g)];
-assert.equal(rows.length, 5, 'time-left table should have 5 rows');
-for (const [, day, days, hold] of rows) {
-  assert.equal(+day, 32 - +days, `December ${day} does not leave ${days} days`);
-  assert.equal(+hold.replace(/,/g, ''), 300000 - dayWorth * +days, `row December ${day}: wrong credits to hold`);
-  const k2 = r('vp', true, +hold.replace(/,/g, '')); assert.equal(k2.days.length, +days); assert(k2.days.every(d => d === 5000));
-}
-assert(html.includes('that needed a first bonus day of <b>December 12</b>'), 'time-left lede missing');
+assert.equal(Math.min(20000, Math.floor(20 * 5000 / 500) * 100), 20000, '20 days of 5,000 earned no longer reach the Earn for Next Year cap');
+for (const s of ['id="time-left"', 'that count closed on December 31, 2026', 'If Caesars keeps 300,000 as the line', 'caesars.com would not load for us on January 1 or January 2', 'last read December 31, 2026', '&ldquo;will be notified in January 2027&rdquo;', 'added no later than January 31, 2027 by its rules', 'href="/caesars-diamond/#earn-for-next-year"', 'no 2027 line']) assert(html.includes(s), 'January copy missing ' + s);
+for (const s of ['between now and December 31', 'fits before December 31', 'days left in 2026', 'Date.UTC(2026', 'First bonus day', 'If you are making this run', 'The first step is 300,000', 'needs 300,000 Tier Credits by December 31, 2026']) assert(!html.includes(s), 'December wording still on the page: ' + s);
 for (const s of ['id="what-is"', 'id="vs-seven-stars"', 'id="benefits"', 'twice the 150,000 that Seven Stars takes', '<td>Earned 40% faster</td>', 'Two to four nights, airfare up to $1,200, a $500 folio. Or 50,000 Reward Credits instead.', 'Seven nights at any Caesars Rewards destination. Airfare and folio not stated.', 'Complimentary suite upgrades, subject to availability', '"does not guarantee membership"', '<title>Caesars Olympus Tier:']) assert(html.includes(s), 'copy missing ' + s);
 console.log('ok');

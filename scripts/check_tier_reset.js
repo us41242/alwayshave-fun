@@ -22,7 +22,7 @@ has('station-boarding-pass-tiers', 'expected loss at 6.50%');
 has('resorts-world-genting-rewards-tiers', "RATE = { slots: [3, 1], vp: [3, 3.5] }, TIERS = { 3000: 'Elite', 75000: 'Prime', 250000: 'Monarch', 1000000: 'Imperial' }");
 has('venetian-rewards-tiers', "RATE = { spend: 2, table: 2, slots: 1 / 4, vp: 1 / 10 }, TIERS = { 3000: 'Sapphire', 20000: 'Ruby', 50000: 'Diamond' }");
 const rio = text(pc.split('id="rio"')[1].split('<h2')[0]);
-for (const s of ['1 point per $1 of coin-in', '1 per $5', '2 per $1', 'Sapphire; 15,000 points required', 'Gold; 50,000 points required', 'Platinum; 200,000 points required', '8% hold', 'lasts the rest of that year and all of the next']) assert(rio.includes(s), 'Rio section: ' + s);
+for (const s of ['1 point per $1 of coin-in', '1 per $5', '2 per $1', 'Sapphire; 15,000 points required', 'Gold; 50,000 points required', 'Platinum; 200,000 points required', '8% hold', 'lasts at least the rest of that year and all of the next']) assert(rio.includes(s), 'Rio section: ' + s);
 const eq = (a, b, m) => assert.deepStrictEqual(a, b, m);
 eq(P.caesars.tiers, [['Platinum', 5000], ['Diamond', 15000], ['Diamond Plus', 25000], ['Diamond Elite', 75000]]);
 eq([P.caesars.rate, P.caesars.hold, P.caesars.bonus], [{ slots: 1 / 5, vp: 1 / 10 }, 0.08, [[500, 125], [1000, 1000], [2500, 5000], [5000, 10000]]]);

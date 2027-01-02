@@ -72,7 +72,7 @@ k = r(15000, 'vp', true, 1000); assert.deepEqual([k.earn, L(k)], [5000, 230]);
 k = r(15000, 'vp', true, 3000); assert.deepEqual([k.earn, L(k)], [5000, 230]);
 k = r(15000, 'vp', true, 5000); assert.deepEqual([k.earn, L(k)], [4000, 184]); assert.deepEqual(k.days.slice().sort((a, b) => a - b), [1000, 2500]);
 assert.equal(31 + 27, 58);
-for (const s of ['Through December 31, 2026', 'every 500 Tier Credits', 'Daily Tier Credit Bonuses don\'t count', '1,000 for 2027, not 3,000', 'eight: Caesars Palace, Flamingo, Harrah\'s, Horseshoe, Paris, Planet Hollywood, The LINQ and The Vanderpump Hotel', 'posts by January 31, 2027', '4,000 earned in all', '$184', '58 at most', '27 winners of 2,027 Tier Credits', 'counts one fifth', 'href="#earn-for-next-year"', 'read 2026-12-08']) assert(html.includes(s), 'copy missing ' + s);
+for (const s of ['Through December 31, 2026', 'every 500 Tier Credits', 'Daily Tier Credit Bonuses don\'t count', '1,000 for 2027, not 3,000', 'eight: Caesars Palace, Flamingo, Harrah\'s, Horseshoe, Paris, Planet Hollywood, The LINQ and The Vanderpump Hotel', 'posts by January 31, 2027', '4,000 earned in all', '$184', '58 at most', '27 winners of 2,027 Tier Credits', 'counts one fifth', 'no later than Sunday, January 31, 2027', 'Ended December 31, 2026', 'href="#earn-for-next-year"', 'read 2026-12-08']) assert(html.includes(s), 'copy missing ' + s);
 // #credit-cards (12-16): Caesars Visa page. Lumps per calendar year; every cell and the prose comparison re-derived.
 { const lumps = (marks, s) => marks.reduce((t, [m, c]) => t + (s >= m ? c : 0), 0), num = x => +x.replace(/[^\d]/g, '');
   const SIG = [[5000, 2500]], PRE = [[5000, 2500], [10000, 2500], [50000, 15000]], NEW = [[0.01, 2500], [1000, 2500]];

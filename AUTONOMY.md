@@ -57,7 +57,8 @@ than before are welcome. Josh asked for revenue, traffic, a better looking site
 and a game people come back to. Be creative.
 
 **Morning consult, every day:** run `python3 scripts/consult.py <slug> "question"
-[pages]`. It asks Gemini and Muse in Josh's own "Joshua" Chrome profile (never Candan's), each in a new
+[pages]`. It asks Gemini and Muse in the a1 box's Camoufox window, signed in as Josh (his direction, 2027-01-01),
+and only if the box fails in his own "Joshua" Chrome profile on the Mac (never Candan's), each in a new
 chat, and saves to `docs/consults/` (not in git: the repo is public, so never copy anything personal from an
 answer into a page, log or commit). If either is signed out it sends Josh a phone alert and a pop-up; carry on without it. Bring a specific
 question (the next game step, traffic, design, revenue), read both answers, and

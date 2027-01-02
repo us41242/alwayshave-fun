@@ -2,7 +2,7 @@
 """Ask Gemini and Muse the same question; print and save both answers.
 
 usage: consult.py <slug> "question" [page.html ...]     (pages are stripped to text and appended)
-Uses the signed-in sites in Josh's own Chrome profile; Gemini falls back to the free API key.
+Asks in the a1 box's Camoufox window (consult_box.py); if that fails, in Josh's own Chrome profile on this Mac; Gemini then falls back to the free API key.
 Saves docs/consults/YYYY-MM-DD-<slug>.md, which git ignores because this repo is public. Exit 0 = both answered, 3 = only one did, 1 = neither.
 Answers are suggestions, not sources: check every claimed error against the program's own page.
 Never send private data: the free tiers may train on what they receive.
@@ -133,6 +133,25 @@ def ask_web(site, prompt):
     raise RuntimeError(f"stalled on every try; last: {last}")
 
 
+BOX = "ubuntu@oracle-a1-box"
+
+
+def ask_box(site, prompt, begin, end):
+    """Josh, 2027-01-01: run the consult in the a1 box's Camoufox window, not in his Mac's Chrome. consult_box.py
+    is sent to the box each time, opens the browser for this one question and closes it after."""
+    url, box, signed_in = WEB[site]
+    ssh = ["ssh", "-o", "ConnectTimeout=15", "-o", "BatchMode=yes", BOX]
+    subprocess.run(ssh + ["cat > box-desktop/consult_ask.py"], input=pathlib.Path(__file__).with_name("consult_box.py").read_text(),
+                   text=True, check=True, capture_output=True, timeout=60)
+    r = subprocess.run(ssh + ["lt/.venv/bin/python box-desktop/consult_ask.py"], capture_output=True, text=True, timeout=660,
+                       input=json.dumps({"url": url, "box": box, "signed_in": signed_in, "prompt": prompt, "begin": begin, "end": end, "site": site}))
+    line = (r.stdout.strip().splitlines() or [""])[-1]
+    d = json.loads(line) if line.startswith("{") else {"error": f"no reply from the box script: {r.stderr[-200:]}"}
+    if not d.get("ok"):
+        raise RuntimeError(d.get("error"))
+    return f"{url.split('/')[2]}, signed in on the a1 box, live web", d["answer"]
+
+
 def ask_once(site, prompt):
     url, box, signed_in = WEB[site]
     # The answer comes back between markers, so a short answer counts, we know when it is finished, and nothing
@@ -142,6 +161,13 @@ def ask_once(site, prompt):
     prompt = (f'Format: put a first line made of the word BEGIN, a hyphen and the number {code}, and a last line made '
               f'of the word END, a hyphen and the same number.\n\n{prompt}')
     begin = rf"BEGIN{DASH}{code}"
+    if not os.environ.get("CONSULT_MAC"):   # set CONSULT_MAC=1 to skip the box
+        try:
+            return ask_box(site, prompt, begin, rf"END{DASH}{code}")
+        except Exception as e:
+            if "replied without the marker" in str(e):   # 2027-01-01: Gemini's own refusal was the same on the box and on the Mac, and the Mac retry cost five minutes
+                raise
+            print(f"{site} on the box failed ({e}); using the Mac's Chrome", file=sys.stderr)
     browser, tab = josh_tab()
     def ev(js):
         v = hub(browser, "eval", tabId=tab, expression=js)

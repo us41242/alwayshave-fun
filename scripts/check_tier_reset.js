@@ -22,7 +22,7 @@ has('station-boarding-pass-tiers', 'expected loss at 6.50%');
 has('resorts-world-genting-rewards-tiers', "RATE = { slots: [3, 1], vp: [3, 3.5] }, TIERS = { 3000: 'Elite', 75000: 'Prime', 250000: 'Monarch', 1000000: 'Imperial' }");
 has('venetian-rewards-tiers', "RATE = { spend: 2, table: 2, slots: 1 / 4, vp: 1 / 10 }, TIERS = { 3000: 'Sapphire', 20000: 'Ruby', 50000: 'Diamond' }");
 const rio = text(pc.split('id="rio"')[1].split('<h2')[0]);
-for (const s of ['1 point per $1.25', '1 per $10', '2 per $1', 'Azul 10,000', 'Gold 50,000', 'Platinum 250,000', '8% hold', 'lasts the rest of that year and all of the next']) assert(rio.includes(s), 'Rio section: ' + s);
+for (const s of ['1 point per $1 of coin-in', '1 per $5', '2 per $1', 'Sapphire; 15,000 points required', 'Gold; 50,000 points required', 'Platinum; 200,000 points required', '8% hold', 'lasts the rest of that year and all of the next']) assert(rio.includes(s), 'Rio section: ' + s);
 const eq = (a, b, m) => assert.deepStrictEqual(a, b, m);
 eq(P.caesars.tiers, [['Platinum', 5000], ['Diamond', 15000], ['Diamond Plus', 25000], ['Diamond Elite', 75000]]);
 eq([P.caesars.rate, P.caesars.hold, P.caesars.bonus], [{ slots: 1 / 5, vp: 1 / 10 }, 0.08, [[500, 125], [1000, 1000], [2500, 5000], [5000, 10000]]]);
@@ -32,7 +32,9 @@ eq([P.boyd.tiers, P.boyd.cap, P.boyd.rate], [[['Sapphire', 750], ['Emerald', 150
 eq([P.station.tiers, P.station.rate, P.station.hold, P.station.spend[0]], [[['Gold', 1000], ['Platinum', 40000], ['President', 100000], ['Chairman', 300000]], { slots: 3, vp: 1 }, 0.065, 50]);
 eq([P.rw.tiers, P.rw.rate, P.rw.spend[0]], [[['Elite', 3000], ['Prime', 75000], ['Monarch', 250000], ['Imperial', 1000000]], { slots: 3, vp: 3 / 3.5 }, 5]);
 eq([P.venetian.tiers, P.venetian.rate, P.venetian.spend[0]], [[['Sapphire', 3000], ['Ruby', 20000], ['Diamond', 50000]], { slots: 1 / 4, vp: 1 / 10 }, 2]);
-eq([P.rio.tiers, P.rio.rate, P.rio.hold, P.rio.spend[0]], [[['Azul', 10000], ['Gold', 50000], ['Platinum', 250000]], { slots: 1 / 1.25, vp: 1 / 10 }, 0.08, 2]);
+eq([P.rio.tiers, P.rio.rate, P.rio.hold, P.rio.spend[0]], [[['Sapphire', 15000], ['Gold', 50000], ['Platinum', 200000]], { slots: 1, vp: 1 / 5 }, 0.08, 2]);
+// 2027-01-01: Rio's rules changed that day while its Rio Rewards page still showed the 2026 figures, so the lookup must say which it used
+{ const o = lines('rio', 0, 15000, new Date(2027, 0, 2)).join(' '); for (const w of ['15,000 points short of Sapphire', '$75,000 of video poker coin-in', '$15,000 of slot coin-in at about $1,200', '$7,500 of dining', 'Rio updated its rules on January 1, 2027', 'Ask the Rio Rewards desk']) assert(o.includes(w), 'Rio lookup: ' + w + '\n' + o); }
 
 // 2. date rules reproduce the #deadlines table on players-cards and this page's own static table
 const fmt = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });

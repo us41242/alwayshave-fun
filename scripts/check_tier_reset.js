@@ -34,7 +34,7 @@ eq([P.rw.tiers, P.rw.rate, P.rw.spend[0]], [[['Elite', 3000], ['Prime', 75000], 
 eq([P.venetian.tiers, P.venetian.rate, P.venetian.spend[0]], [[['Sapphire', 3000], ['Ruby', 20000], ['Diamond', 50000]], { slots: 1 / 4, vp: 1 / 10 }, 2]);
 eq([P.rio.tiers, P.rio.rate, P.rio.hold, P.rio.spend[0]], [[['Sapphire', 15000], ['Gold', 50000], ['Platinum', 200000]], { slots: 1, vp: 1 / 5 }, 0.08, 2]);
 // 2027-01-01: Rio's rules changed that day while its Rio Rewards page still showed the 2026 figures, so the lookup must say which it used
-{ const o = lines('rio', 0, 15000, new Date(2027, 0, 2)).join(' '); for (const w of ['15,000 points short of Sapphire', '$75,000 of video poker coin-in', '$15,000 of slot coin-in at about $1,200', '$7,500 of dining', 'Rio updated its rules on January 1, 2027', 'Ask the Rio Rewards desk']) assert(o.includes(w), 'Rio lookup: ' + w + '\n' + o); }
+{ const o = lines('rio', 0, 15000, new Date(2027, 0, 2)).join(' '); for (const w of ['15,000 points short of Sapphire', '$75,000 of video poker coin-in', '$15,000 of slot coin-in at about $1,200', '$7,500 of dining', 'Rio updated its rules on January 1, 2027', 'Ask the Rio Rewards desk', 'Sapphire set by this count runs to at least December 31, 2028']) assert(o.includes(w), 'Rio lookup: ' + w + '\n' + o); }
 
 // 2. date rules reproduce the #deadlines table on players-cards and this page's own static table
 const fmt = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
